@@ -1,0 +1,622 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/scenarios/create-burst.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 1m30s max duration (incl. graceful stop):
+              * creates: 300.00 iterations/s for 1m0s (maxVUs: 50-300, exec: createAndResolve, gracefulStop: 30s)
+
+
+running (0m01.0s), 171/172 VUs, 0 complete and 0 interrupted iterations
+creates   [   2% ] 171/172 VUs  0m01.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:48:47Z" level=warning msg="Insufficient VUs, reached 300 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=creates
+
+running (0m02.0s), 300/300 VUs, 0 complete and 0 interrupted iterations
+creates   [   3% ] 300/300 VUs  0m02.0s/1m0s  300.00 iters/s
+
+running (0m03.0s), 300/300 VUs, 0 complete and 0 interrupted iterations
+creates   [   5% ] 300/300 VUs  0m03.0s/1m0s  300.00 iters/s
+
+running (0m04.0s), 300/300 VUs, 0 complete and 0 interrupted iterations
+creates   [   7% ] 300/300 VUs  0m04.0s/1m0s  300.00 iters/s
+
+running (0m05.0s), 300/300 VUs, 0 complete and 0 interrupted iterations
+creates   [   8% ] 300/300 VUs  0m05.0s/1m0s  300.00 iters/s
+
+running (0m06.0s), 300/300 VUs, 0 complete and 0 interrupted iterations
+creates   [  10% ] 300/300 VUs  0m06.0s/1m0s  300.00 iters/s
+
+running (0m07.0s), 215/300 VUs, 304 complete and 0 interrupted iterations
+creates   [  12% ] 215/300 VUs  0m07.0s/1m0s  300.00 iters/s
+
+running (0m08.0s), 300/300 VUs, 324 complete and 0 interrupted iterations
+creates   [  13% ] 300/300 VUs  0m08.0s/1m0s  300.00 iters/s
+
+running (0m09.0s), 298/300 VUs, 413 complete and 0 interrupted iterations
+creates   [  15% ] 298/300 VUs  0m09.0s/1m0s  300.00 iters/s
+
+running (0m10.0s), 299/300 VUs, 537 complete and 0 interrupted iterations
+creates   [  17% ] 299/300 VUs  0m10.0s/1m0s  300.00 iters/s
+
+running (0m11.0s), 300/300 VUs, 676 complete and 0 interrupted iterations
+creates   [  18% ] 300/300 VUs  0m11.0s/1m0s  300.00 iters/s
+
+running (0m12.0s), 300/300 VUs, 784 complete and 0 interrupted iterations
+creates   [  20% ] 300/300 VUs  0m12.0s/1m0s  300.00 iters/s
+
+running (0m13.0s), 298/300 VUs, 900 complete and 0 interrupted iterations
+creates   [  22% ] 298/300 VUs  0m13.0s/1m0s  300.00 iters/s
+
+running (0m14.0s), 300/300 VUs, 1038 complete and 0 interrupted iterations
+creates   [  23% ] 300/300 VUs  0m14.0s/1m0s  300.00 iters/s
+
+running (0m15.0s), 299/300 VUs, 1188 complete and 0 interrupted iterations
+creates   [  25% ] 299/300 VUs  0m15.0s/1m0s  300.00 iters/s
+
+running (0m16.0s), 299/300 VUs, 1316 complete and 0 interrupted iterations
+creates   [  27% ] 299/300 VUs  0m16.0s/1m0s  300.00 iters/s
+
+running (0m17.0s), 300/300 VUs, 1423 complete and 0 interrupted iterations
+creates   [  28% ] 300/300 VUs  0m17.0s/1m0s  300.00 iters/s
+
+running (0m18.0s), 300/300 VUs, 1549 complete and 0 interrupted iterations
+creates   [  30% ] 300/300 VUs  0m18.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:04Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:04.076+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:04.166+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:04.174+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:04.078+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:04.276+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="cross resolve wrong: status=500 code=ja created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:04.566+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/ja\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="cross resolve wrong: status=500 code=l2 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:04.567+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/l2\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="cross resolve wrong: status=500 code=j9 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:04.569+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/j9\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="cross resolve wrong: status=500 code=l0 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:04.575+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/l0\"}" source=console
+
+running (0m19.0s), 300/300 VUs, 1656 complete and 0 interrupted iterations
+creates   [  32% ] 300/300 VUs  0m19.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:04Z" level=warning msg="cross resolve wrong: status=500 code=kd created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:04.476+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/kd\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:04.768+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:04Z" level=warning msg="cross resolve wrong: status=500 code=kO created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:04.875+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/kO\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:05.067+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:05.073+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="cross resolve wrong: status=500 code=mh created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:05.167+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/mh\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="cross resolve wrong: status=500 code=lc created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:05.169+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/lc\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:05.169+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m20.0s), 296/300 VUs, 1785 complete and 0 interrupted iterations
+creates   [  33% ] 296/300 VUs  0m20.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:05Z" level=warning msg="cross resolve wrong: status=500 code=nC created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:05.568+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/nC\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="cross resolve wrong: status=500 code=nf created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:05.774+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/nf\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="cross resolve wrong: status=500 code=nq created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:05.866+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/nq\"}" source=console
+time="2026-11-29T10:49:05Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:05.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m21.0s), 300/300 VUs, 1914 complete and 0 interrupted iterations
+creates   [  35% ] 300/300 VUs  0m21.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:06Z" level=warning msg="cross resolve wrong: status=500 code=nF created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:06.666+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/nF\"}" source=console
+time="2026-11-29T10:49:06Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:06.865+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:07Z" level=warning msg="cross resolve wrong: status=500 code=ra created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:07.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/ra\"}" source=console
+
+running (0m22.0s), 300/300 VUs, 2021 complete and 0 interrupted iterations
+creates   [  37% ] 300/300 VUs  0m22.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:07Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:07.872+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m23.0s), 293/300 VUs, 2182 complete and 0 interrupted iterations
+creates   [  38% ] 293/300 VUs  0m23.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:08Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:08.867+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m24.0s), 300/300 VUs, 2297 complete and 0 interrupted iterations
+creates   [  40% ] 300/300 VUs  0m24.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:09Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:09.869+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:09Z" level=warning msg="cross resolve wrong: status=500 code=so created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:09.872+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/so\"}" source=console
+time="2026-11-29T10:49:10Z" level=warning msg="cross resolve wrong: status=500 code=tg created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:10.271+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/tg\"}" source=console
+
+running (0m25.0s), 299/300 VUs, 2430 complete and 0 interrupted iterations
+creates   [  42% ] 299/300 VUs  0m25.0s/1m0s  300.00 iters/s
+
+running (0m26.0s), 300/300 VUs, 2588 complete and 0 interrupted iterations
+creates   [  43% ] 300/300 VUs  0m26.0s/1m0s  300.00 iters/s
+
+running (0m27.0s), 299/300 VUs, 2711 complete and 0 interrupted iterations
+creates   [  45% ] 299/300 VUs  0m27.0s/1m0s  300.00 iters/s
+
+running (0m28.0s), 299/300 VUs, 2842 complete and 0 interrupted iterations
+creates   [  47% ] 299/300 VUs  0m28.0s/1m0s  300.00 iters/s
+
+running (0m29.0s), 300/300 VUs, 2993 complete and 0 interrupted iterations
+creates   [  48% ] 300/300 VUs  0m29.0s/1m0s  300.00 iters/s
+
+running (0m30.0s), 293/300 VUs, 3164 complete and 0 interrupted iterations
+creates   [  50% ] 293/300 VUs  0m30.0s/1m0s  300.00 iters/s
+
+running (0m31.0s), 297/300 VUs, 3274 complete and 0 interrupted iterations
+creates   [  52% ] 297/300 VUs  0m31.0s/1m0s  300.00 iters/s
+
+running (0m32.0s), 298/300 VUs, 3431 complete and 0 interrupted iterations
+creates   [  53% ] 298/300 VUs  0m32.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:18Z" level=warning msg="cross resolve wrong: status=500 code=LZ created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:18.077+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/LZ\"}" source=console
+time="2026-11-29T10:49:18Z" level=warning msg="cross resolve wrong: status=500 code=LK created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:18.269+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/LK\"}" source=console
+time="2026-11-29T10:49:18Z" level=warning msg="cross resolve wrong: status=500 code=OC created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:18.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/OC\"}" source=console
+time="2026-11-29T10:49:18Z" level=warning msg="cross resolve wrong: status=500 code=Jh created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:18.375+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Jh\"}" source=console
+time="2026-11-29T10:49:18Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:18.471+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:18Z" level=warning msg="cross resolve wrong: status=500 code=MP created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:18.470+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/MP\"}" source=console
+time="2026-11-29T10:49:18Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:18.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m33.0s), 293/300 VUs, 3575 complete and 0 interrupted iterations
+creates   [  55% ] 293/300 VUs  0m33.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:18Z" level=warning msg="cross resolve wrong: status=500 code=PS created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:18.880+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/PS\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:19.069+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:19.366+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:19.368+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:19.369+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="cross resolve wrong: status=500 code=Mo created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:19.373+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Mo\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="cross resolve wrong: status=500 code=Lf created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:19.476+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Lf\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="cross resolve wrong: status=500 code=Qu created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:19.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Qu\"}" source=console
+
+running (0m34.0s), 294/300 VUs, 3726 complete and 0 interrupted iterations
+creates   [  57% ] 294/300 VUs  0m34.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:19Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:19.869+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:19Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:19.968+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.166+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.376+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="cross resolve wrong: status=500 code=SW created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:20.466+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/SW\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="cross resolve wrong: status=500 code=OZ created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:20.472+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/OZ\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.377+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="cross resolve wrong: status=500 code=OB created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:20.373+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/OB\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.567+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m35.0s), 300/300 VUs, 3870 complete and 0 interrupted iterations
+creates   [  58% ] 300/300 VUs  0m35.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="cross resolve wrong: status=500 code=SA created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:20.576+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/SA\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="cross resolve wrong: status=500 code=SB created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:20.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/SB\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.473+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.771+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.773+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:20.776+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:20Z" level=warning msg="cross resolve wrong: status=500 code=Pb created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:20.870+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Pb\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=SM created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:20.874+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/SM\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=T8 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.073+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/T8\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=Tu created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.073+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Tu\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:21.071+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=NU created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.566+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/NU\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=PI created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/PI\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:21.576+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m36.0s), 300/300 VUs, 4019 complete and 0 interrupted iterations
+creates   [  60% ] 300/300 VUs  0m36.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=Ph created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.576+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Ph\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=Vw created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.771+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Vw\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="cross resolve wrong: status=500 code=Tv created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.870+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Tv\"}" source=console
+time="2026-11-29T10:49:21Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:21.871+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=Sh created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.974+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Sh\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:21.968+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.270+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=Ui created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:22.371+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Ui\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=TH created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:22.373+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/TH\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=Sg created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:21.971+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Sg\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.377+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.470+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.566+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=X8 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:22.475+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/X8\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=Wb created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:22.571+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Wb\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=Vf created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:22.568+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Vf\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.576+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m37.0s), 297/300 VUs, 4156 complete and 0 interrupted iterations
+creates   [  62% ] 297/300 VUs  0m37.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.574+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.565+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.766+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.866+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.768+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=Yd created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:22.868+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Yd\"}" source=console
+time="2026-11-29T10:49:22Z" level=warning msg="cross resolve wrong: status=500 code=Yf created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:22.972+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Yf\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:22.983+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="cross resolve wrong: status=500 code=Xx created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:23.072+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Xx\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:23.277+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="cross resolve wrong: status=500 code=UC created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:23.366+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/UC\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="cross resolve wrong: status=500 code=Z8 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:23.574+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Z8\"}" source=console
+
+running (0m38.0s), 299/300 VUs, 4295 complete and 0 interrupted iterations
+creates   [  63% ] 299/300 VUs  0m38.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:23Z" level=warning msg="cross resolve wrong: status=500 code=ZO created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:23.675+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/ZO\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="cross resolve wrong: status=500 code=Zk created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:23.676+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Zk\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:23.768+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="cross resolve wrong: status=500 code=ZM created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:23.866+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/ZM\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="cross resolve wrong: status=500 code=WE created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:23.776+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/WE\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:23.872+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:23.876+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:23Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:23.969+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.166+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.167+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=Yg created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.174+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Yg\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=10m created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.269+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/10m\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=Xw created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.170+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Xw\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=Z5 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Z5\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.274+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=Y2 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.275+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Y2\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=XO created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.168+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/XO\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.370+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.369+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=11Q created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.468+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/11Q\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.474+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=10W created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/10W\"}" source=console
+
+running (0m39.0s), 300/300 VUs, 4439 complete and 0 interrupted iterations
+creates   [  65% ] 300/300 VUs  0m39.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.669+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.766+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.768+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=11d created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.768+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/11d\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=11Z created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.774+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/11Z\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="cross resolve wrong: status=500 code=Z7 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:24.777+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Z7\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.867+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.868+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:24Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:24.975+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.065+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.070+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=12r created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.068+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/12r\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.074+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=11C created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.166+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/11C\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=Zm created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.171+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/Zm\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=12D created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.275+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/12D\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=13L created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.269+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/13L\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=12h created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.275+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/12h\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=12d created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.277+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/12d\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.071+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=13M created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.371+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/13M\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=13G created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.376+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/13G\"}" source=console
+
+running (0m40.0s), 299/300 VUs, 4598 complete and 0 interrupted iterations
+creates   [  67% ] 299/300 VUs  0m40.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.468+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=14y created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.666+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/14y\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=11r created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.566+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/11r\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.670+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.670+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.672+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.672+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=14E created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.770+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/14E\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.866+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="cross resolve wrong: status=500 code=131 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.672+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/131\"}" source=console
+time="2026-11-29T10:49:25Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:25.970+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=12O created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:25.972+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/12O\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.371+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=15U created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.378+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/15U\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.176+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.473+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.373+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.566+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m41.0s), 298/300 VUs, 4733 complete and 0 interrupted iterations
+creates   [  68% ] 298/300 VUs  0m41.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=14V created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/14V\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=15j created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.670+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/15j\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=153 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.675+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/153\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=15x created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.669+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/15x\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=12K created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.768+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/12K\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.870+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=15K created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.872+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/15K\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.965+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.966+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="cross resolve wrong: status=500 code=15l created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:26.968+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/15l\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.971+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.971+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:26Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.974+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:27.087+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:26.968+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:27.366+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="cross resolve wrong: status=500 code=13H created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:27.375+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/13H\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="cross resolve wrong: status=500 code=15Z created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:27.368+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/15Z\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:27.372+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="cross resolve wrong: status=500 code=15Y created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:27.375+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/15Y\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="cross resolve wrong: status=500 code=16v created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:27.573+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/16v\"}" source=console
+
+running (0m42.0s), 300/300 VUs, 4867 complete and 0 interrupted iterations
+creates   [  70% ] 300/300 VUs  0m42.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:27Z" level=warning msg="cross resolve wrong: status=500 code=17y created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:27.667+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/17y\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:27.575+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:27.770+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="cross resolve wrong: status=500 code=16p created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:27.766+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/16p\"}" source=console
+time="2026-11-29T10:49:27Z" level=warning msg="cross resolve wrong: status=500 code=18V created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:27.973+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/18V\"}" source=console
+time="2026-11-29T10:49:28Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:28.168+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:28Z" level=warning msg="cross resolve wrong: status=500 code=17Z created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:28.268+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/17Z\"}" source=console
+time="2026-11-29T10:49:28Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:28.573+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m43.0s), 300/300 VUs, 5041 complete and 0 interrupted iterations
+creates   [  72% ] 300/300 VUs  0m43.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:28Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:28.575+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:28Z" level=warning msg="cross resolve wrong: status=500 code=1b6 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:28.869+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1b6\"}" source=console
+time="2026-11-29T10:49:28Z" level=warning msg="cross resolve wrong: status=500 code=197 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:28.874+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/197\"}" source=console
+time="2026-11-29T10:49:29Z" level=warning msg="cross resolve wrong: status=500 code=1cg created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:29.268+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1cg\"}" source=console
+time="2026-11-29T10:49:29Z" level=warning msg="cross resolve wrong: status=500 code=1d4 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:29.574+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1d4\"}" source=console
+
+running (0m44.0s), 296/300 VUs, 5182 complete and 0 interrupted iterations
+creates   [  73% ] 296/300 VUs  0m44.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:29Z" level=warning msg="cross resolve wrong: status=500 code=199 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:29.674+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/199\"}" source=console
+time="2026-11-29T10:49:30Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:30.067+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:30Z" level=warning msg="cross resolve wrong: status=500 code=1cj created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:30.168+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1cj\"}" source=console
+
+running (0m45.0s), 298/300 VUs, 5347 complete and 0 interrupted iterations
+creates   [  75% ] 298/300 VUs  0m45.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:31Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:30.973+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:31Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:31.270+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:31Z" level=warning msg="cross resolve wrong: status=500 code=1fq created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:31.471+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1fq\"}" source=console
+
+running (0m46.0s), 300/300 VUs, 5486 complete and 0 interrupted iterations
+creates   [  77% ] 300/300 VUs  0m46.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:31Z" level=warning msg="cross resolve wrong: status=500 code=1i6 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:31.973+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1i6\"}" source=console
+time="2026-11-29T10:49:32Z" level=warning msg="cross resolve wrong: status=500 code=1jv created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:32.575+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1jv\"}" source=console
+
+running (0m47.0s), 299/300 VUs, 5649 complete and 0 interrupted iterations
+creates   [  78% ] 299/300 VUs  0m47.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:32Z" level=warning msg="cross resolve wrong: status=500 code=1ki created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:32.770+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1ki\"}" source=console
+time="2026-11-29T10:49:32Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:32.672+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:32Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:32.969+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:32Z" level=warning msg="cross resolve wrong: status=500 code=1ew created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:32.871+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1ew\"}" source=console
+time="2026-11-29T10:49:33Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:33.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m48.0s), 300/300 VUs, 5780 complete and 0 interrupted iterations
+creates   [  80% ] 300/300 VUs  0m48.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:33Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:33.768+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:34Z" level=warning msg="cross resolve wrong: status=500 code=1lt created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:34.066+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1lt\"}" source=console
+time="2026-11-29T10:49:34Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:34.068+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:34Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:34.066+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:34Z" level=warning msg="cross resolve wrong: status=500 code=1np created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:34.268+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1np\"}" source=console
+time="2026-11-29T10:49:34Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:34.466+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:34Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:34.473+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m49.0s), 296/300 VUs, 5918 complete and 0 interrupted iterations
+creates   [  82% ] 296/300 VUs  0m49.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:34Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:34.971+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:35Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:35.175+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:35Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:35.374+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m50.0s), 294/300 VUs, 6070 complete and 0 interrupted iterations
+creates   [  83% ] 294/300 VUs  0m50.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:35Z" level=warning msg="cross resolve wrong: status=500 code=1lr created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:35.672+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1lr\"}" source=console
+time="2026-11-29T10:49:35Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:35.867+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:35Z" level=warning msg="cross resolve wrong: status=500 code=1nS created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:35.971+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1nS\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="cross resolve wrong: status=500 code=1so created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:36.065+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1so\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:35.976+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="cross resolve wrong: status=500 code=1pT created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:36.079+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1pT\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:36.172+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:36.569+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m51.0s), 294/300 VUs, 6251 complete and 0 interrupted iterations
+creates   [  85% ] 294/300 VUs  0m51.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:36Z" level=warning msg="cross resolve wrong: status=500 code=1oL created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:36.668+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1oL\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="cross resolve wrong: status=500 code=1qj created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:36.870+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1qj\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="cross resolve wrong: status=500 code=1um created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:36.876+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1um\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:36.968+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:36Z" level=warning msg="cross resolve wrong: status=500 code=1tj created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:36.974+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1tj\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:36.970+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.174+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.267+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="cross resolve wrong: status=500 code=1pm created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:37.071+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1pm\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="cross resolve wrong: status=500 code=1tP created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:37.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1tP\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="cross resolve wrong: status=500 code=1uC created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:37.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1uC\"}" source=console
+
+running (0m52.0s), 299/300 VUs, 6388 complete and 0 interrupted iterations
+creates   [  87% ] 299/300 VUs  0m52.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.667+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.668+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.766+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.773+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="cross resolve wrong: status=500 code=1tF created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:37.869+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1tF\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="cross resolve wrong: status=500 code=1uK created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:37.874+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1uK\"}" source=console
+time="2026-11-29T10:49:37Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:37.875+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="cross resolve wrong: status=500 code=1rt created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:37.974+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1rt\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.071+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.072+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.077+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.166+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.166+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.170+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="cross resolve wrong: status=500 code=1wj created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:38.071+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1wj\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.173+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:38.172+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="cross resolve wrong: status=500 code=1wh created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:38.466+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1wh\"}" source=console
+
+running (0m53.0s), 293/300 VUs, 6535 complete and 0 interrupted iterations
+creates   [  88% ] 293/300 VUs  0m53.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:38Z" level=warning msg="cross resolve wrong: status=500 code=1r2 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:38.668+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1r2\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="cross resolve wrong: status=500 code=1tr created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:38.668+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1tr\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="cross resolve wrong: status=500 code=1xd created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:38.965+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1xd\"}" source=console
+time="2026-11-29T10:49:38Z" level=warning msg="cross resolve wrong: status=500 code=1uM created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:38.970+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1uM\"}" source=console
+time="2026-11-29T10:49:39Z" level=warning msg="cross resolve wrong: status=500 code=1xL created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:39.074+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1xL\"}" source=console
+time="2026-11-29T10:49:39Z" level=warning msg="cross resolve wrong: status=500 code=1yt created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:39.166+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1yt\"}" source=console
+time="2026-11-29T10:49:39Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:39.167+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:39Z" level=warning msg="cross resolve wrong: status=500 code=1y2 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:39.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1y2\"}" source=console
+
+running (0m54.0s), 292/300 VUs, 6688 complete and 0 interrupted iterations
+creates   [  90% ] 292/300 VUs  0m54.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:39Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:39.674+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:39Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:39.767+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:39Z" level=warning msg="cross resolve wrong: status=500 code=1AZ created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:39.972+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1AZ\"}" source=console
+time="2026-11-29T10:49:39Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:39.970+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:39.875+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="cross resolve wrong: status=500 code=1At created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:40.073+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1At\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="cross resolve wrong: status=500 code=1ze created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:39.975+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1ze\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.168+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.068+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.170+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="cross resolve wrong: status=500 code=1zs created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:40.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1zs\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="cross resolve wrong: status=500 code=1zG created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:40.466+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1zG\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="cross resolve wrong: status=500 code=1Bm created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:40.468+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Bm\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.475+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.572+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m55.0s), 297/300 VUs, 6829 complete and 0 interrupted iterations
+creates   [  92% ] 297/300 VUs  0m55.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.666+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.667+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="cross resolve wrong: status=500 code=1Ad created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:40.576+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Ad\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.671+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:40Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:40.976+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.069+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.265+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="cross resolve wrong: status=500 code=1CL created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1CL\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="cross resolve wrong: status=500 code=1CJ created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1CJ\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="cross resolve wrong: status=500 code=1BE created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1BE\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.370+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="cross resolve wrong: status=500 code=1yG created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.371+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1yG\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="cross resolve wrong: status=500 code=1yy created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.469+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1yy\"}" source=console
+
+running (0m56.0s), 297/300 VUs, 6956 complete and 0 interrupted iterations
+creates   [  93% ] 297/300 VUs  0m56.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.667+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.667+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.674+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.675+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="cross resolve wrong: status=500 code=1Dq created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.869+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Dq\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:41.874+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:41Z" level=warning msg="cross resolve wrong: status=500 code=1ER created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.871+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1ER\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1DI created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:41.972+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1DI\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:42.076+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1D4 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.074+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1D4\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:42.171+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:42.175+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1AO created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.267+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1AO\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1D6 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.171+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1D6\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1Fo created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.272+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Fo\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:42.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1Fa created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.372+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Fa\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1En created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.473+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1En\"}" source=console
+
+running (0m57.0s), 299/300 VUs, 7107 complete and 0 interrupted iterations
+creates   [  95% ] 299/300 VUs  0m57.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:42Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:42.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="cross resolve wrong: status=500 code=1F8 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.673+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1F8\"}" source=console
+time="2026-11-29T10:49:42Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:42.970+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="cross resolve wrong: status=500 code=1Gg created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:42.978+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Gg\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:42.974+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="cross resolve wrong: status=500 code=1Gj created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.170+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Gj\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="cross resolve wrong: status=500 code=1EP created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.171+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1EP\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:43.176+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="cross resolve wrong: status=500 code=1Gv created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.269+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Gv\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:43.275+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:43.274+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:43.273+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="cross resolve wrong: status=500 code=1GN created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.567+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1GN\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:43.568+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:43.571+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m58.0s), 290/300 VUs, 7251 complete and 0 interrupted iterations
+creates   [  97% ] 290/300 VUs  0m58.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:43Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:43.666+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="cross resolve wrong: status=500 code=1Ih created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.770+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Ih\"}" source=console
+time="2026-11-29T10:49:43Z" level=warning msg="cross resolve wrong: status=500 code=1HN created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.774+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1HN\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.067+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="cross resolve wrong: status=500 code=1H1 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.974+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1H1\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="cross resolve wrong: status=500 code=1Je created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.871+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Je\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="cross resolve wrong: status=500 code=1Iv created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:44.070+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Iv\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.169+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="cross resolve wrong: status=500 code=1HM created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.868+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1HM\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="cross resolve wrong: status=500 code=1HL created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:43.968+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1HL\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="cross resolve wrong: status=500 code=1I2 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:44.367+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1I2\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.467+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.471+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (0m59.0s), 299/300 VUs, 7419 complete and 0 interrupted iterations
+creates   [  98% ] 299/300 VUs  0m59.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.666+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.570+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.675+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.765+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:44Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:44.775+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.070+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="cross resolve wrong: status=500 code=1LW created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:45.172+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1LW\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="cross resolve wrong: status=500 code=1Mv created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:45.370+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Mv\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="cross resolve wrong: status=500 code=1LB created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:45.370+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1LB\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.469+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="cross resolve wrong: status=500 code=1Ma created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:45.476+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Ma\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="cross resolve wrong: status=500 code=1N4 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:45.276+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1N4\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.466+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.472+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (1m00.0s), 297/300 VUs, 7583 complete and 0 interrupted iterations
+creates   [ 100% ] 297/300 VUs  1m00.0s/1m0s  300.00 iters/s
+time="2026-11-29T10:49:45Z" level=warning msg="cross resolve wrong: status=500 code=1M0 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:45.577+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1M0\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.866+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.777+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:45Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.966+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:45.875+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:46.070+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:46.172+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:46.276+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+
+running (1m01.0s), 203/300 VUs, 7680 complete and 0 interrupted iterations
+creates ↓ [ 100% ] 300/300 VUs  1m0s  300.00 iters/s
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1NF created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.667+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1NF\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1ND created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.669+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1ND\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1N5 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.767+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1N5\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:46.771+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1Nq created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.775+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Nq\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1Pp created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.870+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Pp\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1P8 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.874+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1P8\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:46.876+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1Nk created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.968+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Nk\"}" source=console
+time="2026-11-29T10:49:46Z" level=warning msg="cross resolve wrong: status=500 code=1Pq created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:46.969+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Pq\"}" source=console
+time="2026-11-29T10:49:47Z" level=warning msg="cross resolve wrong: status=500 code=1Oa created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:47.167+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Oa\"}" source=console
+time="2026-11-29T10:49:47Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:47.169+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:47Z" level=warning msg="create failed: status=500 instance=2 body={\"timestamp\":\"2026-11-29T10:49:47.375+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/links\"}" source=console
+time="2026-11-29T10:49:47Z" level=warning msg="cross resolve wrong: status=500 code=1PD created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:47.472+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1PD\"}" source=console
+time="2026-11-29T10:49:47Z" level=warning msg="cross resolve wrong: status=500 code=1Ps created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:47.474+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1Ps\"}" source=console
+time="2026-11-29T10:49:47Z" level=warning msg="cross resolve wrong: status=500 code=1R5 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:47.476+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1R5\"}" source=console
+time="2026-11-29T10:49:47Z" level=warning msg="cross resolve wrong: status=500 code=1P6 created_on=1 resolved_on=2 location=undefined body={\"timestamp\":\"2026-11-29T10:49:47.566+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/1P6\"}" source=console
+
+running (1m02.0s), 045/300 VUs, 7838 complete and 0 interrupted iterations
+creates ↓ [ 100% ] 300/300 VUs  1m0s  300.00 iters/s
+
+     ✗ create is 201
+      ↳  97% — ✓ 7685 / ✗ 198
+     ✗ resolves to the same URL on the next instance
+      ↳  97% — ✓ 7500 / ✗ 185
+
+     checks.........................: 97.53% 15185 out of 15568
+     create_bad.....................: 198    3.18441/s
+     created_ok.....................: 7685   123.596926/s
+     ✓ { instance:1 }...............: 2687   43.214696/s
+     ✓ { instance:2 }...............: 2405   38.679324/s
+     ✓ { instance:3 }...............: 2593   41.702905/s
+   ✗ cross_resolve_bad..............: 185    2.975333/s
+     cross_resolve_ok...............: 7500   120.621593/s
+     data_received..................: 3.1 MB 49 kB/s
+     data_sent......................: 2.5 MB 40 kB/s
+     dropped_iterations.............: 10118  162.726571/s
+     http_req_blocked...............: avg=40.24µs min=2.29µs  med=6.38µs   p(95)=257.48µs p(99)=670.82µs max=9.19ms   count=15568
+     http_req_connecting............: avg=26.32µs min=0s      med=0s       p(95)=179.93µs p(99)=554.31µs max=9.06ms   count=15568
+     http_req_duration..............: avg=1.15s   min=2.16ms  med=389.26ms p(95)=4.27s    p(99)=5.48s    max=7.88s    count=15568
+       { expected_response:true }...: avg=1.06s   min=2.16ms  med=373.65ms p(95)=3.98s    p(99)=5.17s    max=6.78s    count=15185
+     http_req_failed................: 2.46%  383 out of 15568
+     ✗ { name:create }..............: 2.51%  198 out of 7883
+     ✗ { name:resolve_cross }.......: 2.40%  185 out of 7685
+     http_req_receiving.............: avg=3.67ms  min=18.71µs med=86.97µs  p(95)=2.09ms   p(99)=96.85ms  max=297.42ms count=15568
+     http_req_sending...............: avg=28.85µs min=6.15µs  med=22.02µs  p(95)=59.02µs  p(99)=105.08µs max=5.57ms   count=15568
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s       p(95)=0s       p(99)=0s       max=0s       count=15568
+     http_req_waiting...............: avg=1.14s   min=1.99ms  med=385.65ms p(95)=4.27s    p(99)=5.48s    max=7.88s    count=15568
+     http_reqs......................: 15568  250.378262/s
+     iteration_duration.............: avg=2.27s   min=6.35ms  med=1.97s    p(95)=5.45s    p(99)=6.36s    max=8.08s    count=7883 
+     iterations.....................: 7883   126.781336/s
+     vus............................: 45     min=45             max=300
+     vus_max........................: 300    min=172            max=300
+
+
+running (1m02.2s), 000/300 VUs, 7883 complete and 0 interrupted iterations
+creates ✓ [ 100% ] 000/300 VUs  1m0s  300.00 iters/s
+time="2026-11-29T10:49:48Z" level=error msg="thresholds on metrics 'cross_resolve_bad, http_req_failed{name:create}, http_req_failed{name:resolve_cross}' have been crossed"

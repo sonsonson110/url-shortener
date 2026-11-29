@@ -1,0 +1,8 @@
+FAIL  k6 finished and its thresholds passed: exit 99
+FAIL  no failed creates: failed rate 0.015066616859668784
+PASS  every create was answered 201 and counted: 7910 creates
+PASS  rows inserted == successful creates: 7910 rows vs 7910 creates
+PASS  all short codes distinct: 7910 distinct of 7910; duplicates: none
+PASS  every instance created links: per instance (k6): [2641, 2734, 2535]
+PASS  app counters agree with the database: links.created per instance: [2641, 2734, 2535], sum 7910
+FAIL  cross-instance resolves all correct: 7795 correct, 115 wrong, failed rate 0.014538558786346398
