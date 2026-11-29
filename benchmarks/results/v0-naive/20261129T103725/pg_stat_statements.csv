@@ -1,0 +1,5 @@
+calls,total_ms,mean_ms,rows,query
+749408,39143.3,0.052,749408,"select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.s"
+7501,377.4,0.050,7501,"insert into links (created_at,expires_at,hit_count,long_url,short_code,id) values ($1,$2,$3,$4,$5,$6)"
+7501,88.5,0.012,7501,SELECT nextval('links_id_seq')
+1,0.1,0.095,1,SELECT pg_stat_statements_reset()

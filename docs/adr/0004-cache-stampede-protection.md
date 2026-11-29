@@ -1,0 +1,101 @@
+# 0004. Cache Stampede Protection for Redirect Cache
+
+**Status:** Proposed (draft from the owner's stated reasoning; becomes Accepted once the owner confirms the Decision and Consequences in their own words)
+
+**Date:** 2026-11-25
+
+## Context
+
+v2 adds a Redis cache-aside layer in front of the redirect lookup (`GET /{code}`), TTL 60 s. Key popularity is Zipf(s=1), so a few keys take a large share of traffic (the top key gets about 6% of requests, roughly 180 req/s at 3000 req/s). When a hot key's entry expires, every request that arrives before the first reload finishes also misses and queries Postgres for the same row. That burst is a cache stampede.
+
+Constraints:
+
+- The baseline shows the database is cheap per lookup (about 0.05 ms) and at about 47% CPU at 3000 req/s, so a stampede may not hurt much. The value of protection here is mainly bounded DB load and a defensible design, and it must be measured, not assumed.
+- Links can change (delete, expiry, and possibly update later). The cache should not keep serving a changed or removed link longer than necessary.
+- Request threads are limited (Tomcat default 200 unless configured). Anything that makes requests wait must be short, or a hot key could block the whole app.
+
+## Options Considered
+
+### A. Per-key lock (single-flight)
+
+On a miss, one request takes a short-lived lock for that key and loads from Postgres. Others wait briefly and re-read the cache.
+
+**Pros:** One DB load per key per expiry; deterministic; the cached value stays a plain value; no staleness beyond the TTL.
+
+**Cons:** Waiting requests see extra latency and hold a thread; the lock needs its own TTL in case the holder dies; one more Redis round trip on a miss.
+
+### B. Probabilistic early refresh (XFetch)
+
+Each hit may refresh the entry before expiry, with a probability that rises as expiry nears.
+
+**Pros:** No waiting, no lock.
+
+**Cons:** The cached value must carry load time and load cost metadata, which makes it larger; it is probabilistic, so there is no guarantee that only one request reloads.
+
+### C. Serve-stale-while-refreshing
+
+Keep a soft and a hard TTL; after the soft TTL, return the old value and refresh in the background.
+
+**Pros:** No one waits; one reload.
+
+**Cons:** Changed or deleted links can be served for up to the hard TTL; usually still needs a lock to make the refresh single.
+
+## Decision
+
+Option A, a per-key lock.
+
+Owner's reasoning:
+
+- Over C: when a link is updated or deleted, the cache should stay up to date, and serving stale values until a hard TTL works against that.
+- Over B: it can bloat the cached value, and it is not deterministic.
+
+Parameters (initial values, to be checked by benchmark):
+
+| Parameter | Value | Why |
+|---|---|---|
+| Lock TTL | 2 s | Safety net only. The reload takes about 0.05 ms, so a live holder releases in milliseconds. The TTL matters only if the holder crashes. |
+| Loser poll interval | 10 ms | A loser returns as soon as the winner fills the cache. |
+| Loser wait cap | 200 ms | After this, the loser queries Postgres itself. The lookup is cheap, so a fall-through costs little. |
+
+A fixed wait of 3 s (lock 2 s, worst case 5 s) was considered and rejected. The winner fills the cache in milliseconds, so a 3 s sleep is about 1000 times longer than needed. With about 180 req/s on the top key, roughly 540 threads would be asleep at once, more than the default 200 request threads, which would stall every key, not only the hot one. The "5 s is a common UX limit" argument did not hold: the usual response-time references are 0.1 s, 1 s and 10 s, and a redirect is expected to be near-instant.
+
+## Consequences
+
+Draft, to be confirmed or rewritten by the owner:
+
+- A request that loses the lock waits at most 200 ms, then goes to Postgres. Worst-case extra latency on a miss is about 0.2 s, and only for requests that arrive during a reload of the same key.
+- If the lock holder crashes, the lock expires after 2 s. Losers never wait that long because they give up after 200 ms.
+- When a loser falls through, several requests may query Postgres for the same key. This only happens if the winner is slow, and it is bounded by the wait cap.
+- The lock controls who reloads. It does not make the cache fresh after an update or delete; that needs explicit invalidation (delete the cache key on write) on top of the 60 s TTL. Today the API has no update or delete endpoint, so only expiry (410) applies.
+- Each miss costs extra Redis calls (try to take the lock, then release it).
+- Behavior when Redis is down (fail open to Postgres, or fail closed) is a separate decision, to be recorded in its own ADR.
+- Revisit if the benchmark shows lock contention in the tail latency, or if Postgres shows no stampede at all without the lock (then the lock may not be worth its cost).
+
+Agent-drafted from the 2026-11-29 benchmarks (see Evidence), at the owner's request; not the owner's words:
+
+- Under steady Zipf traffic with a 60 s TTL the lock is almost never contended (< 0.1% of misses) but costs three Redis calls on every miss: about +30 points of app CPU and a lower knee (about 4,100 vs 4,630 req/s). The revisit condition above is met.
+- Options for the owner: keep the lock but default `CACHE_LOCK_ENABLED` to false until a cold-burst experiment shows a benefit; make it cheaper (for example skip the re-check `GET`, or lock only keys known to be hot); or keep it on and accept the cost as insurance against a cold-cache burst.
+
+## Evidence
+
+Benchmarks of 2026-11-29 (`benchmarks/REPORT.md`, sections v2-redis-cache and v3-stampede-protection; raw
+results in `benchmarks/results/v2-redis-cache/` and `benchmarks/results/v3-stampede-protection/`). Same
+build (`8c475ac`), lock switched with `CACHE_LOCK_ENABLED`; steady Zipf(s=1) traffic at 2500 req/s, TTL 60 s,
+3 runs each.
+
+- **Lock contention:** per run, about 318,000 cache misses; 317,210–318,572 took the lock uncontended,
+  183–203 waited and were served by the winner, 8–19 hit the 200 ms wait cap, 5–11 found the value on
+  the re-check. The lock removed fewer than 0.1% of misses from Postgres.
+- **DB loads without the lock:** Postgres received exactly one query per miss (about 316,000 per run);
+  from the v3 counters, concurrent misses on one key are a few hundred per 5 minutes. Not measured per
+  key per expiry.
+- **Cost of the lock:** steady-state app CPU 111–113% → 140–144%, Redis CPU 16–17% → 28%, steady-state
+  p95 6.9 → 11.5 ms and p99 18.5 → 32.5 ms (medians of 10-second windows), p99 < 200 ms up to about
+  4,100 req/s instead of about 4,630. With little CPU headroom left, the startup burst at the beginning
+  of each measured run lasted about 100 s and dropped about 25,000 requests (v2: 10–40 s).
+- **Postgres CPU:** 21–23% with or without the lock (v0: 54–57%).
+- **Not measured:** request thread usage on the hot key, and behaviour in a cold-cache or hot-key expiry
+  burst, the case the lock is meant for. This scenario does not produce one.
+
+The Consequences draft says to revisit "if Postgres shows no stampede at all without the lock (then the
+lock may not be worth its cost)". Under this workload that condition is met; the decision is the owner's.

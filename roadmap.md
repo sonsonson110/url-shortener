@@ -88,8 +88,8 @@ You can start applying for jobs after week 18. Phases 0–2 already make a stron
 - [x] Schema and migrations
 - [x] Create and redirect endpoints with tests
 - [x] ID generation ADR (alternatives considered)
-- [ ] Redis cache-aside with stampede protection
-- [ ] Benchmark report with before/after table
+- [x] Redis cache-aside with stampede protection
+- [x] Benchmark report with before/after table
 - [ ] 3-instance deployment with collision test
 - [ ] Failure tests: Redis down, pod killed
 - [ ] Helm chart
@@ -217,7 +217,7 @@ Use this for every “naive vs. optimized” comparison in all chapters.
 3. Run migrations and seed the same dataset (for example 10M URLs, same random seed)
 4. Warm up for 1–2 minutes and discard those results
 5. Run the k6 scenario
-6. Export results to `benchmarks/results/<version>/<timestamp>.json`
+6. Export results to `benchmarks/results/<version>/<timestamp>/` (summary, time series, environment, DB and container stats)
 7. Tear everything down
 
 **Workload design:**
@@ -253,7 +253,7 @@ benchmarks/
   k6/scenarios/redirect-read-heavy.js
   k6/scenarios/create-burst.js
   scripts/run-bench.sh
-  results/v0-naive/<timestamp>.json
+  results/v0-naive/<timestamp>/
   REPORT.md
 ```
 
