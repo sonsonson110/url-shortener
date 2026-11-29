@@ -106,9 +106,18 @@ def cpu(d, start, end):
         t = int(row[0])
         if start <= t <= end:
             name = re.sub(r"_run_.*", "", row[1]).replace("urlshortener-bench", "").strip("-_")
-            name = re.sub(r"-1$", "", name)
             acc[name].append(float(row[2].rstrip("%")))
-    return {k: round(statistics.mean(v)) for k, v in acc.items()}
+    out = {}
+    for k, v in acc.items():
+        m = re.fullmatch(r"(\w+)-(\d+)", k)
+        if m and m.group(1) == "app":
+            out[f"app{m.group(2)}"] = round(statistics.mean(v))  # one entry per instance
+        else:
+            out[m.group(1) if m else k] = round(statistics.mean(v))
+    instances = [v for k, v in out.items() if re.fullmatch(r"app\d+", k)]
+    if instances:
+        out["app"] = sum(instances)  # all instances together, in % of one CPU
+    return out
 
 
 def burst(d, start):

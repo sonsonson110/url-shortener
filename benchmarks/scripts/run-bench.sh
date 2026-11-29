@@ -15,6 +15,8 @@
 #        FLUSH_AT="90 180 270"   cold-cache burst: FLUSHDB Redis at these seconds into the measurement;
 #                                 each flush's epoch goes to events.txt; also starts the burst sampler
 #                                 (samplers/burst.sh); analyse with benchmarks/scripts/coldburst.py
+#        APP_REPLICAS=1           app instances; k6 sends requests round robin to them (no load balancer)
+#        APP_CPU_QUOTA=200000     CPU quota per instance (100000 = 1 CPU); e.g. 3 x 66667 = 2 CPUs in total
 #        BUCKET=10 (timeseries.csv bucket, seconds)  KEEP_RAW=1 (keep raw k6 json.gz files)
 #
 # The app image is built from APP_SRC (default: this working tree). Check out the version first, or
@@ -45,6 +47,8 @@ if [[ "$MODE" == "measure" ]]; then CONTINUOUS=${CONTINUOUS:-1}; else CONTINUOUS
 SAMPLE=${SAMPLE:-1}
 GATE=${GATE:-1}
 FLUSH_AT=${FLUSH_AT:-}
+APP_REPLICAS=${APP_REPLICAS:-1}
+export APP_CPU_QUOTA=${APP_CPU_QUOTA:-200000}
 export MODE RATE SEED_ROWS DURATION WARMUP_RAMP WARMUP_HOLD WARMUP_START
 
 if [[ "$CONTINUOUS" == "1" && ( "$MODE" != "measure" || "$WARMUP_SHAPE" != "ramp" ) ]]; then
@@ -68,7 +72,7 @@ mkdir -p "$BENCH_OUT"
 
 COMPOSE=(docker compose -f "$ROOT/deploy/docker-compose.bench.yml")
 PSQL=("${COMPOSE[@]}" exec -T postgres psql -U urlshortener -d urlshortener -v ON_ERROR_STOP=1)
-K6_ENV=(-e MODE -e RATE -e SEED_ROWS -e DURATION -e WARMUP_RAMP -e WARMUP_HOLD -e WARMUP_START)
+K6_ENV=(-e MODE -e RATE -e SEED_ROWS -e DURATION -e WARMUP_RAMP -e WARMUP_HOLD -e WARMUP_START -e BASE_URLS)
 TIMESERIES="$ROOT/benchmarks/scripts/timeseries.py"
 
 BG_PIDS=()
@@ -84,7 +88,12 @@ cleanup
 dirty() { [[ -n "$(git -C "$1" status --porcelain -- . ':!benchmarks/results')" ]] && echo yes || echo no; }
 
 echo "== [$VERSION] starting clean stack (app from $APP_SRC)"
-"${COMPOSE[@]}" up -d --build --wait postgres app
+"${COMPOSE[@]}" up -d --build --wait --scale app="$APP_REPLICAS" postgres app
+# One URL per app container, by container name (resolvable on the compose network).
+BASE_URLS=$(docker ps --filter label=com.docker.compose.project=urlshortener-bench \
+  --filter label=com.docker.compose.service=app --format '{{.Names}}' | sort | sed 's|.*|http://&:8080|' | paste -sd, -)
+export BASE_URLS
+[[ $(tr ',' '\n' <<< "$BASE_URLS" | wc -l) == "$APP_REPLICAS" ]] || { echo "expected $APP_REPLICAS app containers, got: $BASE_URLS" >&2; exit 1; }
 
 echo "== seeding $SEED_ROWS rows"
 SEED_START=$(date +%s)
@@ -97,6 +106,7 @@ SEED_SECONDS=$(( $(date +%s) - SEED_START ))
   echo "mode=$MODE rate=$RATE seed_rows=$SEED_ROWS warmup_rate=$WARMUP_RATE duration=$DURATION"
   echo "warmup_shape=$WARMUP_SHAPE warmup=\"$WARMUP_DESC\" continuous=$CONTINUOUS sample=$SAMPLE"
   echo "flush_at=\"$FLUSH_AT\""
+  echo "app_replicas=$APP_REPLICAS app_cpu_quota=$APP_CPU_QUOTA base_urls=$BASE_URLS"
   echo "seed_seconds=$SEED_SECONDS (setup time, not a benchmark result)"
   # What the app container actually got, not what the shell meant to pass ("unset" on versions without it).
   echo "cache_lock_enabled=$("${COMPOSE[@]}" exec -T app printenv CACHE_LOCK_ENABLED 2>/dev/null || echo unset)"
@@ -121,7 +131,17 @@ reset_counters() {
   "${PSQL[@]}" -qc "SELECT pg_stat_statements_reset()" > /dev/null
   # Cache counters (no-ops on versions without Redis).
   "${COMPOSE[@]}" exec -T redis redis-cli CONFIG RESETSTAT > /dev/null 2>&1 || true
-  "${COMPOSE[@]}" exec -T app wget -qO- http://localhost:8080/actuator/prometheus > "$BENCH_OUT/app-metrics-before.prom" || true
+  snapshot_app_metrics before
+}
+
+# app-metrics[-before].prom for one instance; app-metrics[-before]-<N>.prom per instance when scaled.
+snapshot_app_metrics() {
+  local tag=${1:+-$1}
+  for i in $(seq 1 "$APP_REPLICAS"); do
+    local f="$BENCH_OUT/app-metrics$tag.prom"
+    [[ "$APP_REPLICAS" -gt 1 ]] && f="$BENCH_OUT/app-metrics$tag-$i.prom"
+    "${COMPOSE[@]}" exec -T --index="$i" app wget -qO- http://localhost:8080/actuator/prometheus > "$f" || true
+  done
 }
 
 start_docker_stats() {
@@ -138,14 +158,18 @@ start_docker_stats() {
 if [[ "$SAMPLE" == "1" ]]; then
   # One long-running loop per container (no docker exec per sample). Lines: "<epoch> <source> <metric> <value>".
   S="$ROOT/benchmarks/scripts/samplers"
-  "${COMPOSE[@]}" exec -T -e INSTANCE=1 app sh -c "$(cat "$S/app.sh")" >> "$BENCH_OUT/samples.txt" 2>/dev/null &
-  BG_PIDS+=($!)
+  for i in $(seq 1 "$APP_REPLICAS"); do
+    "${COMPOSE[@]}" exec -T --index="$i" -e INSTANCE="$i" app sh -c "$(cat "$S/app.sh")" >> "$BENCH_OUT/samples.txt" 2>/dev/null &
+    BG_PIDS+=($!)
+  done
   "${COMPOSE[@]}" exec -T postgres sh -c "$(cat "$S/postgres.sh")" >> "$BENCH_OUT/samples.txt" 2>/dev/null &
   BG_PIDS+=($!)
   "${COMPOSE[@]}" exec -T redis sh -c "$(cat "$S/redis.sh")" >> "$BENCH_OUT/samples.txt" 2>/dev/null &
   BG_PIDS+=($!)
 fi
 if [[ -n "$FLUSH_AT" ]]; then
+  # The burst sampler reads the app's counters from "app:8080", i.e. one instance: single instance only.
+  [[ "$APP_REPLICAS" == "1" ]] || { echo "FLUSH_AT needs APP_REPLICAS=1" >&2; exit 2; }
   "${COMPOSE[@]}" exec -T redis sh -c "$(cat "$ROOT/benchmarks/scripts/samplers/burst.sh")" >> "$BENCH_OUT/samples.txt" 2>/dev/null &
   BG_PIDS+=($!)
 fi
@@ -219,7 +243,7 @@ if [[ "${KEEP_RAW:-0}" != "1" ]]; then rm -f "$BENCH_OUT/raw.json.gz" "$BENCH_OU
 
 "${PSQL[@]}" -c "\\copy (SELECT calls, round(total_exec_time::numeric,1) AS total_ms, round(mean_exec_time::numeric,3) AS mean_ms, rows, left(query,120) AS query FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 15) TO STDOUT WITH CSV HEADER" \
   > "$BENCH_OUT/pg_stat_statements.csv"
-"${COMPOSE[@]}" exec -T app wget -qO- http://localhost:8080/actuator/prometheus > "$BENCH_OUT/app-metrics.prom" || true
+snapshot_app_metrics
 "${COMPOSE[@]}" exec -T redis redis-cli INFO > "$BENCH_OUT/redis-info.txt" 2>/dev/null || rm -f "$BENCH_OUT/redis-info.txt"
 "${COMPOSE[@]}" logs --no-color postgres > "$BENCH_OUT/postgres.log" 2>&1 || true
 

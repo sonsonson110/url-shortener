@@ -74,6 +74,10 @@ db-shell: ## Open psql shell in the running Postgres container
 bench: ## Full benchmark run for VERSION (clean stack, seed, warm-up, k6, save, tear down)
 	VERSION=$(VERSION) benchmarks/scripts/run-bench.sh
 
+.PHONY: test-multi-instance
+test-multi-instance: ## Collision test: 3 app instances create links at once; SQL checks for duplicate codes (~3 min)
+	benchmarks/scripts/multi-instance-collision.sh
+
 .PHONY: bench-saturation
 bench-saturation: ## Ramp load to find the saturation point (RATE = peak req/s of the ramp)
 	VERSION=$(VERSION) MODE=saturation RATE=$${RATE:-3000} benchmarks/scripts/run-bench.sh

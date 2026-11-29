@@ -86,9 +86,13 @@ services:
       # Exposes tomcat_threads_busy/current for the per-second samples. Same for every version.
       SERVER_TOMCAT_MBEANREGISTRY_ENABLED: "true"
     ports:
-      - "18080:8080"   # smoke tests from the host; k6 uses the internal network
+      # Smoke tests from the host; k6 uses the internal network. A range so the app can be scaled
+      # (APP_REPLICAS in run-bench.sh): replica N gets the Nth free port of the range.
+      - "18080-18082:8080"
     cpu_period: 100000
-    cpu_quota: 200000   # = 2 CPUs
+    # Per replica. Default 200000 = 2 CPUs (one instance). run-bench.sh sets APP_CPU_QUOTA, e.g.
+    # 66667 per replica for 3 replicas = the same 2-CPU total.
+    cpu_quota: ${APP_CPU_QUOTA:-200000}
     mem_limit: 1g
     depends_on:
       postgres:

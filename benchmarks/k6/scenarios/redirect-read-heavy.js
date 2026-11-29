@@ -25,6 +25,14 @@ import { check } from "k6";
 import exec from "k6/execution";
 
 const BASE_URL = __ENV.BASE_URL || "http://localhost:8080";
+// Several app instances: BASE_URLS="http://a:8080,http://b:8080". Each request goes to the next one
+// (client-side round robin per VU, no load balancer). Requests are tagged with the instance index.
+const BASES = (__ENV.BASE_URLS || BASE_URL).split(",").map((s) => s.trim()).filter((s) => s);
+let rr = 0;
+function nextBase() {
+  const i = (rr++ + __VU) % BASES.length;
+  return [BASES[i], String(i + 1)];
+}
 const MODE = __ENV.MODE || "measure";
 const RATE = parseInt(__ENV.RATE || "500", 10);
 const SEED_ROWS = parseInt(__ENV.SEED_ROWS || "10000000", 10);
@@ -176,29 +184,35 @@ export const options = {
 };
 
 // Tags for one request: its endpoint name, plus its phase in phased mode.
-function tagsFor(name) {
-  if (MODE !== "phased") return { name };
-  const elapsed = Date.now() - exec.scenario.startTime;
-  return { name, phase: elapsed >= WARMUP_MS ? "measure" : "warmup" };
+function tagsFor(name, instance) {
+  const tags = { name };
+  if (BASES.length > 1) tags.instance = instance;
+  if (MODE === "phased") {
+    const elapsed = Date.now() - exec.scenario.startTime;
+    tags.phase = elapsed >= WARMUP_MS ? "measure" : "warmup";
+  }
+  return tags;
 }
 
 // ─── Scenarios ────────────────────────────────────────────────────────────────
 export function redirect() {
-  const res = http.get(`${BASE_URL}/${zipfCode()}`, {
+  const [base, instance] = nextBase();
+  const res = http.get(`${base}/${zipfCode()}`, {
     redirects: 0, // measure the redirect response, not the destination
-    tags: tagsFor("redirect"),
+    tags: tagsFor("redirect", instance),
     responseCallback: http.expectedStatuses(302),
   });
   check(res, { "redirect is 302": (r) => r.status === 302 });
 }
 
 export function create() {
+  const [base, instance] = nextBase();
   const res = http.post(
-    `${BASE_URL}/api/v1/links`,
+    `${base}/api/v1/links`,
     JSON.stringify({ longUrl: `https://example.com/article/${__VU}-${__ITER}-${Date.now()}` }),
     {
       headers: { "Content-Type": "application/json" },
-      tags: tagsFor("create"),
+      tags: tagsFor("create", instance),
       responseCallback: http.expectedStatuses(201),
     }
   );
