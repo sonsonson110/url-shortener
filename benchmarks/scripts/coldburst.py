@@ -16,6 +16,10 @@ For each flush in events.txt, over [flush - 30 s, flush + 30 s]:
                  flush can expire within 30 s, the TTL is 60 s)
   dup_Ns         duplicate loads = loads_Ns - keys_Ns (loads of a key that another request was already
                  loading or had just stored)
+  dup_Ns_lo/_hi  bounds on dup_Ns from the DBSIZE reads before and after the counter scrape (samples
+                 taken since the 2026-11-29 sampler change; older runs have only dup_Ns). The scrape can
+                 take hundreds of ms when the app is slow, which made dup_Ns alone go negative
+  scrape_ms_Ns   the longer of the two boundary samples' DBSIZE-to-DBSIZE times
   waited_hit_Ns, wait_timeout_Ns   lock outcomes in the first N s
 loads/keys come from samplers/burst.sh, which reads both in the same iteration, so they share a
 timestamp. Accuracy: one sample per second; a boundary sample can be up to ~0.1 s apart from the
@@ -67,8 +71,8 @@ def burst_series(d):
             v = float(value)
         except ValueError:
             continue
-        if metric == "dbsize":
-            rows[t]["dbsize"] = v
+        if metric in ("dbsize", "dbsize_after", "scrape_ms"):
+            rows[t][metric] = v
         else:
             key = summarize.label(metric, "result") or summarize.label(metric, "outcome")
             if key:
@@ -141,6 +145,12 @@ def analyse(d):
             ev[f"loads_{n}s"] = round(ld)
             ev[f"keys_{n}s"] = round(keys)
             ev[f"dup_{n}s"] = round(ld - keys)
+            if "dbsize_after" in s0 and "dbsize_after" in s1:
+                # The counters were read between the two DBSIZE reads of a sample, and the key count only
+                # grows after a flush, so the keys at the counter reads lie in [before, after].
+                ev[f"dup_{n}s_lo"] = round(ld - (s1["dbsize_after"] - s0["dbsize"]))
+                ev[f"dup_{n}s_hi"] = round(ld - (s1["dbsize"] - s0["dbsize_after"]))
+                ev[f"scrape_ms_{n}s"] = round(max(s0.get("scrape_ms", 0), s1.get("scrape_ms", 0)))
             ev[f"waited_hit_{n}s"] = round(s1.get("waited_hit", 0) - s0.get("waited_hit", 0))
             ev[f"wait_timeout_{n}s"] = round(s1.get("wait_timeout", 0) - s0.get("wait_timeout", 0))
         events.append(ev)
@@ -170,7 +180,7 @@ def main(argv):
     for d in argv:
         allev += analyse(d)
     cols = ["run", "lock", "pre_p99_ms", "peak_p99_ms", "recovery_s", "dropped_30s", "loads_10s", "keys_10s",
-            "dup_10s", "waited_hit_10s", "wait_timeout_10s", "loads_30s", "keys_30s", "dup_30s"]
+            "dup_10s", "dup_10s_lo", "dup_10s_hi", "scrape_ms_10s", "waited_hit_10s", "wait_timeout_10s", "loads_30s", "keys_30s", "dup_30s"]
     print(",".join(cols))
     for ev in allev:
         print(",".join(str(ev.get(c)) for c in cols))
@@ -184,7 +194,7 @@ def main(argv):
             return f"{statistics.median(v):g} ({min(v):g}-{max(v):g})" if v else "-"
         print(f"lock={'on' if lock else 'off'} events={len(evs)}: peak_p99 {med('peak_p99_ms')} ms, "
               f"recovery {med('recovery_s')} s, dropped {med('dropped_30s')}, loads_10s {med('loads_10s')}, "
-              f"keys_10s {med('keys_10s')}, dup_10s {med('dup_10s')}, dup_30s {med('dup_30s')}")
+              f"keys_10s {med('keys_10s')}, dup_10s {med('dup_10s')} [lo {med('dup_10s_lo')}, hi {med('dup_10s_hi')}], dup_30s {med('dup_30s')}")
 
 
 if __name__ == "__main__":
