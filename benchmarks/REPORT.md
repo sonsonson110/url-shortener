@@ -6,6 +6,12 @@ Zipf(s=1) key popularity over 10M seeded links. Raw output: `benchmarks/results/
 | Version | Change | p50 | p95 | p99 | Max RPS @ p99<200ms | Notes |
 |---------|--------|-----|-----|-----|----------------------|-------|
 | v0-naive | baseline | 0.67 ms | 6.6 ms (6.1–9.4) | 62 ms (36–93) | ~3,500 (rough, one ramp) | 0 failed requests; app CPU-bound; p99 noisy |
+| v2-redis-cache | Redis cache-aside, TTL 60 s, no lock | 0.73 ms | 65 ms (4.3–111) | 235 ms (47–344) | ≥ ~4,630 (k6 also at its cap) | hit rate 57–58%; Postgres CPU 55% → 21%; whole-run tail hurt by the startup burst |
+| v3-stampede-protection | v2 + per-key reload lock | 1.24 ms | 488 ms (474–489) | 705 ms (687–715) | ~4,100 | lock almost never contended; app CPU +30 points; 100 s startup burst |
+
+The p95/p99 columns are whole-run values and include a startup burst at the beginning of every measured
+run, which hurts v2 and v3 much more than v0 (see "Startup burst" below). Steady-state comparisons are in
+the per-version sections.
 
 ---
 
@@ -146,3 +152,145 @@ the host; the timings do, so read them only as ratios.
 - Everything runs on one laptop, so the load generator, app and database compete for 8 threads.
 - `benchmarks/results/v0-naive/profile.md` (JFR CPU profile) was taken on 2026-11-24, before the host
   change; its proportions are likely still useful, but it was not repeated.
+- The `v0-naive` git tag's message still carries the 2026-11-24 numbers. Tags are never moved once a
+  result references them, so this report, not the tag, holds the current v0 baseline.
+
+---
+
+## Startup burst at the start of each measured run (applies to all versions)
+
+Every measured run starts with a short overload: the app jumps to its 2-CPU cap as soon as the measured
+k6 run begins, requests queue, and latency stays high until the backlog drains. How long it lasts depends
+on how much CPU headroom the version has at 2500 req/s:
+
+| Version | First 10 s window back under 2 ms p50 | Dropped iterations in the first 100 s / in 100–300 s (per run) |
+|---|---|---|
+| v0-naive | 0–10 s | 398–539 / 55–1,942 |
+| v2-redis-cache | 10–40 s | 535–2,464 / 0–678 |
+| v3-stampede-protection | about 100 s | 24,006–27,259 / 0 |
+
+The saturation ramp starts from about 1 req/s and never shows this, which is why the ramp at 2,500 req/s
+looks better than a held run at 2,500. The cause is **not identified**. Untested candidates: the pause
+between warm-up and measurement (Tomcat idle threads reaped, k6 opening fresh connections) and k6
+starting the full arrival rate at once. The whole-run numbers in the summary table follow the protocol
+and include the burst; the steady-state tables below use 100–300 s for every run (cut-off chosen once,
+applied to all versions). Because the raw k6 output is not kept, the steady-state figures are the
+**median of the 10-second-window percentiles**, not true percentiles: use them to compare versions,
+not as headline numbers.
+
+---
+
+## v2-redis-cache — Redis cache-aside (no lock)
+
+**Hypothesis:** the owner's prediction, written before implementation against the 2026-11-24 baseline,
+is in `benchmarks/predictions/v2-redis-cache.md` (p99 a steady 3 ms, hit rate about 40%, Postgres CPU
+25–30%, app CPU still at the cap, knee about 5000 req/s).
+
+Change from v0: Redis cache-aside on the redirect lookup, TTL 60 s (capped at the link's expiry),
+`CACHE_LOCK_ENABLED=false` (no stampede protection). Redis 7: 1 CPU, 512 MB, `maxmemory 256mb`,
+`allkeys-lru`, no persistence. Code: `8c475ac` (clean tree), same build as v3.
+
+**Result** (2500 req/s, 3 runs: `20261129T111313`, `20261129T112337`, `20261129T113416`):
+
+| | v0 (median) | v2 runs 1 / 2 / 3 | v2 median |
+|---|---|---|---|
+| whole run p50 | 0.67 ms | 0.73 / 0.74 / 0.57 ms | 0.73 ms |
+| whole run p95 | 6.6 ms | 64.9 / 110.7 / 4.3 ms | 64.9 ms |
+| whole run p99 | 62 ms | 234.6 / 344.1 / 46.7 ms | 234.6 ms |
+| dropped iterations | 691 | 2,424 / 2,464 / 662 | 2,424 |
+| steady state (100–300 s) p50 / p95 / p99 | 0.66 / 1.9 / 7.3 ms | 0.70/8.1/21.6, 0.64/6.9/18.5, 0.52/1.3/5.5 ms | 0.64 / 6.9 / 18.5 ms |
+| CPU, steady state: app / Postgres / Redis | 120–126 / 54–57 / – % | 111–113 / 21–22 / 16–17 % | |
+
+- 0 failed requests. Creates: p99 51–259 ms.
+- **Hit rate 57.1–58.2%** (app counters `links.cache{result}` over the measured window; Redis
+  `keyspace_hits/misses` agree exactly). Redis used about 9 MB, 0 evictions.
+- Postgres received exactly one redirect query per cache miss (312,806–320,752 per run, about 42% of
+  v0's), at 0.069–0.179 ms mean per call (v0: 0.052–0.075 ms).
+- The database load fell by more than half, but the app's CPU only fell by about 10 points: a hit still
+  costs a Redis round trip, and a miss now costs a Redis GET, the Postgres query and a Redis SET.
+- Latency at 2500 req/s did **not** improve. Steady-state p95/p99 are higher than v0 in two of three
+  runs (run 3 matches v0), and the whole-run tail is worse because v2's startup burst lasts longer.
+
+**Saturation point** (one ramp, 1 → 6000 req/s, run `20261129T110316-saturation`, 10-second windows):
+
+| Ramp second | Achieved req/s | p50 | p95 | p99 | dropped |
+|---|---|---|---|---|---|
+| 160–170 | 3,293 | 0.52 ms | 1.5 ms | 5.3 ms | 0 |
+| 200–210 | 4,104 | 0.78 ms | 10.6 ms | 22.5 ms | 0 |
+| 220–230 | 4,463 | 1.37 ms | 73 ms | 102 ms | 305 |
+| 230–240 | 4,632 | 1.75 ms | 43 ms | 91 ms | 226 |
+| 240–250 | 4,611 | 70 ms | 200 ms | 250 ms | 2,433 |
+| 250–300 | 5,038–5,288 | 64–166 ms | 138–285 ms | 218–363 ms | 2–8,407 per window |
+
+Throughput reaches about 5,100 req/s (v0: about 3,750); p99 stays under 200 ms up to about 4,630 req/s
+(v0: about 3,500), **+33%**. But at the plateau both the app (about 204%) and **k6 (191–197%)** are at
+their 2-CPU caps, so this knee is a lower bound: the load generator may be part of the limit.
+
+**Prediction vs. measured** (the prediction was made against the old baseline; the verdict is the owner's to write):
+
+| Predicted | Measured |
+|---|---|
+| hit rate about 40% | 57–58% |
+| Postgres CPU 25–30% | 21–22% |
+| app CPU stays at the cap (95–100% at 3000 req/s on the old host) | app is still the bottleneck; 111–113% at 2500 req/s, about 10 points below v0 |
+| knee about 5000 req/s | plateau about 5,100, p99 < 200 ms up to about 4,630 (k6 also capped) |
+| p99 a steady 3 ms | steady-state p99 5.5–21.6 ms; whole-run p99 47–344 ms |
+
+**Next bottleneck:** still the app's CPU. The cache removes most database work but not the per-request
+cost in the app (HTTP handling, metrics, a Redis round trip on every request). For the knee, the load
+generator is now close to its own cap, so a higher-throughput version needs k6 checked first.
+
+---
+
+## v3-stampede-protection — v2 plus a per-key reload lock (ADR 0004)
+
+**Hypothesis:** none recorded before the run (owner to add). The expected benefit of the lock is fewer
+duplicate Postgres loads when many requests miss the same key at once; its cost is extra Redis calls
+on every miss (`SET NX` for the lock, a re-check `GET`, a Lua release).
+
+Change from v2: `CACHE_LOCK_ENABLED=true` (lock TTL 2 s, waiters poll every 10 ms for at most 200 ms).
+Same build (`8c475ac`, clean tree).
+
+**Result** (2500 req/s, 3 runs: `20261129T114442`, `20261129T115509`, `20261129T120551`):
+
+| | v2 median | v3 runs 1 / 2 / 3 | v3 median |
+|---|---|---|---|
+| whole run p50 | 0.73 ms | 1.24 / 1.23 / 1.26 ms | 1.24 ms |
+| whole run p95 | 64.9 ms | 489.0 / 488.2 / 474.4 ms | 488.2 ms |
+| whole run p99 | 234.6 ms | 715.2 / 687.3 / 705.0 ms | 705.0 ms |
+| dropped iterations | 2,424 | 27,266 / 26,168 / 24,012 | 26,168 |
+| steady state (100–300 s) p50 / p95 / p99 | 0.64 / 6.9 / 18.5 ms | 0.95/11.7/43.1, 0.92/10.6/32.5, 0.94/11.5/32.2 ms | 0.94 / 11.5 / 32.5 ms |
+| CPU, steady state: app / Postgres / Redis | 111–113 / 21–22 / 16–17 % | 140–144 / 22–23 / 28 % | |
+
+- 0 failed requests. Creates: p99 497–514 ms.
+- Hit rate 56.1% in all three runs; Postgres 317,229–318,580 redirect queries per run, at 0.076–0.099 ms.
+- **The lock was almost never contended.** Per run, of about 318,000 misses: 317,210–318,572 took the
+  lock uncontended (`won`), 183–203 waited and were served by another request's load (`waited_hit`),
+  8–19 gave up after 200 ms (`wait_timeout`), 5–11 found the value on the re-check (`recheck_hit`).
+  So the lock prevented fewer than 0.1% of misses from becoming a duplicate Postgres query.
+- Because the waits are this rare in v3, concurrent misses on the same key must be equally rare in v2
+  (same workload): v2's "stampede" is a few hundred duplicate queries per 5 minutes out of about
+  316,000. This is an inference from the v3 counters, not a separate measurement.
+- Every miss still pays for the lock's Redis calls: app CPU +30 points over v2, Redis CPU 16% → 28%,
+  steady-state p95/p99 about 1.7× v2's, and almost no headroom left at 2500 req/s, which is why the
+  startup burst lasts about 100 s and drops about 25,000 requests.
+
+**Saturation point** (one ramp, 1 → 6000 req/s, run `20261129T121603-saturation`, 10-second windows):
+
+| Ramp second | Achieved req/s | p50 | p95 | p99 | dropped |
+|---|---|---|---|---|---|
+| 160–170 | 3,290 | 0.63 ms | 2.7 ms | 7.4 ms | 0 |
+| 170–180 | 3,476 | 1.21 ms | 26 ms | 59 ms | 141 |
+| 180–190 | 3,633 | 1.30 ms | 84 ms | 154 ms | 577 |
+| 200–210 | 4,098 | 5.0 ms | 52 ms | 95 ms | 27 |
+| 210–220 | 4,014 | 112 ms | 254 ms | 357 ms | 2,279 |
+| 220–300 | 4,029–4,650 | 91–213 ms | 190–352 ms | 243–426 ms | 42–14,090 per window |
+
+The app reaches its 2-CPU cap at about 3,600 req/s (k6 at about 170%), so here the app is the limit.
+p99 stays under 200 ms up to about 4,100 req/s, below v2's about 4,630 and above v0's about 3,500.
+
+**Next bottleneck:** the app's CPU, made worse by the lock's Redis calls. Under steady Zipf traffic with
+a 60 s TTL the lock costs far more than it saves; its value would only show in a cold-cache or hot-key
+expiry burst, which this scenario does not produce. That needs its own experiment (for example, flush
+Redis under load and compare duplicate Postgres loads and p99 with the lock on and off) before ADR 0004
+can claim a benefit.
