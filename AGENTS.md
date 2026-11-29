@@ -219,7 +219,7 @@ Follow this for every "naive vs. optimized" comparison. See the Benchmarking Pla
 - **Report p50, p95, and p99**, error rate, and throughput at a stated error and latency threshold. Never report only average RPS.
 - **Repeat 3-5 runs** and report the median or range. Record hardware, OS, container limits, dataset size, test duration, and tool versions.
 - **Find the saturation point first**, then compare versions at about 70% of it.
-- Save raw output to `benchmarks/results/<version>/<timestamp>.json`.
+- Save raw output to `benchmarks/results/<version>/<timestamp>/` (one folder per run: `summary.json`, `timeseries.csv`, `env.txt` and the other files `run-bench.sh` writes).
 - `benchmarks/REPORT.md` has one row per version and one paragraph per row: **hypothesis, result, next bottleneck**.
 - **Profile before optimizing.** Use `pg_stat_statements`, `EXPLAIN ANALYZE`, dashboards, or a flame graph to identify the bottleneck first.
 

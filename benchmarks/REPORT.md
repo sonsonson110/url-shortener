@@ -48,7 +48,7 @@ Measured at 2500 redirects/s (about 67-70% of the saturation point, see below), 
   p50/p95 with confidence; treat a p99 difference as real only if it falls outside this range.
 
 **Saturation point** (one ramp, 1 → 6000 redirects/s over 5 minutes, after a 2-minute warm-up at
-1000/s; run `20261129T101646-saturation`; 10-second windows, because the raw k6 output is not kept and
+1000/s; run `20261129T101646-saturation`; 10-second windows, because the raw k6 output was not kept (`KEEP_RAW=1` keeps it) and
 the saved series has no coarser step):
 
 | Ramp second | Achieved req/s | p50 | p95 | p99 | dropped |
@@ -174,7 +174,7 @@ looks better than a held run at 2,500. The cause is **not identified**. Untested
 between warm-up and measurement (Tomcat idle threads reaped, k6 opening fresh connections) and k6
 starting the full arrival rate at once. The whole-run numbers in the summary table follow the protocol
 and include the burst; the steady-state tables below use 100–300 s for every run (cut-off chosen once,
-applied to all versions). Because the raw k6 output is not kept, the steady-state figures are the
+applied to all versions). Because the raw k6 output was not kept for these runs (`KEEP_RAW=1` would keep it), the steady-state figures are the
 **median of the 10-second-window percentiles**, not true percentiles: use them to compare versions,
 not as headline numbers.
 
@@ -226,15 +226,15 @@ Throughput reaches about 5,100 req/s (v0: about 3,750); p99 stays under 200 ms u
 (v0: about 3,500), **+33%**. But at the plateau both the app (about 204%) and **k6 (191–197%)** are at
 their 2-CPU caps, so this knee is a lower bound: the load generator may be part of the limit.
 
-**Prediction vs. measured** (the prediction was made against the old baseline; the verdict is the owner's to write):
+**Prediction vs. measured** (the prediction was made against the old baseline; verdicts graded by the agent at the owner's request):
 
-| Predicted | Measured |
-|---|---|
-| hit rate about 40% | 57–58% |
-| Postgres CPU 25–30% | 21–22% |
-| app CPU stays at the cap (95–100% at 3000 req/s on the old host) | app is still the bottleneck; 111–113% at 2500 req/s, about 10 points below v0 |
-| knee about 5000 req/s | plateau about 5,100, p99 < 200 ms up to about 4,630 (k6 also capped) |
-| p99 a steady 3 ms | steady-state p99 5.5–21.6 ms; whole-run p99 47–344 ms |
+| Predicted | Measured | Verdict |
+|---|---|---|
+| hit rate about 40% | 57–58% | wrong (too low; a 40% hit rate matches a TTL of a few seconds, not 60 s) |
+| Postgres CPU 25–30% | 21–22% | close (follows from the hit rate) |
+| app CPU stays at the cap (95–100% at 3000 req/s on the old host) | app is still the bottleneck; 111–113% at 2500 req/s, about 10 points below v0 | right in direction |
+| knee about 5000 req/s | plateau about 5,100, p99 < 200 ms up to about 4,630 (k6 also capped) | close |
+| p99 a steady 3 ms | steady-state p99 5.5–21.6 ms; whole-run p99 47–344 ms | wrong (a hit still costs a Redis round trip, and the run-start burst dominates the tail) |
 
 **Next bottleneck:** still the app's CPU. The cache removes most database work but not the per-request
 cost in the app (HTTP handling, metrics, a Redis round trip on every request). For the knee, the load

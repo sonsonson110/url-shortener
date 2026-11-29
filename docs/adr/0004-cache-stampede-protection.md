@@ -71,6 +71,11 @@ Draft, to be confirmed or rewritten by the owner:
 - Behavior when Redis is down (fail open to Postgres, or fail closed) is a separate decision, to be recorded in its own ADR.
 - Revisit if the benchmark shows lock contention in the tail latency, or if Postgres shows no stampede at all without the lock (then the lock may not be worth its cost).
 
+Agent-drafted from the 2026-11-29 benchmarks (see Evidence), at the owner's request; not the owner's words:
+
+- Under steady Zipf traffic with a 60 s TTL the lock is almost never contended (< 0.1% of misses) but costs three Redis calls on every miss: about +30 points of app CPU and a lower knee (about 4,100 vs 4,630 req/s). The revisit condition above is met.
+- Options for the owner: keep the lock but default `CACHE_LOCK_ENABLED` to false until a cold-burst experiment shows a benefit; make it cheaper (for example skip the re-check `GET`, or lock only keys known to be hot); or keep it on and accept the cost as insurance against a cold-cache burst.
+
 ## Evidence
 
 Benchmarks of 2026-11-29 (`benchmarks/REPORT.md`, sections v2-redis-cache and v3-stampede-protection; raw
