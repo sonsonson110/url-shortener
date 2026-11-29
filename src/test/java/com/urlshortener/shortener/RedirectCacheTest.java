@@ -10,6 +10,7 @@ import jakarta.persistence.EntityManagerFactory;
 import org.hibernate.SessionFactory;
 import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
@@ -27,6 +28,7 @@ import java.util.concurrent.Future;
  * INVARIANTS (ADR 0004): a cached link is served without touching Postgres; a cold hot key is
  * loaded from Postgres once, not once per concurrent request; expired links are never cached.
  */
+@TestPropertySource(properties = "app.cache.lock-enabled=true") // the lock is off by default (ADR 0004)
 class RedirectCacheTest extends AbstractIntegrationTest {
 
     @Autowired LinkService linkService;

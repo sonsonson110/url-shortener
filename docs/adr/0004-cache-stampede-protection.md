@@ -1,6 +1,6 @@
 # 0004. Cache Stampede Protection for Redirect Cache
 
-**Status:** Proposed (draft from the owner's stated reasoning; becomes Accepted once the owner confirms the Decision and Consequences in their own words)
+**Status:** Accepted, amended 2026-11-30: the lock (Option A) stays in the code but is **off by default** (`CACHE_LOCK_ENABLED=false`), by the owner's decision below
 
 **Date:** 2026-11-25
 
@@ -42,7 +42,12 @@ Keep a soft and a hard TTL; after the soft TTL, return the old value and refresh
 
 ## Decision
 
-Option A, a per-key lock.
+**Amendment (2026-11-30, owner's decision):** turn the lock off by default. Owner's words: "the bench
+already prove that. it doesn't help for database slowed by 5 ms either, ... the recovery time is only
+helpful for 1 of 3 cache flush." Plain cache-aside is the default; the lock remains available with
+`CACHE_LOCK_ENABLED=true` (the v3-stampede-protection setup). Evidence below.
+
+Original decision (2026-11-25): Option A, a per-key lock.
 
 Owner's reasoning:
 
@@ -124,3 +129,15 @@ commit `3b7cce2`, clean tree): Redis `FLUSHDB` three times per run under 2500 re
 The Consequences draft says to revisit "if Postgres shows no stampede at all without the lock (then the
 lock may not be worth its cost)". Under this workload that condition is met, and the cold-cache burst did not change it; the decision is
 the owner's.
+
+Cold-cache burst with Postgres slowed by 5 ms (2026-11-29/30, `REPORT.md` "Cold-cache burst with a slow
+database", runs in `benchmarks/results/cold-burst-slow-db/`, Toxiproxy latency toxic, 6 flushes per setting):
+
+- **Lock on:** duplicate loads about 0 (bounds −37 to +57 per flush of about 13,000 loads); 11–87 requests
+  per flush were served by another request's load, 0–2 timed out.
+- **Lock off:** the duplicate count could not be measured (loads − keys is negative, −58 to −443 even with
+  bounds), so duplicates below a few hundred per flush (1–3% of loads) are not detectable.
+- **Latency:** no clear difference. Peak per-second p99 377 ms (276–1,103) off vs 262 ms (167–872) on; recovery
+  9 s (5–20) vs 7 s (4–10), undefined for 1 vs 3 of 6 flushes; the slow database raises the baseline p99 to
+  12–76 ms in both settings.
+- With these results the owner turned the lock off by default (Decision, amendment of 2026-11-30).

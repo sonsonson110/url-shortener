@@ -83,7 +83,7 @@ services:
       LOGGING_LEVEL_COM_URLSHORTENER: INFO
       REDIS_HOST: redis
       # v2-redis-cache = false (plain cache-aside), v3-stampede-protection = true. Recorded in env.txt.
-      CACHE_LOCK_ENABLED: "${CACHE_LOCK_ENABLED:-true}"
+      CACHE_LOCK_ENABLED: "${CACHE_LOCK_ENABLED:-false}"
       # Exposes tomcat_threads_busy/current for the per-second samples. Same for every version.
       SERVER_TOMCAT_MBEANREGISTRY_ENABLED: "true"
     ports:
