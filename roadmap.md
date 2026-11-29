@@ -90,7 +90,7 @@ You can start applying for jobs after week 18. Phases 0–2 already make a stron
 - [x] ID generation ADR (alternatives considered)
 - [x] Redis cache-aside with stampede protection
 - [x] Benchmark report with before/after table
-- [ ] 3-instance deployment with collision test
+- [x] 3-instance deployment with collision test
 - [ ] Failure tests: Redis down, pod killed
 - [ ] Helm chart
 - [ ] README with architecture diagram and real numbers

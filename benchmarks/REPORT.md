@@ -10,6 +10,9 @@ Redirect latency (`GET /{code}` → 302), median (range) of 3 runs, 2500 redirec
 | v0-naive | baseline | 0.63 ms | 2.5 ms (1.6–7.7) | 14 ms (11–70) | ~3,500 (rough, one ramp) | 0 failed; app CPU-bound; p99 set by Postgres stalls |
 | v2-redis-cache | Redis cache-aside, TTL 60 s, no lock | 0.46 ms | 1.5 ms (1.4–1.5) | 7.3 ms (6.9–8.1) | ≥ ~4,630 (k6 also at its cap) | hit rate 56.7%; Postgres CPU 55% → 22%; best on every percentile |
 | v3-stampede-protection | v2 + per-key reload lock | 0.53 ms | 3.0 ms (2.3–3.0) | 17 ms (15–17) | ~4,100 | lock contended on ≤ 9 of ~324,000 misses; app CPU +25 points over v2 |
+| v4-multi-instance | v3 on 3 instances × 0.67 CPU (same 2 CPUs) | 1.02 ms* | 26 ms (13–29)* | 79 ms (79–101)* | ~2,700 | *at 1900 req/s with a 5-min warm-up (v3 at 1900: 0.48 / 1.5 / 5.4 ms); fails the standard warm-up; 0 duplicate codes in the collision test |
+
+The lock is off by default since 2026-11-30 (owner's decision, ADR 0004); v3 and v4 ran with it on.
 
 The earlier numbers for the same versions (old warm-up, whole run including a startup burst) are kept
 in the per-version sections, marked superseded. The saturation ramps are unaffected by the method
@@ -450,3 +453,158 @@ once per second) and its `--series` output (per second, true percentiles from th
 **Not tested:** a slow database. A duplicate needs a second request for the same key while its load is
 still in flight; with loads this fast that window is tiny. With a reload taking tens of ms (a slow or
 remote database), the window grows by an order of magnitude, the case the lock is designed for.
+
+### Cold-cache burst with a slow database (Postgres + 5 ms)
+
+**Hypothesis:** the agent's, written before the runs (`benchmarks/predictions/slow-db-cold-burst.md`):
+lock off about 10–30 duplicate loads per flush; lock on about 0, with a higher p50.
+
+**Setup:** as above, but the app reaches Postgres through Toxiproxy with 5 ms added latency
+(`DB_LATENCY_MS=5`, `shopify/toxiproxy:2.1.4`), so every load takes at least 5 ms more and concurrent
+misses on one key become 5 ms × 2500 req/s ≈ 12× more likely. Valid runs (`cold-burst-slow-db/20261129T…`):
+lock off `211003`, `220742`; lock on `212238`, `222023`; 6 flushes each. Four other runs failed the
+warm-up gate and are not used (`213441`, `214645`, `223309`, `224558`: 0.13–0.45% dropped in the
+warm-up tail). `220742` and `222023` use the sampler of `2d39e3c`, which reads `DBSIZE` before and after
+the counter scrape and gives bounds on the duplicate count.
+
+| per flush, median (range) of 6 | lock off | lock on |
+|---|---|---|
+| loads in the first 10 s | 13,357 (11,556–14,275) | 13,444 (12,846–14,450) |
+| loads − keys stored, first 10 s | −166 (−415 to −97) | −7 (−17 to −1) |
+| bounds from the bracketing sampler (3 flushes each) | lo −443 to −183, hi −117 to −58 | lo −37 to −17, hi 25 to 57 |
+| lock waits served by another load / timed out, 10 s | – | 11–87 / 0–2 |
+| pre-flush per-second p99 (baseline) | 12–76 ms | 15–58 ms |
+| peak per-second p99 in the 30 s after | 377 ms (276–1,103) | 262 ms (167–872) |
+| recovery (p99 ≤ 2× baseline for 5 s) | 9 s (5–20), undefined for 1 of 6 | 7 s (4–10), undefined for 3 of 6 |
+| dropped in the 30 s after | 143 (0–1,431) | 0 (0–1,149) |
+
+- **The lock-off duplicate count can't be measured with this method.** Loads minus keys is negative for
+  every lock-off flush, and stays negative even at the upper bound of the bracketing sampler (−58 to −117).
+  More keys were stored than misses were counted, by about 60–440 per flush. The scrape skew explains part
+  of it (the scrape took up to 210 ms); the rest is not explained (BACKLOG). So lock-off duplicates below a
+  few hundred per flush (about 1–3% of loads) can't be detected here.
+- **With the lock on, duplicates are about 0** (bounds −37 to +57), and 11–87 requests per flush were served
+  by another request's load, more than with the fast database (0–4). That is the lock working as designed,
+  but it saves at most tens to a few hundred queries out of about 13,000 per flush.
+- **No clear latency benefit.** Peak p99 and recovery overlap widely; the slow database raises the baseline
+  p99 to 12–76 ms in both settings, and the peaks are dominated by stalls. Recovery is undefined (never
+  back under 2× baseline within 30 s) for 3 of 6 flushes with the lock on.
+- **Owner's decision (2026-11-30): turn the lock off by default** (ADR 0004).
+
+| Predicted (agent) | Measured | Verdict |
+|---|---|---|
+| lock off: 10–30 duplicates per flush | not measurable (method error of a few hundred) | untested |
+| lock on: about 0 duplicates, waits of 10–30 | about 0 (−37 to +57), waits 11–87 | right |
+| lock on: higher p50 | not compared per second here | untested |
+
+---
+
+## v4-multi-instance — v3's setup on 3 instances × 0.67 CPU
+
+**Hypothesis:** the owner made no prediction; the agent's, written before the runs, is in
+`benchmarks/predictions/v4-multi-instance.md` (same 2 CPUs in total spread over 3 JVMs: knee 10–25%
+below v3's, about 3,100–3,700 req/s; p50 about v3's, p95/p99 higher; 0 duplicate codes).
+
+**Setup:** the v3 build (lock on), `APP_REPLICAS=3`, `APP_CPU_QUOTA=66667` (0.67 CPU each, 2 CPUs in
+total as in v0–v3), 1 GB per instance, 10 Hikari connections per instance (30 in total). k6 sends
+requests round robin to the instances' container addresses (`BASE_URLS`, no load balancer). Per-instance
+metrics are saved as `app-metrics-<N>.prom`.
+
+### Saturation ramp: the knee
+
+Ramp from 1 req/s to 6000 req/s (`make bench-saturation`), one run. "Knee" = highest 10 s window with
+p99 < 200 ms; also the first window over 200 ms, because the windows above the knee are noisy.
+
+| setup | run | highest window p99 < 200 ms | first window over 200 ms | plateau (completed req/s) |
+|---|---|---|---|---|
+| v3: 1 instance × 2 CPU | (v3 section) | ~4,100 | | |
+| **v4: 3 instances × 0.67 CPU** | `v4-multi-instance/20261129T190205-saturation` | ~2,709 (at 130 s) | 2,610 (at 140 s) | ~3,300–3,600 |
+
+**v4's knee is about a third below v3's** on the same total CPU. During the ramp the instances used
+56–63% CPU each (quota 67%) in the 100–150 s windows, so they were close to their quotas.
+
+### Scaling series: 1, 2 and 3 instances with 1 CPU each (not a version)
+
+| instances × CPU | run (`scaling-1cpu-per-instance/`) | highest window p99 < 200 ms | first window over 200 ms | plateau |
+|---|---|---|---|---|
+| 1 × 1 | `20261129T191427-saturation` | ~1,492 | ~1,586 | ~1,900 |
+| 2 × 1 | `20261129T192542-saturation` | ~2,691 | ~2,761 | ~3,700–4,000 |
+| 3 × 1 | `20261129T193803-saturation` | 4,726 (at 240 s, noisy) | 3,516 | ~4,800 |
+
+- From 1 to 2 instances the knee grows by about 1.8×. With 3 the first window over 200 ms comes at
+  about 3,500, but a later window at about 4,700 was under 200 ms again, so the knee lies somewhere in
+  3,500–4,700. At that point k6 itself used 105–127% CPU and the quotas add up to the host's 8
+  threads (3 app + Postgres + Redis + k6 + …), so the 3-instance number is limited by the host as much
+  as by the app, as predicted.
+- 1 instance × 1 CPU (~1,500) vs one instance × 2 CPU (v3, ~4,100): halving the CPU cut the knee by
+  more than half. The CPU quota is close to the per-JVM fixed cost (GC, JIT, Tomcat threads, metrics),
+  and the JVM sees 1 CPU instead of 2 (`system_cpu_count`), which changes its thread pools. The cause is
+  not isolated (see BACKLOG).
+
+### Measured runs at 1900 req/s
+
+1900 req/s is about 70% of v4's knee (2,700), the same margin v3 has at 2500 req/s (~61% of ~4,100);
+2500 would be 93% of v4's knee. v3 was run at 1900 too, so the two are compared at the same load.
+
+**The standard warm-up fails for v4.** All three v4 runs with the standard warm-up (ramp 1% → 1900/s
+over 120 s, hold 60 s) failed the gate and are not used: `20261129T195454`, `20261129T201947`,
+`20261129T204530`. In the last 30 s of the warm-up they completed only 810–1,221 of 1,900 req/s with p99
+2.7–3.9 s. The collapse started early: in run `195454` the redirect p99 was 1.8 s in the first 10 s and
+the drops began at 20–30 s, at about 400 req/s. The same three JVMs had passed a warm-up ramp to
+1000 req/s before the saturation run. So three freshly started JVMs at 0.67 CPU each handle only a few
+hundred requests per second at first; with 120 s to reach 1900/s, the load outruns their warm-up and
+the system enters the same metastable overload as the old full-rate warm-up ("Method change"). In
+run `195454` the per-10 s p50 fell back under 5 ms only after about 310 s (well into the measured
+window), and p99 was still about 2 s at 390 s.
+
+**This is recorded as a v4 result in its own right (owner's decision, 2026-11-30): three freshly
+started 0.67-CPU instances cannot take 1900 req/s within 2 minutes of starting.** In production terms,
+a newly deployed or restarted small instance needs a slow traffic ramp (or warm-up requests) before it
+gets its full share.
+
+**With a 5-minute warm-up ramp** (`WARMUP_RAMP=300s`, hold 60 s, everything else unchanged), all three
+v4 runs passed the gate. These are the v4 numbers at 1900 req/s; note that v3's warm-up was the standard
+2-minute ramp. One v3 run with the 5-minute ramp, as a check (`20261129T234634`), narrowly failed the gate
+(0.21% dropped in the warm-up tail, p99 13 ms) and is not used.
+
+| at 1900 req/s | v3: 1 × 2 CPU (standard warm-up) | v4: 3 × 0.67 CPU (5-min warm-up) |
+|---|---|---|
+| runs (`20261129T…`) | `200723`, `203308`, `205805` | `225842`, `231444`, `233028` |
+| p50 | 0.47 / 0.48 / 0.48 ms | 0.99 / 1.02 / 1.04 ms |
+| p95 | 1.45 / 1.62 / 1.49 ms | 13.2 / 26.2 / 28.8 ms |
+| p99 | 5.16 / 8.99 / 5.41 ms | 78.8 / 78.6 / 101 ms |
+| dropped iterations | 152 / 280 / 119 | 296 / 596 / 589 |
+| hit rate | 0.549–0.550 | 0.549 |
+| Postgres redirect queries | 256,356–257,037 | 256,459–256,832 |
+| CPU avg: app (total) / Postgres / Redis | 101–103 / 19 / 24 % | 139–140 / 20–22 / 25 % |
+
+- **On the same 2 CPUs, three instances are clearly worse than one:** p50 about 2×, p95 about 17×,
+  p99 about 15× v3's, and about 37 points more app CPU for the same work (same hit rate and the same
+  Postgres queries). Per-JVM overhead and the 0.67-CPU quota (bursts throttled until the next 100 ms
+  period) are the likely causes; neither is isolated here.
+- Correctness is unaffected: the collision test (ADR 0002) found 0 duplicate codes in 13,514 creates
+  across the three instances.
+- v4 runs v3's cache setup (lock on). The lock is off by default since 2026-11-30, so a lock-off v4 run
+  is still to do (BACKLOG).
+
+### Prediction vs. measured
+
+| Predicted | Measured | Verdict |
+|---|---|---|
+| knee 10–25% below v3's, ~3,100–3,700 req/s | ~2,700 (about 34% below) | wrong: the penalty is larger |
+| p50 at the measured rate about v3's | 1.02 vs 0.48 ms at 1900 req/s | wrong: about 2× |
+| p95/p99 higher than v3's | p95 26 vs 1.5 ms, p99 79 vs 5.4 ms | right, but far larger than expected |
+| 0 duplicate codes (collision test) | 0 of 13,514 | right |
+| scaling: 1 instance ~2,000 | ~1,500 | wrong: too optimistic |
+| scaling: 2 instances ~3,500–4,000 | ~2,700 | wrong: too optimistic |
+| scaling: 3 instances limited by k6/the host | first window over 200 ms ~3,500, noisy up to ~4,700, k6 at 105–127% CPU | roughly right |
+| (not predicted) | the standard warm-up collapses three cold 0.67-CPU JVMs | — |
+
+### Caveats
+
+- One laptop (8 threads): app instances, Postgres, Redis and k6 share the CPU, so the CPU quotas are
+  upper limits, not reserved capacity.
+- Client-side round robin, not a load balancer: no health checks, no least-connections, no extra
+  hop. A real balancer (the Kubernetes Service in week 11) adds a hop and may spread load differently.
+- One saturation ramp per setup; the knees are rough (±10 s window).
+- k6 used about 1 CPU at the highest rates; above ~4,500 req/s it is part of the limit.
