@@ -393,3 +393,60 @@ a 60 s TTL the lock costs far more than it saves; its value would only show in a
 expiry burst, which this scenario does not produce. That needs its own experiment (for example, flush
 Redis under load and compare duplicate Postgres loads and p99 with the lock on and off) before ADR 0004
 can claim a benefit.
+
+---
+
+## Cold-cache burst: does the lock help when every key is missing at once?
+
+**Hypothesis:** the owner made no prediction; the agent's, written before the runs, is in
+`benchmarks/predictions/cold-burst.md` (lock off: < 100 duplicate loads in the first 10 s; lock on:
+about 0 duplicates but a higher peak p99 and a recovery at least as long).
+
+**Setup:** v2/v3 build (`3b7cce2`, clean tree), 2500 redirects/s with the fixed warm-up, Redis
+`FLUSHDB` at 90, 180 and 270 s into the measurement (`FLUSH_AT="90 180 270"`), so every cached key is
+gone at once. Lock off: runs `20261129T180029`, `20261129T182502`; lock on: `20261129T181254`,
+`20261129T183704` (alternating). 6 flushes per setting. All warm-ups valid, 0 failed requests.
+Analysis: `benchmarks/scripts/coldburst.py` (per flush; loads and Redis `DBSIZE` sampled together
+once per second) and its `--series` output (per second, true percentiles from the raw k6 output).
+
+| per flush, median (range) of 6 | lock off | lock on |
+|---|---|---|
+| Postgres loads in the first 10 s | 13,147 (12,714–14,291) | 13,594 (12,910–14,590) |
+| distinct keys stored in the first 10 s | 13,150 (12,720–14,297) | 13,597 (12,911–14,597) |
+| duplicate loads (loads − keys), first 10 s | −6 (−7 to +17) | −7 (−8 to +2) |
+| duplicate loads, first 30 s | −6 (−14 to −4) | −5 (−9 to −2) |
+| lock waits served by another load / timed out, first 10 s | – | 0–4 / 0 |
+| hit rate: 10 s before → 10 s after → 21–30 s after | 56% → 45% → 55% | 56% → 45% → 55% |
+| per-second p50: 10 s before → 10 s after | 0.50 → 0.74 ms (0.73–0.75) | 0.54 → 1.06 ms (1.05–1.08) |
+| peak per-second p99 in the 30 s after | 106 ms (30–193) | 208 ms (93–257) |
+| dropped requests in the 30 s after | 0 (0–127) | 0 (0–142) |
+
+- **There is no stampede to prevent.** Duplicate loads are zero within the measurement error in both
+  settings. (The small negative values are that error: loads and `DBSIZE` are read about 0.1 s apart,
+  which shifts the difference by up to roughly a hundred at about 1,300 loads/s.) With the lock on,
+  at most 4 requests per flush waited for another request's load.
+- **The flush is a dip, not a burst.** Zipf traffic reloads the hot keys within the first moments, so
+  the hit rate drops only from 56% to 45% for about 10 s and Postgres sees about 1,300 lookups/s instead
+  of about 1,080. Nothing overloads; dropped requests are 0 in 8 of the 12 flushes.
+- **The lock costs most exactly when it should help.** Every miss pays for `SET NX`, the re-check `GET`
+  and the release script, and a flush makes more misses: p50 in the 10 s after a flush is 1.05–1.08 ms
+  with the lock vs 0.73–0.75 ms without, no overlap across the 12 flushes.
+- **Peak p99 and recovery time are not usable here.** The per-second series shows the peaks are single
+  seconds, often several seconds after the flush (for example 7 and 16 s), of the same kind as the Postgres stalls seen without flushes
+  ("Method change"). `recovery_s` (p99 back under 2× its baseline for 5 s) is undefined for 4 of 12
+  flushes for the same reason. The higher median peak with the lock on is consistent with the
+  prediction but is not evidence on its own.
+
+**Prediction vs. measured** (agent's prediction, graded by the agent):
+
+| Predicted | Measured | Verdict |
+|---|---|---|
+| lock off: < 100 duplicate loads in the first 10 s (< 1%) | about 0 (−7 to +17) | right |
+| lock on: about 0 duplicates | about 0, 0 timeouts | right, but no better than lock off |
+| lock on: higher peak p99 | median 208 vs 106 ms, but peaks are dominated by Postgres stalls | direction right, weak evidence |
+| lock on: recovery at least as long | median 4 vs 8 s, undefined for 4 of 12 flushes | not supported (metric too noisy) |
+| per-second p99 peak of tens of ms with the lock off | 30–193 ms | roughly right |
+
+**Not tested:** a slow database. A duplicate needs a second request for the same key while its load is
+still in flight; with loads this fast that window is tiny. With a reload taking tens of ms (a slow or
+remote database), the window grows by an order of magnitude, the case the lock is designed for.

@@ -94,8 +94,33 @@ build (`8c475ac`), lock switched with `CACHE_LOCK_ENABLED`; steady Zipf(s=1) tra
   4,100 req/s instead of about 4,630. With little CPU headroom left, the startup burst at the beginning
   of each measured run lasted about 100 s and dropped about 25,000 requests (v2: 10–40 s).
 - **Postgres CPU:** 21–23% with or without the lock (v0: 54–57%).
-- **Not measured:** request thread usage on the hot key, and behaviour in a cold-cache or hot-key expiry
-  burst, the case the lock is meant for. This scenario does not produce one.
+- **Not measured then:** request thread usage on the hot key, and behaviour in a cold-cache burst (measured
+  since, below).
+
+Re-run with the fixed warm-up (2026-11-29, `REPORT.md` "Current comparison", tooling `bb15442`, 3 valid
+runs each, true percentiles): v2 p50/p95/p99 0.46 / 1.5 / 7.3 ms, v3 0.53 / 3.0 / 17 ms; app CPU 107–110% →
+132–135%, Redis CPU 17% → 30%. The lock was contended on 2–9 of about 324,000 misses per run (`waited_hit`),
+0 `wait_timeout`.
+
+Cold-cache burst (2026-11-29, `REPORT.md` "Cold-cache burst", runs in `benchmarks/results/cold-burst/`,
+commit `3b7cce2`, clean tree): Redis `FLUSHDB` three times per run under 2500 req/s, 2 runs per setting,
+6 flushes each.
+
+- **Duplicate loads:** about 0 with and without the lock (loads minus distinct keys stored in the 10 s
+  after a flush: −7 to +17 per flush with the lock off, −8 to +2 with it on; the measurement's error is
+  larger than that). About 13,000 keys were loaded in those 10 s. With the lock on, 0–4 requests per
+  flush waited for another request's load; 0 timed out.
+- **Why so few:** with Zipf keys the hot keys are reloaded in the first milliseconds, so the hit rate only
+  dips from about 56% to 44–46% in the 10 s after a flush. A load is a Redis GET, one Postgres lookup
+  (0.07–0.18 ms server-side in v2) and a Redis SET, and the whole request's median is under 1 ms, so two
+  requests rarely miss the same key while it is being loaded (load time itself was not measured).
+- **Cost in that moment:** median per-second p50 in the 10 s after a flush 0.73–0.75 ms without the lock,
+  1.05–1.08 ms with it (no overlap across 6 flushes each). Every miss pays for the lock's Redis calls, and a
+  flush makes more misses. Per-second p99 peaks (lock off 30–193 ms, on 93–257 ms) are dominated by
+  one-second Postgres stalls that also occur without a flush.
+- **Not tested yet:** a slow database (reloads taking tens of ms), where concurrent misses on one key
+  become likely. That is the remaining case in which the lock could pay off.
 
 The Consequences draft says to revisit "if Postgres shows no stampede at all without the lock (then the
-lock may not be worth its cost)". Under this workload that condition is met; the decision is the owner's.
+lock may not be worth its cost)". Under this workload that condition is met, and the cold-cache burst did not change it; the decision is
+the owner's.
