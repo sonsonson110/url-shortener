@@ -25,6 +25,14 @@ services:
       - shared_buffers=512MB
       - -c
       - effective_cache_size=1536MB
+      # Logging only (does not change behaviour): lets a latency stall be matched to a checkpoint,
+      # an autovacuum or a slow statement. run-bench.sh saves the log as postgres.log.
+      - -c
+      - log_checkpoints=on
+      - -c
+      - log_autovacuum_min_duration=0
+      - -c
+      - log_min_duration_statement=200
     cpu_period: 100000
     cpu_quota: 200000   # = 2 CPUs
     mem_limit: 2g

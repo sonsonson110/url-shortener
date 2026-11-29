@@ -6,7 +6,7 @@
 #                                 step: the full rate at once for WARMUP_DURATION (2m); the pre-2026-11-30
 #                                       method, which overloads a just-started JVM (see REPORT.md)
 #        WARMUP_RATE=<RATE, or 1000 in saturation>
-#        CONTINUOUS=1             measure mode only: warm-up and measurement in ONE k6 process (no pause,
+#        CONTINUOUS=1|0           measure mode, default 1: warm-up and measurement in ONE k6 process (no pause,
 #                                 same connections); the measured part is the requests tagged phase=measure
 #        SAMPLE=1                 per-second samples of app/Postgres/Redis counters -> samples.txt (default on)
 #        GATE=1                   exit 3 if the end of the warm-up was not healthy (default on; see below)
@@ -35,7 +35,10 @@ WARMUP_HOLD=${WARMUP_HOLD:-60s}
 # Saturation's RATE is the ramp peak, far above a safe warm-up rate, so warm up at a fixed low rate.
 if [[ "$MODE" == "saturation" ]]; then WARMUP_RATE=${WARMUP_RATE:-1000}; else WARMUP_RATE=${WARMUP_RATE:-$RATE}; fi
 DURATION=${DURATION:-5m}
-CONTINUOUS=${CONTINUOUS:-0}
+# Default in measure mode: one k6 process for warm-up and measurement. Diagnosis D4/D5 (2026-11-29):
+# with the gentle warm-up both were valid, but the separate process still had a 20 s transient at the
+# start of the measurement (p99 ~45 ms, 252 dropped) and the continuous one had none.
+if [[ "$MODE" == "measure" ]]; then CONTINUOUS=${CONTINUOUS:-1}; else CONTINUOUS=${CONTINUOUS:-0}; fi
 SAMPLE=${SAMPLE:-1}
 GATE=${GATE:-1}
 export MODE RATE SEED_ROWS DURATION WARMUP_RAMP WARMUP_HOLD WARMUP_START
@@ -191,6 +194,7 @@ if [[ "${KEEP_RAW:-0}" != "1" ]]; then rm -f "$BENCH_OUT/raw.json.gz" "$BENCH_OU
   > "$BENCH_OUT/pg_stat_statements.csv"
 "${COMPOSE[@]}" exec -T app wget -qO- http://localhost:8080/actuator/prometheus > "$BENCH_OUT/app-metrics.prom" || true
 "${COMPOSE[@]}" exec -T redis redis-cli INFO > "$BENCH_OUT/redis-info.txt" 2>/dev/null || rm -f "$BENCH_OUT/redis-info.txt"
+"${COMPOSE[@]}" logs --no-color postgres > "$BENCH_OUT/postgres.log" 2>&1 || true
 
 echo "== done: $BENCH_OUT (k6 exit status $K6_STATUS, warmup_valid=$WARMUP_VALID)"
 if [[ "$K6_STATUS" != "0" ]]; then exit "$K6_STATUS"; fi
