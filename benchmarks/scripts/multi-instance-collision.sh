@@ -58,7 +58,7 @@ K6_STATUS=0
 for i in $(seq 1 "$APP_REPLICAS"); do
   "${COMPOSE[@]}" exec -T --index="$i" app wget -qO- http://localhost:8080/actuator/prometheus > "$BENCH_OUT/app-metrics-$i.prom" || true
 done
-"${COMPOSE[@]}" logs --no-color app > "$BENCH_OUT/app.log" 2>&1 || true
+"${COMPOSE[@]}" logs --no-color app > "$BENCH_OUT/app.log" 2>&1 || true; gzip -9 "$BENCH_OUT/app.log"
 "${PSQL[@]}" -c "SELECT count(*), count(DISTINCT short_code) FROM links WHERE id > $BEFORE_MAX_ID" > "$BENCH_OUT/sql-counts.txt"
 "${PSQL[@]}" -c "SELECT short_code, count(*) FROM links WHERE id > $BEFORE_MAX_ID GROUP BY short_code HAVING count(*) > 1 LIMIT 20" > "$BENCH_OUT/sql-duplicates.txt"
 
