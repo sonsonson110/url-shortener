@@ -8,7 +8,10 @@
  *   - a link created on one instance resolves to the same URL on another (shared Postgres/Redis).
  *
  * Env: BASE_URLS (comma-separated, required for the multi-instance case), CREATE_RATE (creates/s,
- * default 300), DURATION (default 60s).
+ * default 300), RAMP (default 30s: from 1% of CREATE_RATE up to it), DURATION (default 60s, held after
+ * the ramp). The ramp exists because three cold JVMs hit with 300 creates/s from the first second ran
+ * out of Hikari connections (HTTP 500 after 3 s, 2026-11-29 runs 174506 and 174748), the same cold-start
+ * overload as the old bench warm-up. Every request, ramp included, is checked.
  * Run via: make test-multi-instance
  */
 
@@ -19,18 +22,27 @@ import { Counter } from "k6/metrics";
 const BASES = (__ENV.BASE_URLS || "http://localhost:8080").split(",").map((s) => s.trim()).filter((s) => s);
 const CREATE_RATE = parseInt(__ENV.CREATE_RATE || "300", 10);
 const DURATION = __ENV.DURATION || "60s";
+const RAMP = __ENV.RAMP || "30s";
 
 const createdOk = new Counter("created_ok");
 const crossOk = new Counter("cross_resolve_ok");
 const crossBad = new Counter("cross_resolve_bad");
+const createBad = new Counter("create_bad"); // tagged with the HTTP status, to tell overload (5xx, 0) from logic errors
+let logged = 0;
+function logBad(what, r, extra) {
+  if (logged++ < 20) console.warn(`${what}: status=${r.status} ${extra || ""} body=${String(r.body).slice(0, 200)}`);
+}
 
 export const options = {
   scenarios: {
     creates: {
-      executor: "constant-arrival-rate",
-      rate: CREATE_RATE,
+      executor: "ramping-arrival-rate",
+      startRate: Math.max(1, Math.round(CREATE_RATE * 0.01)),
       timeUnit: "1s",
-      duration: DURATION,
+      stages: [
+        { target: CREATE_RATE, duration: RAMP },
+        { target: CREATE_RATE, duration: DURATION },
+      ],
       preAllocatedVUs: 50,
       maxVUs: 300,
       exec: "createAndResolve",
@@ -60,7 +72,11 @@ export function createAndResolve() {
     tags: { name: "create", instance: String(i + 1) },
     responseCallback: http.expectedStatuses(201),
   });
-  if (!check(res, { "create is 201": (r) => r.status === 201 })) return;
+  if (!check(res, { "create is 201": (r) => r.status === 201 })) {
+    createBad.add(1, { status: String(res.status) });
+    logBad("create failed", res, `instance=${i + 1}`);
+    return;
+  }
   createdOk.add(1, { instance: String(i + 1) });
 
   const code = res.json("shortCode");
@@ -70,6 +86,10 @@ export function createAndResolve() {
     responseCallback: http.expectedStatuses(302),
   });
   const ok = r2.status === 302 && r2.headers["Location"] === longUrl;
-  (ok ? crossOk : crossBad).add(1);
+  if (ok) crossOk.add(1);
+  else {
+    crossBad.add(1, { status: String(r2.status) });
+    logBad("cross resolve wrong", r2, `code=${code} created_on=${i + 1} resolved_on=${j + 1} location=${r2.headers["Location"]}`);
+  }
   check(r2, { "resolves to the same URL on the next instance": () => ok });
 }

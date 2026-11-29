@@ -4,7 +4,7 @@
 # the next instance. Then SQL checks prove that no two creates got the same short code.
 #
 # Usage: benchmarks/scripts/multi-instance-collision.sh      (normally via: make test-multi-instance)
-# Env:   APP_REPLICAS=3  APP_CPU_QUOTA=66667 (per instance)  CREATE_RATE=300  DURATION=60s
+# Env:   APP_REPLICAS=3  APP_CPU_QUOTA=66667 (per instance)  CREATE_RATE=300  RAMP=30s  DURATION=60s (held after the ramp)
 # Writes benchmarks/results/multi-instance-collision/<timestamp>/ and exits 1 if any check fails.
 set -euo pipefail
 
@@ -12,6 +12,7 @@ APP_REPLICAS=${APP_REPLICAS:-3}
 export APP_CPU_QUOTA=${APP_CPU_QUOTA:-66667}
 CREATE_RATE=${CREATE_RATE:-300}
 DURATION=${DURATION:-60s}
+RAMP=${RAMP:-30s}
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 export BENCH_OUT="$ROOT/benchmarks/results/multi-instance-collision/$(date +%Y%m%dT%H%M%S)"
@@ -35,7 +36,7 @@ BASE_URLS=$(docker ps --filter label=com.docker.compose.project=urlshortener-ben
 BEFORE_MAX_ID=$("${PSQL[@]}" -c "SELECT coalesce(max(id), 0) FROM links")
 {
   echo "test=multi-instance-collision"
-  echo "app_replicas=$APP_REPLICAS app_cpu_quota=$APP_CPU_QUOTA create_rate=$CREATE_RATE duration=$DURATION"
+  echo "app_replicas=$APP_REPLICAS app_cpu_quota=$APP_CPU_QUOTA create_rate=$CREATE_RATE ramp=$RAMP duration=$DURATION"
   echo "base_urls=$BASE_URLS"
   echo "before_max_id=$BEFORE_MAX_ID"
   echo "git_commit=$(git -C "$ROOT" rev-parse HEAD)"
@@ -47,13 +48,14 @@ BEFORE_MAX_ID=$("${PSQL[@]}" -c "SELECT coalesce(max(id), 0) FROM links")
 
 echo "== k6 create-burst: $CREATE_RATE creates/s for $DURATION across $APP_REPLICAS instances"
 K6_STATUS=0
-"${COMPOSE[@]}" --profile load run --rm --no-deps -T -e BASE_URLS="$BASE_URLS" -e CREATE_RATE="$CREATE_RATE" -e DURATION="$DURATION" \
+"${COMPOSE[@]}" --profile load run --rm --no-deps -T -e BASE_URLS="$BASE_URLS" -e CREATE_RATE="$CREATE_RATE" -e DURATION="$DURATION" -e RAMP="$RAMP" \
   k6 run --summary-export /results/summary.json /scripts/scenarios/create-burst.js \
   2>&1 | tee "$BENCH_OUT/k6-stdout.log" || K6_STATUS=${PIPESTATUS[0]}
 
 for i in $(seq 1 "$APP_REPLICAS"); do
   "${COMPOSE[@]}" exec -T --index="$i" app wget -qO- http://localhost:8080/actuator/prometheus > "$BENCH_OUT/app-metrics-$i.prom" || true
 done
+"${COMPOSE[@]}" logs --no-color app > "$BENCH_OUT/app.log" 2>&1 || true
 "${PSQL[@]}" -c "SELECT count(*), count(DISTINCT short_code) FROM links WHERE id > $BEFORE_MAX_ID" > "$BENCH_OUT/sql-counts.txt"
 "${PSQL[@]}" -c "SELECT short_code, count(*) FROM links WHERE id > $BEFORE_MAX_ID GROUP BY short_code HAVING count(*) > 1 LIMIT 20" > "$BENCH_OUT/sql-duplicates.txt"
 
