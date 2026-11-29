@@ -59,8 +59,9 @@ app:
     lock-ttl: ${CACHE_LOCK_TTL:2s}
     lock-wait: ${CACHE_LOCK_WAIT:200ms}
     lock-poll: ${CACHE_LOCK_POLL:10ms}
-    # false = plain cache-aside, no stampede protection (benchmark v2-redis-cache only).
-    lock-enabled: ${CACHE_LOCK_ENABLED:true}
+    # Off by default (ADR 0004, owner decision 2026-11-30): the lock cost latency and CPU in every
+    # benchmark and prevented no measurable duplicate loads. true = per-key lock (benchmark v3).
+    lock-enabled: ${CACHE_LOCK_ENABLED:false}
 
 server:
   port: ${SERVER_PORT:8080}

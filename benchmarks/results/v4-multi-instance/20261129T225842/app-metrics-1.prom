@@ -1,0 +1,738 @@
+# HELP application_ready_time_seconds Time taken for the application to be ready to service requests
+# TYPE application_ready_time_seconds gauge
+application_ready_time_seconds{application="url-shortener",main_application_class="com.urlshortener.UrlShortenerApplication"} 43.796
+# HELP application_started_time_seconds Time taken to start the application
+# TYPE application_started_time_seconds gauge
+application_started_time_seconds{application="url-shortener",main_application_class="com.urlshortener.UrlShortenerApplication"} 43.71
+# HELP disk_free_bytes Usable space for path
+# TYPE disk_free_bytes gauge
+disk_free_bytes{application="url-shortener",path="/app/."} 3.7212459008E10
+# HELP disk_total_bytes Total space for path
+# TYPE disk_total_bytes gauge
+disk_total_bytes{application="url-shortener",path="/app/."} 2.41411448832E11
+# HELP executor_active_threads The approximate number of threads that are actively executing tasks
+# TYPE executor_active_threads gauge
+executor_active_threads{application="url-shortener",name="applicationTaskExecutor"} 0.0
+# HELP executor_completed_tasks_total The approximate total number of tasks that have completed execution
+# TYPE executor_completed_tasks_total counter
+executor_completed_tasks_total{application="url-shortener",name="applicationTaskExecutor"} 0.0
+# HELP executor_pool_core_threads The core number of threads for the pool
+# TYPE executor_pool_core_threads gauge
+executor_pool_core_threads{application="url-shortener",name="applicationTaskExecutor"} 8.0
+# HELP executor_pool_max_threads The maximum allowed number of threads in the pool
+# TYPE executor_pool_max_threads gauge
+executor_pool_max_threads{application="url-shortener",name="applicationTaskExecutor"} 2.147483647E9
+# HELP executor_pool_size_threads The current number of threads in the pool
+# TYPE executor_pool_size_threads gauge
+executor_pool_size_threads{application="url-shortener",name="applicationTaskExecutor"} 0.0
+# HELP executor_queue_remaining_tasks The number of additional elements that this queue can ideally accept without blocking
+# TYPE executor_queue_remaining_tasks gauge
+executor_queue_remaining_tasks{application="url-shortener",name="applicationTaskExecutor"} 2.147483647E9
+# HELP executor_queued_tasks The approximate number of tasks that are queued for execution
+# TYPE executor_queued_tasks gauge
+executor_queued_tasks{application="url-shortener",name="applicationTaskExecutor"} 0.0
+# HELP hikaricp_connections Total connections
+# TYPE hikaricp_connections gauge
+hikaricp_connections{application="url-shortener",pool="HikariPool-UrlShortener"} 10.0
+# HELP hikaricp_connections_acquire_seconds Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds summary
+hikaricp_connections_acquire_seconds_count{application="url-shortener",pool="HikariPool-UrlShortener"} 153586
+hikaricp_connections_acquire_seconds_sum{application="url-shortener",pool="HikariPool-UrlShortener"} 3.649518157
+# HELP hikaricp_connections_acquire_seconds_max Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds_max gauge
+hikaricp_connections_acquire_seconds_max{application="url-shortener",pool="HikariPool-UrlShortener"} 0.003013978
+# HELP hikaricp_connections_active Active connections
+# TYPE hikaricp_connections_active gauge
+hikaricp_connections_active{application="url-shortener",pool="HikariPool-UrlShortener"} 0.0
+# HELP hikaricp_connections_creation_seconds Connection creation time
+# TYPE hikaricp_connections_creation_seconds summary
+hikaricp_connections_creation_seconds_count{application="url-shortener",pool="HikariPool-UrlShortener"} 7
+hikaricp_connections_creation_seconds_sum{application="url-shortener",pool="HikariPool-UrlShortener"} 0.786
+# HELP hikaricp_connections_creation_seconds_max Connection creation time
+# TYPE hikaricp_connections_creation_seconds_max gauge
+hikaricp_connections_creation_seconds_max{application="url-shortener",pool="HikariPool-UrlShortener"} 0.0
+# HELP hikaricp_connections_idle Idle connections
+# TYPE hikaricp_connections_idle gauge
+hikaricp_connections_idle{application="url-shortener",pool="HikariPool-UrlShortener"} 10.0
+# HELP hikaricp_connections_max Max connections
+# TYPE hikaricp_connections_max gauge
+hikaricp_connections_max{application="url-shortener",pool="HikariPool-UrlShortener"} 10.0
+# HELP hikaricp_connections_min Min connections
+# TYPE hikaricp_connections_min gauge
+hikaricp_connections_min{application="url-shortener",pool="HikariPool-UrlShortener"} 2.0
+# HELP hikaricp_connections_pending Pending threads
+# TYPE hikaricp_connections_pending gauge
+hikaricp_connections_pending{application="url-shortener",pool="HikariPool-UrlShortener"} 0.0
+# HELP hikaricp_connections_timeout_total Connection timeout total count
+# TYPE hikaricp_connections_timeout_total counter
+hikaricp_connections_timeout_total{application="url-shortener",pool="HikariPool-UrlShortener"} 0.0
+# HELP hikaricp_connections_usage_seconds Connection usage time
+# TYPE hikaricp_connections_usage_seconds summary
+hikaricp_connections_usage_seconds_count{application="url-shortener",pool="HikariPool-UrlShortener"} 153586
+hikaricp_connections_usage_seconds_sum{application="url-shortener",pool="HikariPool-UrlShortener"} 41.624
+# HELP hikaricp_connections_usage_seconds_max Connection usage time
+# TYPE hikaricp_connections_usage_seconds_max gauge
+hikaricp_connections_usage_seconds_max{application="url-shortener",pool="HikariPool-UrlShortener"} 0.097
+# HELP http_server_requests_active_seconds  
+# TYPE http_server_requests_active_seconds histogram
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="120.0"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="137.438953471"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="160.345445716"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="183.251937961"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="206.158430206"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="229.064922451"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="251.971414696"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="274.877906944"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="366.503875925"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="458.129844906"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="549.755813887"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="641.381782868"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="733.007751849"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="824.63372083"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="916.259689811"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1007.885658792"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1099.511627776"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1466.015503701"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1832.519379626"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2199.023255551"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2565.527131476"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2932.031007401"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="3298.534883326"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="3665.038759251"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="4031.542635176"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="4398.046511104"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="5864.062014805"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="7200.0"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="+Inf"} 1
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="120.0"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="137.438953471"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="160.345445716"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="183.251937961"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="206.158430206"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="229.064922451"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="251.971414696"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="274.877906944"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="366.503875925"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="458.129844906"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="549.755813887"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="641.381782868"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="733.007751849"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="824.63372083"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="916.259689811"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1007.885658792"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1099.511627776"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1466.015503701"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1832.519379626"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2199.023255551"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2565.527131476"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2932.031007401"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="3298.534883326"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="3665.038759251"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="4031.542635176"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="4398.046511104"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="5864.062014805"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="7200.0"} 0
+http_server_requests_active_seconds_bucket{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN",le="+Inf"} 0
+# HELP http_server_requests_active_seconds_gcount  
+# TYPE http_server_requests_active_seconds_gcount gauge
+http_server_requests_active_seconds_gcount{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 1
+http_server_requests_active_seconds_gcount{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0
+# HELP http_server_requests_active_seconds_gsum  
+# TYPE http_server_requests_active_seconds_gsum gauge
+http_server_requests_active_seconds_gsum{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.002521543
+http_server_requests_active_seconds_gsum{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.0
+# HELP http_server_requests_active_seconds_max  
+# TYPE http_server_requests_active_seconds_max gauge
+http_server_requests_active_seconds_max{application="url-shortener",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.002522974
+http_server_requests_active_seconds_max{application="url-shortener",exception="none",method="POST",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.0
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds histogram
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.001"} 201306
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.001048576"} 213889
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.001398101"} 277161
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.001747626"} 291938
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.002097151"} 297754
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.002446676"} 301284
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.002796201"} 303711
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.003145726"} 305690
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.003495251"} 307327
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.003844776"} 308887
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.004194304"} 310219
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.005592405"} 314542
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.006990506"} 316959
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.008388607"} 318195
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.009786708"} 318832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.011184809"} 319253
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.01258291"} 319531
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.013981011"} 319732
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.015379112"} 319854
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.016777216"} 319968
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.022369621"} 320253
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.027962026"} 320465
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.033554431"} 320648
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.039146836"} 320838
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.044739241"} 321025
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.050331646"} 321175
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.055924051"} 321378
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.061516456"} 321594
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.067108864"} 321762
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.089478485"} 322437
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.111848106"} 323291
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.134217727"} 323346
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.156587348"} 323347
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.178956969"} 323360
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.20132659"} 323636
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.223696211"} 323705
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.246065832"} 323705
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.268435456"} 323705
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.357913941"} 323807
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.447392426"} 323819
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.536870911"} 323820
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.626349396"} 323821
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.715827881"} 323822
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.805306366"} 323822
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.894784851"} 323823
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="0.984263336"} 323824
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="1.073741824"} 323824
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="1.431655765"} 323827
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="1.789569706"} 323831
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="2.147483647"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="2.505397588"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="2.863311529"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="3.22122547"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="3.579139411"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="3.937053352"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="4.294967296"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="5.726623061"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="7.158278826"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="8.589934591"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="10.021590356"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="11.453246121"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="12.884901886"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="14.316557651"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="15.748213416"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="17.179869184"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="22.906492245"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="28.633115306"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="30.0"} 323832
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}",le="+Inf"} 323832
+http_server_requests_seconds_count{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}"} 323832
+http_server_requests_seconds_sum{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}"} 639.623855185
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001048576"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001398101"} 4
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001747626"} 103
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002097151"} 163
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002446676"} 183
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002796201"} 208
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003145726"} 216
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003495251"} 220
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003844776"} 228
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.004194304"} 238
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.005592405"} 263
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.006990506"} 268
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.008388607"} 269
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.009786708"} 269
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.011184809"} 269
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.01258291"} 269
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.013981011"} 269
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.015379112"} 270
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.016777216"} 270
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.022369621"} 271
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.027962026"} 273
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.033554431"} 276
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.039146836"} 280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.044739241"} 280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.050331646"} 280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.055924051"} 281
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.061516456"} 281
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.067108864"} 282
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.089478485"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.111848106"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.134217727"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.156587348"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.178956969"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.20132659"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.223696211"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.246065832"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.268435456"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.357913941"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.447392426"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.536870911"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.626349396"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.715827881"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.805306366"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.894784851"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.984263336"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="1.073741824"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="1.431655765"} 287
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="1.789569706"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="2.147483647"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="2.505397588"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="2.863311529"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="3.22122547"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="3.579139411"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="3.937053352"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="4.294967296"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="5.726623061"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="7.158278826"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="8.589934591"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="10.021590356"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="11.453246121"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="12.884901886"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="14.316557651"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="15.748213416"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="17.179869184"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="22.906492245"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="28.633115306"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="30.0"} 288
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="+Inf"} 288
+http_server_requests_seconds_count{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 288
+http_server_requests_seconds_sum{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 3.089077936
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001048576"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001398101"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001747626"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.002097151"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.002446676"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.002796201"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.003145726"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.003495251"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.003844776"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.004194304"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.005592405"} 21
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.006990506"} 81
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.008388607"} 300
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.009786708"} 480
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.011184809"} 553
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.01258291"} 605
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.013981011"} 654
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.015379112"} 665
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.016777216"} 672
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.022369621"} 681
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.027962026"} 684
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.033554431"} 687
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.039146836"} 693
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.044739241"} 699
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.050331646"} 701
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.055924051"} 702
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.061516456"} 704
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.067108864"} 704
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.089478485"} 724
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.111848106"} 736
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.134217727"} 736
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.156587348"} 736
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.178956969"} 736
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.20132659"} 737
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.223696211"} 739
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.246065832"} 739
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.268435456"} 739
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.357913941"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.447392426"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.536870911"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.626349396"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.715827881"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.805306366"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.894784851"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.984263336"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="1.073741824"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="1.431655765"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="1.789569706"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="2.147483647"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="2.505397588"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="2.863311529"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="3.22122547"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="3.579139411"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="3.937053352"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="4.294967296"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="5.726623061"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="7.158278826"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="8.589934591"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="10.021590356"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="11.453246121"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="12.884901886"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="14.316557651"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="15.748213416"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="17.179869184"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="22.906492245"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="28.633115306"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="30.0"} 741
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="+Inf"} 741
+http_server_requests_seconds_count{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 741
+http_server_requests_seconds_sum{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 11.124828016
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.001"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.001048576"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.001398101"} 0
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.001747626"} 225
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.002097151"} 1078
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.002446676"} 1791
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.002796201"} 2421
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.003145726"} 2696
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.003495251"} 2836
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.003844776"} 2920
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.004194304"} 2973
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.005592405"} 3097
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.006990506"} 3142
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.008388607"} 3170
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.009786708"} 3179
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.011184809"} 3183
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.01258291"} 3190
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.013981011"} 3194
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.015379112"} 3196
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.016777216"} 3198
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.022369621"} 3206
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.027962026"} 3213
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.033554431"} 3217
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.039146836"} 3225
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.044739241"} 3229
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.050331646"} 3235
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.055924051"} 3246
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.061516456"} 3255
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.067108864"} 3260
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.089478485"} 3270
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.111848106"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.134217727"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.156587348"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.178956969"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.20132659"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.223696211"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.246065832"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.268435456"} 3278
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.357913941"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.447392426"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.536870911"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.626349396"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.715827881"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.805306366"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.894784851"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="0.984263336"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="1.073741824"} 3279
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="1.431655765"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="1.789569706"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="2.147483647"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="2.505397588"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="2.863311529"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="3.22122547"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="3.579139411"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="3.937053352"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="4.294967296"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="5.726623061"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="7.158278826"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="8.589934591"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="10.021590356"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="11.453246121"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="12.884901886"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="14.316557651"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="15.748213416"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="17.179869184"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="22.906492245"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="28.633115306"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="30.0"} 3280
+http_server_requests_seconds_bucket{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links",le="+Inf"} 3280
+http_server_requests_seconds_count{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links"} 3280
+http_server_requests_seconds_sum{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links"} 14.127587752
+# HELP http_server_requests_seconds_max  
+# TYPE http_server_requests_seconds_max gauge
+http_server_requests_seconds_max{application="url-shortener",error="none",exception="none",method="GET",outcome="REDIRECTION",status="302",uri="/{code:[0-9A-Za-z]{1,12}}"} 0.204384931
+http_server_requests_seconds_max{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 0.004821618
+http_server_requests_seconds_max{application="url-shortener",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 0.286501956
+http_server_requests_seconds_max{application="url-shortener",error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/api/v1/links"} 0.096321725
+# HELP jdbc_connections_active Current number of active connections that have been allocated from the data source.
+# TYPE jdbc_connections_active gauge
+jdbc_connections_active{application="url-shortener",name="dataSource"} 0.0
+# HELP jdbc_connections_idle Number of established but idle connections.
+# TYPE jdbc_connections_idle gauge
+jdbc_connections_idle{application="url-shortener",name="dataSource"} 10.0
+# HELP jdbc_connections_max Maximum number of active connections that can be allocated at the same time.
+# TYPE jdbc_connections_max gauge
+jdbc_connections_max{application="url-shortener",name="dataSource"} 10.0
+# HELP jdbc_connections_min Minimum number of idle connections in the pool.
+# TYPE jdbc_connections_min gauge
+jdbc_connections_min{application="url-shortener",name="dataSource"} 2.0
+# HELP jvm_info JVM version info
+# TYPE jvm_info gauge
+jvm_info{application="url-shortener",runtime="OpenJDK Runtime Environment",vendor="Eclipse Adoptium",version="21.0.13.1+2-LTS"} 1
+# HELP jvm_buffer_count_buffers An estimate of the number of buffers in the pool
+# TYPE jvm_buffer_count_buffers gauge
+jvm_buffer_count_buffers{application="url-shortener",id="direct"} 81.0
+jvm_buffer_count_buffers{application="url-shortener",id="mapped"} 0.0
+jvm_buffer_count_buffers{application="url-shortener",id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_buffer_memory_used_bytes An estimate of the memory that the Java virtual machine is using for this buffer pool
+# TYPE jvm_buffer_memory_used_bytes gauge
+jvm_buffer_memory_used_bytes{application="url-shortener",id="direct"} 9029633.0
+jvm_buffer_memory_used_bytes{application="url-shortener",id="mapped"} 0.0
+jvm_buffer_memory_used_bytes{application="url-shortener",id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_buffer_total_capacity_bytes An estimate of the total capacity of the buffers in this pool
+# TYPE jvm_buffer_total_capacity_bytes gauge
+jvm_buffer_total_capacity_bytes{application="url-shortener",id="direct"} 9029632.0
+jvm_buffer_total_capacity_bytes{application="url-shortener",id="mapped"} 0.0
+jvm_buffer_total_capacity_bytes{application="url-shortener",id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_classes_loaded_classes The number of classes that are currently loaded in the Java virtual machine
+# TYPE jvm_classes_loaded_classes gauge
+jvm_classes_loaded_classes{application="url-shortener"} 20222.0
+# HELP jvm_classes_unloaded_classes_total The total number of classes unloaded since the Java virtual machine has started execution
+# TYPE jvm_classes_unloaded_classes_total counter
+jvm_classes_unloaded_classes_total{application="url-shortener"} 365.0
+# HELP jvm_compilation_time_ms_total The approximate accumulated elapsed time spent in compilation
+# TYPE jvm_compilation_time_ms_total counter
+jvm_compilation_time_ms_total{application="url-shortener",compiler="HotSpot 64-Bit Tiered Compilers"} 192942.0
+# HELP jvm_gc_live_data_size_bytes Size of long-lived heap memory pool after reclamation
+# TYPE jvm_gc_live_data_size_bytes gauge
+jvm_gc_live_data_size_bytes{application="url-shortener"} 6.1422152E7
+# HELP jvm_gc_max_data_size_bytes Max size of long-lived heap memory pool
+# TYPE jvm_gc_max_data_size_bytes gauge
+jvm_gc_max_data_size_bytes{application="url-shortener"} 3.57957632E8
+# HELP jvm_gc_memory_allocated_bytes_total Incremented for an increase in the size of the (young) heap memory pool after one GC to before the next
+# TYPE jvm_gc_memory_allocated_bytes_total counter
+jvm_gc_memory_allocated_bytes_total{application="url-shortener"} 1.8286853816E10
+# HELP jvm_gc_memory_promoted_bytes_total Count of positive increases in the size of the old generation memory pool before GC to after GC
+# TYPE jvm_gc_memory_promoted_bytes_total counter
+jvm_gc_memory_promoted_bytes_total{application="url-shortener"} 8.563376E7
+# HELP jvm_gc_overhead An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter, in the range [0..1]
+# TYPE jvm_gc_overhead gauge
+jvm_gc_overhead{application="url-shortener"} 0.0035166666666666666
+# HELP jvm_gc_pause_seconds Time spent in GC pause
+# TYPE jvm_gc_pause_seconds summary
+jvm_gc_pause_seconds_count{action="end of major GC",application="url-shortener",cause="Allocation Failure",gc="MarkSweepCompact"} 2
+jvm_gc_pause_seconds_sum{action="end of major GC",application="url-shortener",cause="Allocation Failure",gc="MarkSweepCompact"} 0.528
+jvm_gc_pause_seconds_count{action="end of major GC",application="url-shortener",cause="CodeCache GC Threshold",gc="MarkSweepCompact"} 1
+jvm_gc_pause_seconds_sum{action="end of major GC",application="url-shortener",cause="CodeCache GC Threshold",gc="MarkSweepCompact"} 0.301
+jvm_gc_pause_seconds_count{action="end of minor GC",application="url-shortener",cause="Allocation Failure",gc="Copy"} 544
+jvm_gc_pause_seconds_sum{action="end of minor GC",application="url-shortener",cause="Allocation Failure",gc="Copy"} 2.961
+# HELP jvm_gc_pause_seconds_max Time spent in GC pause
+# TYPE jvm_gc_pause_seconds_max gauge
+jvm_gc_pause_seconds_max{action="end of major GC",application="url-shortener",cause="Allocation Failure",gc="MarkSweepCompact"} 0.249
+jvm_gc_pause_seconds_max{action="end of major GC",application="url-shortener",cause="CodeCache GC Threshold",gc="MarkSweepCompact"} 0.0
+jvm_gc_pause_seconds_max{action="end of minor GC",application="url-shortener",cause="Allocation Failure",gc="Copy"} 0.102
+# HELP jvm_memory_committed_bytes The amount of memory in bytes that is committed for the Java virtual machine to use
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{application="url-shortener",area="heap",id="Eden Space"} 4.1025536E7
+jvm_memory_committed_bytes{application="url-shortener",area="heap",id="Survivor Space"} 5111808.0
+jvm_memory_committed_bytes{application="url-shortener",area="heap",id="Tenured Gen"} 1.02371328E8
+jvm_memory_committed_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'non-nmethods'"} 2555904.0
+jvm_memory_committed_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 1.6449536E7
+jvm_memory_committed_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'profiled nmethods'"} 3.4340864E7
+jvm_memory_committed_bytes{application="url-shortener",area="nonheap",id="Compressed Class Space"} 1.47456E7
+jvm_memory_committed_bytes{application="url-shortener",area="nonheap",id="Metaspace"} 1.10624768E8
+# HELP jvm_memory_max_bytes The maximum amount of memory in bytes that can be used for memory management
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{application="url-shortener",area="heap",id="Eden Space"} 1.43130624E8
+jvm_memory_max_bytes{application="url-shortener",area="heap",id="Survivor Space"} 1.7891328E7
+jvm_memory_max_bytes{application="url-shortener",area="heap",id="Tenured Gen"} 3.57957632E8
+jvm_memory_max_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'non-nmethods'"} 5828608.0
+jvm_memory_max_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 1.22916864E8
+jvm_memory_max_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.22912768E8
+jvm_memory_max_bytes{application="url-shortener",area="nonheap",id="Compressed Class Space"} 1.073741824E9
+jvm_memory_max_bytes{application="url-shortener",area="nonheap",id="Metaspace"} -1.0
+# HELP jvm_memory_usage_after_gc The percentage of long-lived heap pool used after the last GC event, in the range [0..1]
+# TYPE jvm_memory_usage_after_gc gauge
+jvm_memory_usage_after_gc{application="url-shortener",area="heap",pool="long-lived"} 0.18331590706243134
+# HELP jvm_memory_used_bytes The amount of used memory
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{application="url-shortener",area="heap",id="Eden Space"} 3.6396592E7
+jvm_memory_used_bytes{application="url-shortener",area="heap",id="Survivor Space"} 232968.0
+jvm_memory_used_bytes{application="url-shortener",area="heap",id="Tenured Gen"} 6.5619328E7
+jvm_memory_used_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'non-nmethods'"} 1541888.0
+jvm_memory_used_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 1.5275904E7
+jvm_memory_used_bytes{application="url-shortener",area="nonheap",id="CodeHeap 'profiled nmethods'"} 2.1460224E7
+jvm_memory_used_bytes{application="url-shortener",area="nonheap",id="Compressed Class Space"} 1.4023904E7
+jvm_memory_used_bytes{application="url-shortener",area="nonheap",id="Metaspace"} 1.09156016E8
+# HELP jvm_threads_daemon_threads The current number of live daemon threads
+# TYPE jvm_threads_daemon_threads gauge
+jvm_threads_daemon_threads{application="url-shortener"} 92.0
+# HELP jvm_threads_live_threads The current number of live threads including both daemon and non-daemon threads
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads{application="url-shortener"} 96.0
+# HELP jvm_threads_peak_threads The peak live thread count since the Java virtual machine started or peak was reset
+# TYPE jvm_threads_peak_threads gauge
+jvm_threads_peak_threads{application="url-shortener"} 211.0
+# HELP jvm_threads_started_threads_total The total number of application threads started in the JVM
+# TYPE jvm_threads_started_threads_total counter
+jvm_threads_started_threads_total{application="url-shortener"} 246.0
+# HELP jvm_threads_states_threads The current number of threads
+# TYPE jvm_threads_states_threads gauge
+jvm_threads_states_threads{application="url-shortener",state="blocked"} 0.0
+jvm_threads_states_threads{application="url-shortener",state="new"} 0.0
+jvm_threads_states_threads{application="url-shortener",state="runnable"} 9.0
+jvm_threads_states_threads{application="url-shortener",state="terminated"} 0.0
+jvm_threads_states_threads{application="url-shortener",state="timed-waiting"} 84.0
+jvm_threads_states_threads{application="url-shortener",state="waiting"} 3.0
+# HELP lettuce_command_completion_seconds Latency between command send and command completion (complete response received
+# TYPE lettuce_command_completion_seconds summary
+lettuce_command_completion_seconds_count{application="url-shortener",command="CLIENT",local="local:any",remote="redis/172.21.0.3:6379"} 4
+lettuce_command_completion_seconds_sum{application="url-shortener",command="CLIENT",local="local:any",remote="redis/172.21.0.3:6379"} 0.154825603
+lettuce_command_completion_seconds_count{application="url-shortener",command="EVALSHA",local="local:any",remote="redis/172.21.0.3:6379"} 149730
+lettuce_command_completion_seconds_sum{application="url-shortener",command="EVALSHA",local="local:any",remote="redis/172.21.0.3:6379"} 27.701382724
+lettuce_command_completion_seconds_count{application="url-shortener",command="EXISTS",local="local:any",remote="redis/172.21.0.3:6379"} 8
+lettuce_command_completion_seconds_sum{application="url-shortener",command="EXISTS",local="local:any",remote="redis/172.21.0.3:6379"} 0.001767758
+lettuce_command_completion_seconds_count{application="url-shortener",command="GET",local="local:any",remote="redis/172.21.0.3:6379"} 473570
+lettuce_command_completion_seconds_sum{application="url-shortener",command="GET",local="local:any",remote="redis/172.21.0.3:6379"} 85.340632293
+lettuce_command_completion_seconds_count{application="url-shortener",command="HELLO",local="local:any",remote="redis/172.21.0.3:6379"} 2
+lettuce_command_completion_seconds_sum{application="url-shortener",command="HELLO",local="local:any",remote="redis/172.21.0.3:6379"} 0.082476996
+lettuce_command_completion_seconds_count{application="url-shortener",command="INFO",local="local:any",remote="redis/172.21.0.3:6379"} 288
+lettuce_command_completion_seconds_sum{application="url-shortener",command="INFO",local="local:any",remote="redis/172.21.0.3:6379"} 0.149778884
+lettuce_command_completion_seconds_count{application="url-shortener",command="SET",local="local:any",remote="redis/172.21.0.3:6379"} 299465
+lettuce_command_completion_seconds_sum{application="url-shortener",command="SET",local="local:any",remote="redis/172.21.0.3:6379"} 54.396382999
+# HELP lettuce_command_completion_seconds_max Latency between command send and command completion (complete response received
+# TYPE lettuce_command_completion_seconds_max gauge
+lettuce_command_completion_seconds_max{application="url-shortener",command="CLIENT",local="local:any",remote="redis/172.21.0.3:6379"} 0.0
+lettuce_command_completion_seconds_max{application="url-shortener",command="EVALSHA",local="local:any",remote="redis/172.21.0.3:6379"} 0.105763383
+lettuce_command_completion_seconds_max{application="url-shortener",command="EXISTS",local="local:any",remote="redis/172.21.0.3:6379"} 2.10893E-4
+lettuce_command_completion_seconds_max{application="url-shortener",command="GET",local="local:any",remote="redis/172.21.0.3:6379"} 0.105863999
+lettuce_command_completion_seconds_max{application="url-shortener",command="HELLO",local="local:any",remote="redis/172.21.0.3:6379"} 0.0
+lettuce_command_completion_seconds_max{application="url-shortener",command="INFO",local="local:any",remote="redis/172.21.0.3:6379"} 5.91748E-4
+lettuce_command_completion_seconds_max{application="url-shortener",command="SET",local="local:any",remote="redis/172.21.0.3:6379"} 0.105858606
+# HELP lettuce_command_firstresponse_seconds Latency between command send and first response (first response received)
+# TYPE lettuce_command_firstresponse_seconds summary
+lettuce_command_firstresponse_seconds_count{application="url-shortener",command="CLIENT",local="local:any",remote="redis/172.21.0.3:6379"} 4
+lettuce_command_firstresponse_seconds_sum{application="url-shortener",command="CLIENT",local="local:any",remote="redis/172.21.0.3:6379"} 0.154578308
+lettuce_command_firstresponse_seconds_count{application="url-shortener",command="EVALSHA",local="local:any",remote="redis/172.21.0.3:6379"} 149730
+lettuce_command_firstresponse_seconds_sum{application="url-shortener",command="EVALSHA",local="local:any",remote="redis/172.21.0.3:6379"} 27.513391307
+lettuce_command_firstresponse_seconds_count{application="url-shortener",command="EXISTS",local="local:any",remote="redis/172.21.0.3:6379"} 8
+lettuce_command_firstresponse_seconds_sum{application="url-shortener",command="EXISTS",local="local:any",remote="redis/172.21.0.3:6379"} 0.00171039
+lettuce_command_firstresponse_seconds_count{application="url-shortener",command="GET",local="local:any",remote="redis/172.21.0.3:6379"} 473570
+lettuce_command_firstresponse_seconds_sum{application="url-shortener",command="GET",local="local:any",remote="redis/172.21.0.3:6379"} 84.653102413
+lettuce_command_firstresponse_seconds_count{application="url-shortener",command="HELLO",local="local:any",remote="redis/172.21.0.3:6379"} 2
+lettuce_command_firstresponse_seconds_sum{application="url-shortener",command="HELLO",local="local:any",remote="redis/172.21.0.3:6379"} 0.011367931
+lettuce_command_firstresponse_seconds_count{application="url-shortener",command="INFO",local="local:any",remote="redis/172.21.0.3:6379"} 288
+lettuce_command_firstresponse_seconds_sum{application="url-shortener",command="INFO",local="local:any",remote="redis/172.21.0.3:6379"} 0.138945622
+lettuce_command_firstresponse_seconds_count{application="url-shortener",command="SET",local="local:any",remote="redis/172.21.0.3:6379"} 299465
+lettuce_command_firstresponse_seconds_sum{application="url-shortener",command="SET",local="local:any",remote="redis/172.21.0.3:6379"} 54.02325769
+# HELP lettuce_command_firstresponse_seconds_max Latency between command send and first response (first response received)
+# TYPE lettuce_command_firstresponse_seconds_max gauge
+lettuce_command_firstresponse_seconds_max{application="url-shortener",command="CLIENT",local="local:any",remote="redis/172.21.0.3:6379"} 0.0
+lettuce_command_firstresponse_seconds_max{application="url-shortener",command="EVALSHA",local="local:any",remote="redis/172.21.0.3:6379"} 0.105762176
+lettuce_command_firstresponse_seconds_max{application="url-shortener",command="EXISTS",local="local:any",remote="redis/172.21.0.3:6379"} 2.08484E-4
+lettuce_command_firstresponse_seconds_max{application="url-shortener",command="GET",local="local:any",remote="redis/172.21.0.3:6379"} 0.105861946
+lettuce_command_firstresponse_seconds_max{application="url-shortener",command="HELLO",local="local:any",remote="redis/172.21.0.3:6379"} 0.0
+lettuce_command_firstresponse_seconds_max{application="url-shortener",command="INFO",local="local:any",remote="redis/172.21.0.3:6379"} 5.81149E-4
+lettuce_command_firstresponse_seconds_max{application="url-shortener",command="SET",local="local:any",remote="redis/172.21.0.3:6379"} 0.105856234
+# HELP links_total Short links created
+# TYPE links_total counter
+links_total{application="url-shortener"} 3280.0
+# HELP links_cache_total  
+# TYPE links_cache_total counter
+links_cache_total{application="url-shortener",result="hit"} 174097.0
+links_cache_total{application="url-shortener",result="miss"} 149735.0
+# HELP links_cache_lock_total  
+# TYPE links_cache_lock_total counter
+links_cache_lock_total{application="url-shortener",outcome="waited_hit"} 5.0
+links_cache_lock_total{application="url-shortener",outcome="won"} 149730.0
+# HELP links_redirects_total  
+# TYPE links_redirects_total counter
+links_redirects_total{application="url-shortener",outcome="hit"} 323832.0
+# HELP logback_events_total Number of log events that were enabled by the effective log level
+# TYPE logback_events_total counter
+logback_events_total{application="url-shortener",level="debug"} 0.0
+logback_events_total{application="url-shortener",level="error"} 0.0
+logback_events_total{application="url-shortener",level="info"} 5.0
+logback_events_total{application="url-shortener",level="trace"} 0.0
+logback_events_total{application="url-shortener",level="warn"} 0.0
+# HELP process_cpu_time_ns_total The "cpu time" used by the Java Virtual Machine process
+# TYPE process_cpu_time_ns_total counter
+process_cpu_time_ns_total{application="url-shortener"} 3.1039E11
+# HELP process_cpu_usage The "recent cpu usage" for the Java Virtual Machine process
+# TYPE process_cpu_usage gauge
+process_cpu_usage{application="url-shortener"} 0.029850746268656716
+# HELP process_files_max_files The maximum file descriptor count
+# TYPE process_files_max_files gauge
+process_files_max_files{application="url-shortener"} 524288.0
+# HELP process_files_open_files The open file descriptor count
+# TYPE process_files_open_files gauge
+process_files_open_files{application="url-shortener"} 29.0
+# HELP process_start_time_seconds Start time of the process since unix epoch.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds{application="url-shortener"} 1.79596792924E9
+# HELP process_uptime_seconds The uptime of the Java virtual machine
+# TYPE process_uptime_seconds gauge
+process_uptime_seconds{application="url-shortener"} 947.341
+# HELP spring_data_repository_invocations_seconds Duration of repository invocations
+# TYPE spring_data_repository_invocations_seconds summary
+spring_data_repository_invocations_seconds_count{application="url-shortener",exception="None",method="findByShortCode",repository="LinkRepository",state="SUCCESS"} 149730
+spring_data_repository_invocations_seconds_sum{application="url-shortener",exception="None",method="findByShortCode",repository="LinkRepository",state="SUCCESS"} 126.437935775
+spring_data_repository_invocations_seconds_count{application="url-shortener",exception="None",method="nextId",repository="LinkRepository",state="SUCCESS"} 3280
+spring_data_repository_invocations_seconds_sum{application="url-shortener",exception="None",method="nextId",repository="LinkRepository",state="SUCCESS"} 3.1624546
+spring_data_repository_invocations_seconds_count{application="url-shortener",exception="None",method="save",repository="LinkRepository",state="SUCCESS"} 3280
+spring_data_repository_invocations_seconds_sum{application="url-shortener",exception="None",method="save",repository="LinkRepository",state="SUCCESS"} 0.736858827
+# HELP spring_data_repository_invocations_seconds_max Duration of repository invocations
+# TYPE spring_data_repository_invocations_seconds_max gauge
+spring_data_repository_invocations_seconds_max{application="url-shortener",exception="None",method="findByShortCode",repository="LinkRepository",state="SUCCESS"} 0.105970641
+spring_data_repository_invocations_seconds_max{application="url-shortener",exception="None",method="nextId",repository="LinkRepository",state="SUCCESS"} 0.053545951
+spring_data_repository_invocations_seconds_max{application="url-shortener",exception="None",method="save",repository="LinkRepository",state="SUCCESS"} 2.35281E-4
+# HELP system_cpu_count The number of processors available to the Java virtual machine
+# TYPE system_cpu_count gauge
+system_cpu_count{application="url-shortener"} 1.0
+# HELP system_cpu_usage The "recent cpu usage" of the system the application is running in
+# TYPE system_cpu_usage gauge
+system_cpu_usage{application="url-shortener"} 0.2913970149253731
+# HELP system_load_average_1m The sum of the number of runnable entities queued to available processors and the number of runnable entities running on the available processors averaged over a period of time
+# TYPE system_load_average_1m gauge
+system_load_average_1m{application="url-shortener"} 1.54541015625
+# HELP tomcat_cache_access_total  
+# TYPE tomcat_cache_access_total counter
+tomcat_cache_access_total{application="url-shortener"} 0.0
+# HELP tomcat_cache_hit_total  
+# TYPE tomcat_cache_hit_total counter
+tomcat_cache_hit_total{application="url-shortener"} 0.0
+# HELP tomcat_connections_config_max_connections  
+# TYPE tomcat_connections_config_max_connections gauge
+tomcat_connections_config_max_connections{application="url-shortener",name="http-nio-8080"} 8192.0
+# HELP tomcat_connections_current_connections  
+# TYPE tomcat_connections_current_connections gauge
+tomcat_connections_current_connections{application="url-shortener",name="http-nio-8080"} 2.0
+# HELP tomcat_connections_keepalive_current_connections  
+# TYPE tomcat_connections_keepalive_current_connections gauge
+tomcat_connections_keepalive_current_connections{application="url-shortener",name="http-nio-8080"} 1.0
+# HELP tomcat_global_error_total  
+# TYPE tomcat_global_error_total counter
+tomcat_global_error_total{application="url-shortener",name="http-nio-8080"} 0.0
+# HELP tomcat_global_received_bytes_total  
+# TYPE tomcat_global_received_bytes_total counter
+tomcat_global_received_bytes_total{application="url-shortener",name="http-nio-8080"} 201356.0
+# HELP tomcat_global_request_max_seconds  
+# TYPE tomcat_global_request_max_seconds gauge
+tomcat_global_request_max_seconds{application="url-shortener",name="http-nio-8080"} 1.866
+# HELP tomcat_global_request_seconds  
+# TYPE tomcat_global_request_seconds summary
+tomcat_global_request_seconds_count{application="url-shortener",name="http-nio-8080"} 328141
+tomcat_global_request_seconds_sum{application="url-shortener",name="http-nio-8080"} 579.166
+# HELP tomcat_global_sent_bytes_total  
+# TYPE tomcat_global_sent_bytes_total counter
+tomcat_global_sent_bytes_total{application="url-shortener",name="http-nio-8080"} 7.1069949E7
+# HELP tomcat_servlet_error_total  
+# TYPE tomcat_servlet_error_total counter
+tomcat_servlet_error_total{application="url-shortener",name="dispatcherServlet"} 0.0
+# HELP tomcat_servlet_request_max_seconds  
+# TYPE tomcat_servlet_request_max_seconds gauge
+tomcat_servlet_request_max_seconds{application="url-shortener",name="dispatcherServlet"} 1.866
+# HELP tomcat_servlet_request_seconds  
+# TYPE tomcat_servlet_request_seconds summary
+tomcat_servlet_request_seconds_count{application="url-shortener",name="dispatcherServlet"} 328142
+tomcat_servlet_request_seconds_sum{application="url-shortener",name="dispatcherServlet"} 676.093
+# HELP tomcat_sessions_active_current_sessions  
+# TYPE tomcat_sessions_active_current_sessions gauge
+tomcat_sessions_active_current_sessions{application="url-shortener"} 0.0
+# HELP tomcat_sessions_active_max_sessions  
+# TYPE tomcat_sessions_active_max_sessions gauge
+tomcat_sessions_active_max_sessions{application="url-shortener"} 0.0
+# HELP tomcat_sessions_alive_max_seconds  
+# TYPE tomcat_sessions_alive_max_seconds gauge
+tomcat_sessions_alive_max_seconds{application="url-shortener"} 0.0
+# HELP tomcat_sessions_created_sessions_total  
+# TYPE tomcat_sessions_created_sessions_total counter
+tomcat_sessions_created_sessions_total{application="url-shortener"} 0.0
+# HELP tomcat_sessions_expired_sessions_total  
+# TYPE tomcat_sessions_expired_sessions_total counter
+tomcat_sessions_expired_sessions_total{application="url-shortener"} 0.0
+# HELP tomcat_sessions_rejected_sessions_total  
+# TYPE tomcat_sessions_rejected_sessions_total counter
+tomcat_sessions_rejected_sessions_total{application="url-shortener"} 0.0
+# HELP tomcat_threads_busy_threads  
+# TYPE tomcat_threads_busy_threads gauge
+tomcat_threads_busy_threads{application="url-shortener",name="http-nio-8080"} 1.0
+# HELP tomcat_threads_config_max_threads  
+# TYPE tomcat_threads_config_max_threads gauge
+tomcat_threads_config_max_threads{application="url-shortener",name="http-nio-8080"} 200.0
+# HELP tomcat_threads_current_threads  
+# TYPE tomcat_threads_current_threads gauge
+tomcat_threads_current_threads{application="url-shortener",name="http-nio-8080"} 77.0

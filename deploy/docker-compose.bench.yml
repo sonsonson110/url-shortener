@@ -25,6 +25,14 @@ services:
       - shared_buffers=512MB
       - -c
       - effective_cache_size=1536MB
+      # Logging only (does not change behaviour): lets a latency stall be matched to a checkpoint,
+      # an autovacuum or a slow statement. run-bench.sh saves the log as postgres.log.
+      - -c
+      - log_checkpoints=on
+      - -c
+      - log_autovacuum_min_duration=0
+      - -c
+      - log_min_duration_statement=200
     cpu_period: 100000
     cpu_quota: 200000   # = 2 CPUs
     mem_limit: 2g
@@ -60,11 +68,13 @@ services:
 
   app:
     build:
-      context: ..
+      # run-bench.sh sets APP_BUILD_CONTEXT from APP_SRC (an absolute path) to build an older version.
+      context: ${APP_BUILD_CONTEXT:-..}
       dockerfile: Dockerfile
     image: url-shortener:bench
     environment:
-      DB_URL: jdbc:postgresql://postgres:5432/urlshortener
+      # run-bench.sh points these at toxiproxy:5433 when DB_LATENCY_MS is set (slow-database experiment).
+      DB_URL: jdbc:postgresql://${APP_DB_HOST:-postgres}:${APP_DB_PORT:-5432}/urlshortener
       DB_USERNAME: urlshortener
       DB_PASSWORD: urlshortener
       HIKARI_MAX_POOL_SIZE: "10"
@@ -73,11 +83,17 @@ services:
       LOGGING_LEVEL_COM_URLSHORTENER: INFO
       REDIS_HOST: redis
       # v2-redis-cache = false (plain cache-aside), v3-stampede-protection = true. Recorded in env.txt.
-      CACHE_LOCK_ENABLED: "${CACHE_LOCK_ENABLED:-true}"
+      CACHE_LOCK_ENABLED: "${CACHE_LOCK_ENABLED:-false}"
+      # Exposes tomcat_threads_busy/current for the per-second samples. Same for every version.
+      SERVER_TOMCAT_MBEANREGISTRY_ENABLED: "true"
     ports:
-      - "18080:8080"   # smoke tests from the host; k6 uses the internal network
+      # Smoke tests from the host; k6 uses the internal network. A range so the app can be scaled
+      # (APP_REPLICAS in run-bench.sh): replica N gets the Nth free port of the range.
+      - "18080-18082:8080"
     cpu_period: 100000
-    cpu_quota: 200000   # = 2 CPUs
+    # Per replica. Default 200000 = 2 CPUs (one instance). run-bench.sh sets APP_CPU_QUOTA, e.g.
+    # 66667 per replica for 3 replicas = the same 2-CPU total.
+    cpu_quota: ${APP_CPU_QUOTA:-200000}
     mem_limit: 1g
     depends_on:
       postgres:
@@ -90,6 +106,23 @@ services:
       timeout: 3s
       retries: 40
       start_period: 20s
+
+  # Slow-database experiment only (run-bench.sh DB_LATENCY_MS): TCP proxy app -> toxiproxy:5433 -> postgres:5432;
+  # run-bench.sh adds a latency toxic on the responses. Seeding and the samplers talk to postgres directly.
+  toxiproxy:
+    # ghcr.io/shopify/toxiproxy (2.9+) was not pullable on the bench host (registry denied); this is the
+    # last Docker Hub release of the same project. It has the latency toxic used here.
+    image: shopify/toxiproxy:2.1.4
+    profiles: ["slowdb"]
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes:
+      - ../benchmarks/toxiproxy.json:/config/toxiproxy.json:ro
+    cpu_period: 100000
+    cpu_quota: 100000   # = 1 CPU
+    mem_limit: 256m
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   k6:
     image: grafana/k6:0.54.0

@@ -97,13 +97,14 @@ make down
 
 Single laptop (i7-10510U), app limited to 2 CPUs, 10M seeded links, Zipf traffic, 100:1 reads to writes. Full method and caveats: [`benchmarks/REPORT.md`](benchmarks/REPORT.md).
 
-- Redis cache-aside (TTL 60 s): **57-58% hit rate**, Postgres CPU **55% → 21%**, max throughput with p99 < 200 ms **~3,500 → ~4,630 req/s** (one ramp each; the load generator was also at its cap).
-- Per-key stampede lock under steady traffic: contended on **< 0.1%** of misses, app CPU **+30 points**, throughput **~4,630 → ~4,100 req/s**. Its benefit in a cold-cache burst is not measured yet.
+- Redis cache-aside (TTL 60 s) at 2500 req/s: p99 **14 → 7.3 ms**, p50 **0.63 → 0.46 ms** (median of 3 runs), **57% hit rate**, Postgres CPU **55% → 22%**; max throughput with p99 < 200 ms **~3,500 → ~4,630 req/s** (one ramp each; the load generator was also at its cap).
+- Per-key stampede lock under steady traffic: contended on **< 0.01%** of misses, p99 **7.3 → 17 ms**, app CPU **+25 points**, throughput **~4,630 → ~4,100 req/s**. In a cold-cache burst (Redis flushed under load) there was no stampede to prevent, even with Postgres slowed by 5 ms, so the lock is **off by default** (ADR 0004).
+- 3 instances × 0.67 CPU (same 2 CPUs as one 2-CPU instance): **0 duplicate codes** in 13,514 concurrent creates; but p99 **5.4 → 79 ms** at 1900 req/s and a knee of **~2,700** instead of ~4,100 req/s.
 
 ## Known Limitations
 
 - Phase 1 is partial: create, redirect and the Redis cache are done; multi-instance deployment, failure tests and Helm are not.
-- Latency at 2500 req/s did not improve with the cache, and every measured run starts with an unexplained overload burst (see `benchmarks/REPORT.md`).
+- p99 is still noisy run to run (v0: 11-70 ms) because of unexplained whole-database Postgres stalls of 0.3-0.8 s (see `benchmarks/REPORT.md`).
 - Single-machine benchmarks do not prove multi-instance behavior.
 
 ## What I Would Do Differently

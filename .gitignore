@@ -24,3 +24,10 @@ docker-compose.override.yml
 
 # Benchmark smoke runs (pipeline checks, not results)
 benchmarks/results/smoke/
+
+# Raw k6 point streams (KEEP_RAW=1): far too large to commit
+benchmarks/results/**/raw.json.gz
+benchmarks/results/**/warmup-raw.json.gz
+
+# Python bytecode from the bench scripts
+__pycache__/

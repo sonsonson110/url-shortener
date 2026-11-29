@@ -12,8 +12,8 @@ import java.time.Duration;
  * @param lockWait longest a request that lost the lock waits for the winner before querying Postgres itself
  * @param lockPoll how often a waiting request re-reads the cache
  * @param lockEnabled whether a miss takes the per-key lock (stampede protection) or goes straight to
- *                    Postgres (plain cache-aside). A switch for benchmarking v2 against v3 on one
- *                    build, not a production tuning knob
+ *                    Postgres (plain cache-aside, the default since the owner's ADR 0004 decision of
+ *                    2026-11-30). true is the v3-stampede-protection benchmark setup
  */
 @ConfigurationProperties("app.cache")
 public record CacheProperties(Duration ttl, Duration lockTtl, Duration lockWait, Duration lockPoll,

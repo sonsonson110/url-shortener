@@ -1,0 +1,8 @@
+calls,total_ms,mean_ms,rows,query
+478011,58809.8,0.123,478011,"select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.s"
+10559,521.1,0.049,10559,"insert into links (created_at,expires_at,hit_count,long_url,short_code,id) values ($1,$2,$3,$4,$5,$6)"
+10559,142.5,0.013,10559,SELECT nextval($1)
+587,74.9,0.128,587,"SELECT coalesce(sum(calls),$1) FROM pg_stat_statements WHERE query LIKE $2"
+1,0.2,0.158,1,SELECT pg_stat_statements_reset()
+50,0.1,0.001,0,BEGIN
+8,0.0,0.002,0,COMMIT

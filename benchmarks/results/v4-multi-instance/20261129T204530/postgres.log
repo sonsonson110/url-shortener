@@ -1,0 +1,234 @@
+urlshortener-bench-postgres-1  | The files belonging to this database system will be owned by user "postgres".
+urlshortener-bench-postgres-1  | This user must also own the server process.
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+urlshortener-bench-postgres-1  | The default database encoding has accordingly been set to "UTF8".
+urlshortener-bench-postgres-1  | The default text search configuration will be set to "english".
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | Data page checksums are disabled.
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+urlshortener-bench-postgres-1  | creating subdirectories ... ok
+urlshortener-bench-postgres-1  | selecting dynamic shared memory implementation ... posix
+urlshortener-bench-postgres-1  | selecting default max_connections ... 100
+urlshortener-bench-postgres-1  | selecting default shared_buffers ... 128MB
+urlshortener-bench-postgres-1  | selecting default time zone ... UTC
+urlshortener-bench-postgres-1  | creating configuration files ... ok
+urlshortener-bench-postgres-1  | running bootstrap script ... ok
+urlshortener-bench-postgres-1  | sh: locale: not found
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:32.954 UTC [35] WARNING:  no usable system locales were found
+urlshortener-bench-postgres-1  | performing post-bootstrap initialization ... ok
+urlshortener-bench-postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+urlshortener-bench-postgres-1  | syncing data to disk ... ok
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | Success. You can now start the database server using:
+urlshortener-bench-postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | waiting for server to start....2026-11-29 13:45:33.445 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.448 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.453 UTC [44] LOG:  database system was shut down at 2026-11-29 13:45:33 UTC
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.458 UTC [41] LOG:  database system is ready to accept connections
+urlshortener-bench-postgres-1  |  done
+urlshortener-bench-postgres-1  | server started
+urlshortener-bench-postgres-1  | CREATE DATABASE
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | waiting for server to shut down....2026-11-29 13:45:33.596 UTC [41] LOG:  received fast shutdown request
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.597 UTC [41] LOG:  aborting any active transactions
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.600 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.601 UTC [42] LOG:  shutting down
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.602 UTC [42] LOG:  checkpoint starting: shutdown immediate
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.636 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (1.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.020 s, sync=0.010 s, total=0.036 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.649 UTC [41] LOG:  database system is shut down
+urlshortener-bench-postgres-1  |  done
+urlshortener-bench-postgres-1  | server stopped
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | PostgreSQL init process complete; ready for start up.
+urlshortener-bench-postgres-1  | 
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.722 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.722 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.722 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.726 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.730 UTC [57] LOG:  database system was shut down at 2026-11-29 13:45:33 UTC
+urlshortener-bench-postgres-1  | 2026-11-29 13:45:33.735 UTC [1] LOG:  database system is ready to accept connections
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.811 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_type"
+urlshortener-bench-postgres-1  | 	avg read rate: 27.114 MB/s, avg write rate: 4.596 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 1023 hits, 59 misses, 10 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.831 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_attribute"
+urlshortener-bench-postgres-1  | 	avg read rate: 17.969 MB/s, avg write rate: 3.516 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 489 hits, 46 misses, 9 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.01 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.832 UTC [182] LOG:  automatic aggressive vacuum of table "template1.pg_catalog.pg_class": index scans: 0
+urlshortener-bench-postgres-1  | 	pages: 0 removed, 14 remain, 14 scanned (100.00% of total)
+urlshortener-bench-postgres-1  | 	tuples: 0 removed, 413 remain, 0 are dead but not yet removable
+urlshortener-bench-postgres-1  | 	removable cutoff: 737, which was 0 XIDs old when operation ended
+urlshortener-bench-postgres-1  | 	new relfrozenxid: 737, which is 14 XIDs ahead of previous value
+urlshortener-bench-postgres-1  | 	frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+urlshortener-bench-postgres-1  | 	index scan not needed: 0 pages from table (0.00% of total) had 0 dead item identifiers removed
+urlshortener-bench-postgres-1  | 	avg read rate: 66.301 MB/s, avg write rate: 11.050 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 53 hits, 6 misses, 1 dirtied
+urlshortener-bench-postgres-1  | 	WAL usage: 1 records, 1 full page images, 3097 bytes
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.842 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_class"
+urlshortener-bench-postgres-1  | 	avg read rate: 3.125 MB/s, avg write rate: 3.125 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 534 hits, 4 misses, 4 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.851 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_constraint"
+urlshortener-bench-postgres-1  | 	avg read rate: 5.208 MB/s, avg write rate: 1.736 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 543 hits, 6 misses, 2 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.853 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_rewrite"
+urlshortener-bench-postgres-1  | 	avg read rate: 62.500 MB/s, avg write rate: 15.625 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 116 hits, 16 misses, 4 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.862 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_description"
+urlshortener-bench-postgres-1  | 	avg read rate: 46.875 MB/s, avg write rate: 1.953 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 84 hits, 48 misses, 2 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.863 UTC [182] LOG:  automatic aggressive vacuum of table "template1.pg_catalog.pg_depend": index scans: 0
+urlshortener-bench-postgres-1  | 	pages: 0 removed, 13 remain, 13 scanned (100.00% of total)
+urlshortener-bench-postgres-1  | 	tuples: 0 removed, 1704 remain, 0 are dead but not yet removable
+urlshortener-bench-postgres-1  | 	removable cutoff: 741, which was 0 XIDs old when operation ended
+urlshortener-bench-postgres-1  | 	new relfrozenxid: 741, which is 18 XIDs ahead of previous value
+urlshortener-bench-postgres-1  | 	frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+urlshortener-bench-postgres-1  | 	index scan not needed: 0 pages from table (0.00% of total) had 0 dead item identifiers removed
+urlshortener-bench-postgres-1  | 	avg read rate: 323.393 MB/s, avg write rate: 17.021 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 60 hits, 19 misses, 1 dirtied
+urlshortener-bench-postgres-1  | 	WAL usage: 1 records, 1 full page images, 7869 bytes
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.866 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_depend"
+urlshortener-bench-postgres-1  | 	avg read rate: 2.604 MB/s, avg write rate: 5.208 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 108 hits, 1 misses, 2 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.867 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_ts_config_map"
+urlshortener-bench-postgres-1  | 	avg read rate: 39.062 MB/s, avg write rate: 7.812 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 56 hits, 5 misses, 1 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.868 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_init_privs"
+urlshortener-bench-postgres-1  | 	avg read rate: 39.062 MB/s, avg write rate: 7.812 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 84 hits, 5 misses, 1 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.870 UTC [182] LOG:  automatic analyze of table "template1.pg_catalog.pg_collation"
+urlshortener-bench-postgres-1  | 	avg read rate: 66.406 MB/s, avg write rate: 3.906 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 139 hits, 17 misses, 1 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:23.873 UTC [182] LOG:  automatic analyze of table "template1.information_schema.sql_features"
+urlshortener-bench-postgres-1  | 	avg read rate: 46.875 MB/s, avg write rate: 3.906 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 164 hits, 12 misses, 1 dirtied
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:46:43.339 UTC [55] LOG:  checkpoint starting: wal
+urlshortener-bench-postgres-1  | 2026-11-29 13:47:29.163 UTC [325] LOG:  automatic aggressive vacuum of table "template1.pg_catalog.pg_statistic": index scans: 1
+urlshortener-bench-postgres-1  | 	pages: 0 removed, 26 remain, 26 scanned (100.00% of total)
+urlshortener-bench-postgres-1  | 	tuples: 129 removed, 409 remain, 0 are dead but not yet removable
+urlshortener-bench-postgres-1  | 	removable cutoff: 747, which was 1 XIDs old when operation ended
+urlshortener-bench-postgres-1  | 	new relfrozenxid: 747, which is 24 XIDs ahead of previous value
+urlshortener-bench-postgres-1  | 	frozen: 12 pages from table (46.15% of total) had 164 tuples frozen
+urlshortener-bench-postgres-1  | 	index scan needed: 13 pages from table (50.00% of total) had 153 dead item identifiers removed
+urlshortener-bench-postgres-1  | 	index "pg_statistic_relid_att_inh_index": pages: 5 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+urlshortener-bench-postgres-1  | 	avg read rate: 0.065 MB/s, avg write rate: 0.051 MB/s
+urlshortener-bench-postgres-1  | 	buffer usage: 69 hits, 37 misses, 29 dirtied
+urlshortener-bench-postgres-1  | 	WAL usage: 63 records, 26 full page images, 132751 bytes
+urlshortener-bench-postgres-1  | 	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 4.44 s
+urlshortener-bench-postgres-1  | 2026-11-29 13:47:31.424 UTC [55] LOG:  checkpoint complete: wrote 37364 buffers (57.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=47.807 s, sync=0.163 s, total=48.086 s; sync files=71, longest=0.110 s, average=0.003 s; distance=538697 kB, estimate=538697 kB; lsn=0/4084B0B8, redo lsn=0/2275C4C8
+urlshortener-bench-postgres-1  | 2026-11-29 13:47:32.608 UTC [55] LOG:  checkpoint starting: wal
+urlshortener-bench-postgres-1  | 2026-11-29 13:47:45.935 UTC [55] LOG:  checkpoint complete: wrote 38675 buffers (59.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=13.185 s, sync=0.066 s, total=13.328 s; sync files=9, longest=0.035 s, average=0.008 s; distance=539515 kB, estimate=539515 kB; lsn=0/613094F8, redo lsn=0/4363B240
+urlshortener-bench-postgres-1  | 2026-11-29 13:47:47.337 UTC [55] LOG:  checkpoints are occurring too frequently (15 seconds apart)
+urlshortener-bench-postgres-1  | 2026-11-29 13:47:47.337 UTC [55] HINT:  Consider increasing the configuration parameter "max_wal_size".
+urlshortener-bench-postgres-1  | 2026-11-29 13:47:47.337 UTC [55] LOG:  checkpoint starting: wal
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:00.766 UTC [55] LOG:  checkpoint complete: wrote 37476 buffers (57.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=13.193 s, sync=0.161 s, total=13.429 s; sync files=4, longest=0.085 s, average=0.041 s; distance=539381 kB, estimate=539501 kB; lsn=0/824B8538, redo lsn=0/644F8750
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:01.962 UTC [55] LOG:  checkpoints are occurring too frequently (14 seconds apart)
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:01.962 UTC [55] HINT:  Consider increasing the configuration parameter "max_wal_size".
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:01.962 UTC [55] LOG:  checkpoint starting: wal
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:34.926 UTC [196] LOG:  duration: 127325.960 ms  statement: INSERT INTO links (id, short_code, long_url, created_at)
+urlshortener-bench-postgres-1  | 	SELECT g, pg_temp.base62(g), 'https://example.com/p/' || g, TIMESTAMPTZ '2026-01-01 00:00:00+00'
+urlshortener-bench-postgres-1  | 	FROM generate_series(1, 10000000) AS g;
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:36.651 UTC [196] LOG:  duration: 1720.159 ms  statement: VACUUM (ANALYZE) links;
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:37.647 UTC [505] LOG:  duration: 868.194 ms  statement: CREATE EXTENSION IF NOT EXISTS pg_stat_statements
+urlshortener-bench-postgres-1  | 2026-11-29 13:48:38.475 UTC [519] LOG:  duration: 406.640 ms  statement: select count(*) from links
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.482 UTC [573] LOG:  duration: 223.130 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.482 UTC [573] DETAIL:  parameters: $1 = 'x723'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.482 UTC [118] LOG:  duration: 210.810 ms  execute S_2: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.482 UTC [118] DETAIL:  parameters: $1 = '1jdb'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [561] LOG:  duration: 264.724 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [561] DETAIL:  parameters: $1 = 'uSes'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [132] LOG:  duration: 239.775 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [132] DETAIL:  parameters: $1 = 'mbsY'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [122] LOG:  duration: 266.740 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [122] DETAIL:  parameters: $1 = 'xErT'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [696] LOG:  duration: 254.431 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [696] DETAIL:  parameters: $1 = 'a5LY'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [680] LOG:  duration: 243.077 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [680] DETAIL:  parameters: $1 = '7agz'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [120] LOG:  duration: 255.121 ms  execute S_3: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [120] DETAIL:  parameters: $1 = 'eQ3r'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [131] LOG:  duration: 238.801 ms  execute S_2: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [131] DETAIL:  parameters: $1 = 'nxOV'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [620] LOG:  duration: 221.443 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.498 UTC [620] DETAIL:  parameters: $1 = '3g9J'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.499 UTC [636] LOG:  duration: 218.619 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.499 UTC [636] DETAIL:  parameters: $1 = 'aMwl'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.499 UTC [744] LOG:  duration: 267.137 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.499 UTC [744] DETAIL:  parameters: $1 = 'mkP'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.499 UTC [130] LOG:  duration: 253.366 ms  execute S_3: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.499 UTC [130] DETAIL:  parameters: $1 = 'nDpR'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:12.514 UTC [582] LOG:  duration: 270.215 ms  execute S_1: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [121] LOG:  duration: 355.613 ms  execute S_2: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [121] DETAIL:  parameters: $1 = 'fRw8'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [603] LOG:  duration: 364.662 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [603] DETAIL:  parameters: $1 = 'suSh'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [680] LOG:  duration: 351.107 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [680] DETAIL:  parameters: $1 = 'sfq4'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [764] LOG:  duration: 326.016 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [764] DETAIL:  parameters: $1 = 'ox6f'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [562] LOG:  duration: 331.189 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [562] DETAIL:  parameters: $1 = 'pTEX'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [620] LOG:  duration: 328.652 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [620] DETAIL:  parameters: $1 = '9J7Z'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [780] LOG:  duration: 329.581 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.698 UTC [780] DETAIL:  parameters: $1 = '67t0'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [743] LOG:  duration: 347.120 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [743] DETAIL:  parameters: $1 = '12VO'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [636] LOG:  duration: 231.809 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [636] DETAIL:  parameters: $1 = 'r13s'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [573] LOG:  duration: 346.421 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [573] DETAIL:  parameters: $1 = 'iKJc'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [130] LOG:  duration: 344.971 ms  execute S_3: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [130] DETAIL:  parameters: $1 = 'nl4Y'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [879] LOG:  duration: 327.945 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [879] DETAIL:  parameters: $1 = 'kfyY'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [119] LOG:  duration: 326.107 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [119] DETAIL:  parameters: $1 = '9jCH'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [838] LOG:  duration: 353.654 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.699 UTC [838] DETAIL:  parameters: $1 = 'hxFx'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.700 UTC [561] LOG:  duration: 359.791 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.700 UTC [561] DETAIL:  parameters: $1 = 'wBxX'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.700 UTC [118] LOG:  duration: 325.651 ms  execute S_2: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.700 UTC [118] DETAIL:  parameters: $1 = 'uR8e'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [572] LOG:  duration: 292.962 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [572] DETAIL:  parameters: $1 = 'o8mS'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [608] LOG:  duration: 302.057 ms  execute S_2: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [608] DETAIL:  parameters: $1 = 'vr1n'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [110] LOG:  duration: 271.766 ms  execute S_4: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [110] DETAIL:  parameters: $1 = 'nAh3'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [132] LOG:  duration: 285.288 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [132] DETAIL:  parameters: $1 = 'iVLR'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [696] LOG:  duration: 302.546 ms  execute S_1: select l1_0.id,l1_0.created_at,l1_0.expires_at,l1_0.hit_count,l1_0.long_url,l1_0.short_code from links l1_0 where l1_0.short_code=$1
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [696] DETAIL:  parameters: $1 = 'pVbN'
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.739 UTC [120] LOG:  duration: 406.448 ms  execute S_1: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.740 UTC [582] LOG:  duration: 296.329 ms  execute S_1: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.741 UTC [122] LOG:  duration: 406.236 ms  execute S_2: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.741 UTC [131] LOG:  duration: 290.722 ms  execute S_1: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.741 UTC [839] LOG:  duration: 364.558 ms  execute S_2: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:17.741 UTC [563] LOG:  duration: 303.382 ms  execute S_2: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:43.183 UTC [838] LOG:  duration: 207.827 ms  execute S_2: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:50:48.670 UTC [110] LOG:  duration: 201.775 ms  execute S_1: COMMIT
+urlshortener-bench-postgres-1  | 2026-11-29 13:52:29.500 UTC [55] LOG:  checkpoint complete: wrote 37786 buffers (57.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=267.488 s, sync=0.008 s, total=267.539 s; sync files=37, longest=0.002 s, average=0.001 s; distance=538065 kB, estimate=539358 kB; lsn=0/A1262770, redo lsn=0/8526CF30
+urlshortener-bench-postgres-1  | 2026-11-29 13:53:01.532 UTC [55] LOG:  checkpoint starting: time
+urlshortener-bench-postgres-1  | 2026-11-29 13:56:11.600 UTC [55] LOG:  checkpoint complete: wrote 1243 buffers (1.9%); 0 WAL file(s) added, 0 removed, 28 recycled; write=190.030 s, sync=0.005 s, total=190.069 s; sync files=20, longest=0.002 s, average=0.001 s; distance=458904 kB, estimate=531312 kB; lsn=0/A13DD860, redo lsn=0/A1293138
+urlshortener-bench-postgres-1  | 2026-11-29 13:58:01.632 UTC [55] LOG:  checkpoint starting: time
