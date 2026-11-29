@@ -8,8 +8,8 @@
  * MODE (env):
  *   measure    constant rate for DURATION (default)
  *   saturation ramps the rate up to find the knee; pick the measure RATE at ~70% of it
- *   warmup     ramp from RATE/10 to RATE over WARMUP_RAMP, then hold RATE for WARMUP_HOLD (a warm-up
- *              that a just-started JVM can follow; the old warm-up started at the full rate)
+ *   warmup     ramp from RATE*WARMUP_START (default 1%) to RATE over WARMUP_RAMP, then hold RATE for
+ *              WARMUP_HOLD (a warm-up a just-started JVM can follow; the old one started at the full rate)
  *   phased     warm-up (as `warmup`) and measurement (RATE for DURATION) in ONE k6 process, with no
  *              pause and the same VUs/connections in between. Requests are tagged phase=warmup or
  *              phase=measure by elapsed time; analysis uses only phase=measure.
@@ -31,6 +31,9 @@ const SEED_ROWS = parseInt(__ENV.SEED_ROWS || "10000000", 10);
 const DURATION = __ENV.DURATION || "5m";
 const WARMUP_RAMP = __ENV.WARMUP_RAMP || "60s";
 const WARMUP_HOLD = __ENV.WARMUP_HOLD || "60s";
+// Warm-up start rate as a fraction of RATE. A just-started JVM cannot serve even RATE/10 = 250 req/s
+// (diagnosis runs of 2026-11-29: CPU at its cap and 1 s latency from the first second), so start low.
+const WARMUP_START = parseFloat(__ENV.WARMUP_START || "0.01");
 const WRITE_DIVISOR = 100; // 100:1 read:write
 
 function seconds(d) {
@@ -119,7 +122,7 @@ function warm(rate, exec, vus, maxVus, measureDuration) {
   if (measureDuration) stages.push({ target: rate, duration: measureDuration });
   return {
     executor: "ramping-arrival-rate",
-    startRate: Math.max(1, Math.round(rate / 10)),
+    startRate: Math.max(1, Math.round(rate * WARMUP_START)),
     timeUnit: "1s",
     stages,
     preAllocatedVUs: vus,

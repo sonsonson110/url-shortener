@@ -2,7 +2,7 @@
 # One command per run: clean stack -> migrate -> seed -> warm up -> measure -> save -> tear down.
 # Usage: VERSION=v0-naive benchmarks/scripts/run-bench.sh      (normally via: make bench VERSION=...)
 # Env:   MODE=measure|saturation  RATE=500  SEED_ROWS=10000000  DURATION=5m
-#        WARMUP_SHAPE=ramp|step   ramp: RATE/10 -> RATE over WARMUP_RAMP (60s), then hold WARMUP_HOLD (60s)
+#        WARMUP_SHAPE=ramp|step   ramp: RATE*WARMUP_START (0.01) -> RATE over WARMUP_RAMP (120s), then hold WARMUP_HOLD (60s)
 #                                 step: the full rate at once for WARMUP_DURATION (2m); the pre-2026-11-30
 #                                       method, which overloads a just-started JVM (see REPORT.md)
 #        WARMUP_RATE=<RATE, or 1000 in saturation>
@@ -29,7 +29,8 @@ RATE=${RATE:-500}
 SEED_ROWS=${SEED_ROWS:-10000000}
 WARMUP_SHAPE=${WARMUP_SHAPE:-ramp}
 WARMUP_DURATION=${WARMUP_DURATION:-2m}
-WARMUP_RAMP=${WARMUP_RAMP:-60s}
+WARMUP_RAMP=${WARMUP_RAMP:-120s}
+WARMUP_START=${WARMUP_START:-0.01}
 WARMUP_HOLD=${WARMUP_HOLD:-60s}
 # Saturation's RATE is the ramp peak, far above a safe warm-up rate, so warm up at a fixed low rate.
 if [[ "$MODE" == "saturation" ]]; then WARMUP_RATE=${WARMUP_RATE:-1000}; else WARMUP_RATE=${WARMUP_RATE:-$RATE}; fi
@@ -37,13 +38,13 @@ DURATION=${DURATION:-5m}
 CONTINUOUS=${CONTINUOUS:-0}
 SAMPLE=${SAMPLE:-1}
 GATE=${GATE:-1}
-export MODE RATE SEED_ROWS DURATION WARMUP_RAMP WARMUP_HOLD
+export MODE RATE SEED_ROWS DURATION WARMUP_RAMP WARMUP_HOLD WARMUP_START
 
 if [[ "$CONTINUOUS" == "1" && ( "$MODE" != "measure" || "$WARMUP_SHAPE" != "ramp" ) ]]; then
   echo "CONTINUOUS=1 needs MODE=measure and WARMUP_SHAPE=ramp" >&2; exit 2
 fi
 if [[ "$WARMUP_SHAPE" == "ramp" ]]; then
-  WARMUP_DESC="ramp ${WARMUP_RAMP} to ${WARMUP_RATE}/s + hold ${WARMUP_HOLD}"
+  WARMUP_DESC="ramp ${WARMUP_RAMP} from ${WARMUP_START}x to ${WARMUP_RATE}/s + hold ${WARMUP_HOLD}"
 else
   WARMUP_DESC="step ${WARMUP_DURATION} at ${WARMUP_RATE}/s"
 fi
@@ -60,7 +61,7 @@ mkdir -p "$BENCH_OUT"
 
 COMPOSE=(docker compose -f "$ROOT/deploy/docker-compose.bench.yml")
 PSQL=("${COMPOSE[@]}" exec -T postgres psql -U urlshortener -d urlshortener -v ON_ERROR_STOP=1)
-K6_ENV=(-e MODE -e RATE -e SEED_ROWS -e DURATION -e WARMUP_RAMP -e WARMUP_HOLD)
+K6_ENV=(-e MODE -e RATE -e SEED_ROWS -e DURATION -e WARMUP_RAMP -e WARMUP_HOLD -e WARMUP_START)
 TIMESERIES="$ROOT/benchmarks/scripts/timeseries.py"
 
 BG_PIDS=()
