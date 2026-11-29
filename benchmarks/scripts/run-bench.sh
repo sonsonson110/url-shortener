@@ -12,6 +12,9 @@
 #        GATE=1                   exit 3 if the end of the warm-up was not healthy (default on; see below)
 #        APP_SRC=<dir>            build the app image from another checkout (e.g. a worktree of an old
 #                                 version) while using this checkout's bench tooling; both commits are recorded
+#        FLUSH_AT="90 180 270"   cold-cache burst: FLUSHDB Redis at these seconds into the measurement;
+#                                 each flush's epoch goes to events.txt; also starts the burst sampler
+#                                 (samplers/burst.sh); analyse with benchmarks/scripts/coldburst.py
 #        BUCKET=10 (timeseries.csv bucket, seconds)  KEEP_RAW=1 (keep raw k6 json.gz files)
 #
 # The app image is built from APP_SRC (default: this working tree). Check out the version first, or
@@ -41,6 +44,7 @@ DURATION=${DURATION:-5m}
 if [[ "$MODE" == "measure" ]]; then CONTINUOUS=${CONTINUOUS:-1}; else CONTINUOUS=${CONTINUOUS:-0}; fi
 SAMPLE=${SAMPLE:-1}
 GATE=${GATE:-1}
+FLUSH_AT=${FLUSH_AT:-}
 export MODE RATE SEED_ROWS DURATION WARMUP_RAMP WARMUP_HOLD WARMUP_START
 
 if [[ "$CONTINUOUS" == "1" && ( "$MODE" != "measure" || "$WARMUP_SHAPE" != "ramp" ) ]]; then
@@ -92,6 +96,7 @@ SEED_SECONDS=$(( $(date +%s) - SEED_START ))
   echo "version=$VERSION"
   echo "mode=$MODE rate=$RATE seed_rows=$SEED_ROWS warmup_rate=$WARMUP_RATE duration=$DURATION"
   echo "warmup_shape=$WARMUP_SHAPE warmup=\"$WARMUP_DESC\" continuous=$CONTINUOUS sample=$SAMPLE"
+  echo "flush_at=\"$FLUSH_AT\""
   echo "seed_seconds=$SEED_SECONDS (setup time, not a benchmark result)"
   # What the app container actually got, not what the shell meant to pass ("unset" on versions without it).
   echo "cache_lock_enabled=$("${COMPOSE[@]}" exec -T app printenv CACHE_LOCK_ENABLED 2>/dev/null || echo unset)"
@@ -140,12 +145,33 @@ if [[ "$SAMPLE" == "1" ]]; then
   "${COMPOSE[@]}" exec -T redis sh -c "$(cat "$S/redis.sh")" >> "$BENCH_OUT/samples.txt" 2>/dev/null &
   BG_PIDS+=($!)
 fi
+if [[ -n "$FLUSH_AT" ]]; then
+  "${COMPOSE[@]}" exec -T redis sh -c "$(cat "$ROOT/benchmarks/scripts/samplers/burst.sh")" >> "$BENCH_OUT/samples.txt" 2>/dev/null &
+  BG_PIDS+=($!)
+fi
+
+# Cold-cache burst: flush Redis at FLUSH_AT seconds after the measurement starts. OFFSET is how long
+# after this call the measurement begins (the warm-up length in continuous mode, else 0); k6 start-up
+# adds a few seconds, so the flushes land slightly later than asked. The real epochs are logged.
+schedule_flushes() {
+  local offset=$1
+  [[ -z "$FLUSH_AT" ]] && return 0
+  (start=$(date +%s)
+   for at in $FLUSH_AT; do
+     wait_s=$(( start + offset + at - $(date +%s) ))
+     (( wait_s > 0 )) && sleep "$wait_s"
+     "${COMPOSE[@]}" exec -T redis redis-cli FLUSHDB > /dev/null && echo "$(date +%s) flush" >> "$BENCH_OUT/events.txt"
+   done) &
+  BG_PIDS+=($!)
+}
+secs() { local d=$1; if [[ "$d" == *m ]]; then echo $(( ${d%m} * 60 )); else echo "${d%s}"; fi; }
 
 K6_STATUS=0
 if [[ "$CONTINUOUS" == "1" ]]; then
   # Counters are reset before the warm-up; per-measurement deltas come from samples.txt.
   reset_counters
   start_docker_stats
+  schedule_flushes $(( $(secs "$WARMUP_RAMP") + $(secs "$WARMUP_HOLD") ))
   echo "== k6 phased: warm-up ($WARMUP_DESC) then measure ($RATE/s for $DURATION), one process"
   MODE=phased run_k6 run --summary-export /results/summary.json --out json=/results/raw.json.gz \
     /scripts/scenarios/redirect-read-heavy.js \
@@ -161,6 +187,7 @@ else
 
   reset_counters
   start_docker_stats
+  schedule_flushes 0
   echo "== k6 $MODE"
   run_k6 run --summary-export /results/summary.json --out json=/results/raw.json.gz \
     /scripts/scenarios/redirect-read-heavy.js \
