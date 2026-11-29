@@ -75,7 +75,7 @@ bench: ## Full benchmark run for VERSION (clean stack, seed, warm-up, k6, save, 
 	VERSION=$(VERSION) benchmarks/scripts/run-bench.sh
 
 .PHONY: test-multi-instance
-test-multi-instance: ## Collision test: 3 app instances create links at once; SQL checks for duplicate codes (~3 min)
+test-multi-instance: ## Collision test: 3 app instances create links at once; SQL checks for duplicate codes (~4 min)
 	benchmarks/scripts/multi-instance-collision.sh
 
 .PHONY: bench-saturation

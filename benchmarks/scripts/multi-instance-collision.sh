@@ -4,14 +4,17 @@
 # the next instance. Then SQL checks prove that no two creates got the same short code.
 #
 # Usage: benchmarks/scripts/multi-instance-collision.sh      (normally via: make test-multi-instance)
-# Env:   APP_REPLICAS=3  APP_CPU_QUOTA=66667 (per instance)  CREATE_RATE=300  RAMP=30s  DURATION=60s (held after the ramp)
+# Env:   APP_REPLICAS=3  APP_CPU_QUOTA=66667 (per instance)  CREATE_RATE=100  RAMP=30s  DURATION=120s (held after the ramp)
 # Writes benchmarks/results/multi-instance-collision/<timestamp>/ and exits 1 if any check fails.
 set -euo pipefail
 
 APP_REPLICAS=${APP_REPLICAS:-3}
 export APP_CPU_QUOTA=${APP_CPU_QUOTA:-66667}
-CREATE_RATE=${CREATE_RATE:-300}
-DURATION=${DURATION:-60s}
+# 100 creates/s (+100 cross resolves/s): 300/s saturated the three 0.67-CPU instances (each at its
+# quota, Postgres ~14%; 2026-11-29 runs 174506, 174748, 175037), and an overloaded instance answers
+# 500s (Hikari timeouts), which this correctness test would count as failures. It is not a capacity test.
+CREATE_RATE=${CREATE_RATE:-100}
+DURATION=${DURATION:-120s}
 RAMP=${RAMP:-30s}
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
