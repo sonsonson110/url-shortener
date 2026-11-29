@@ -102,8 +102,8 @@ fi
 "${COMPOSE[@]}" up -d --build --wait --scale app="$APP_REPLICAS" postgres app
 if [[ -n "$DB_LATENCY_MS" ]]; then
   # After the app is up (Flyway ran at full speed). Applies to every response from Postgres to the app.
-  "${COMPOSE[@]}" exec -T toxiproxy /toxiproxy-cli toxic add -t latency -n db_latency -a latency="$DB_LATENCY_MS" -d postgres
-  "${COMPOSE[@]}" exec -T toxiproxy /toxiproxy-cli inspect postgres > "$BENCH_OUT/toxiproxy.txt"
+  "${COMPOSE[@]}" exec -T toxiproxy /go/bin/toxiproxy-cli toxic add -t latency -n db_latency -a latency="$DB_LATENCY_MS" -d postgres
+  "${COMPOSE[@]}" exec -T toxiproxy /go/bin/toxiproxy-cli inspect postgres > "$BENCH_OUT/toxiproxy.txt"
 fi
 # One URL per app container, by container name (resolvable on the compose network).
 BASE_URLS=$(docker ps --filter label=com.docker.compose.project=urlshortener-bench \

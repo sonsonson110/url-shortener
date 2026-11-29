@@ -108,6 +108,7 @@ def analyse(d):
     lock_on = e.get("cache_lock_enabled") == "true"
     raw = os.path.join(d, "raw.json.gz")
     flushes = [int(l.split()[0]) for l in open(os.path.join(d, "events.txt")) if "flush" in l]
+    end = int(e["measure_end"]) if e.get("measure_end", "None").isdigit() else None
     bs = burst_series(d)
     events = []
     for i, f in enumerate(flushes):
@@ -131,7 +132,8 @@ def analyse(d):
         ev["first_sample_after_flush_s"] = (t0 - f) if t0 is not None else None
         for n in (10, 30):
             s1 = at(bs, f + n) if s0 else {}
-            if not s0 or not s1 or (nxt is not None and nxt <= f + n):  # window must end before the next flush
+            if not s0 or not s1 or (nxt is not None and nxt <= f + n) or (end and f + n > end):
+                # the window must end before the next flush and inside the measurement
                 ev[f"loads_{n}s"] = ev[f"keys_{n}s"] = ev[f"dup_{n}s"] = None
                 continue
             ld = loads(s1, lock_on) - loads(s0, lock_on)
