@@ -1,17 +1,59 @@
 # Benchmark Report
 
-Redirect latency (`GET /{code}` → 302), median of 3 runs, 2500 redirects/s plus 25 creates/s (100:1),
-Zipf(s=1) key popularity over 10M seeded links. Raw output: `benchmarks/results/<version>/<timestamp>/`.
+Redirect latency (`GET /{code}` → 302), median (range) of 3 runs, 2500 redirects/s plus 25 creates/s
+(100:1), Zipf(s=1) key popularity over 10M seeded links, measured with the fixed warm-up of 2026-11-29
+(see "Method change" below; true percentiles over the 5 measured minutes). Raw output:
+`benchmarks/results/<version>/<timestamp>/`.
 
 | Version | Change | p50 | p95 | p99 | Max RPS @ p99<200ms | Notes |
 |---------|--------|-----|-----|-----|----------------------|-------|
-| v0-naive | baseline | 0.67 ms | 6.6 ms (6.1–9.4) | 62 ms (36–93) | ~3,500 (rough, one ramp) | 0 failed requests; app CPU-bound; p99 noisy |
-| v2-redis-cache | Redis cache-aside, TTL 60 s, no lock | 0.73 ms | 65 ms (4.3–111) | 235 ms (47–344) | ≥ ~4,630 (k6 also at its cap) | hit rate 57–58%; Postgres CPU 55% → 21%; whole-run tail hurt by the startup burst |
-| v3-stampede-protection | v2 + per-key reload lock | 1.24 ms | 488 ms (474–489) | 705 ms (687–715) | ~4,100 | lock almost never contended; app CPU +30 points; 100 s startup burst |
+| v0-naive | baseline | 0.63 ms | 2.5 ms (1.6–7.7) | 14 ms (11–70) | ~3,500 (rough, one ramp) | 0 failed; app CPU-bound; p99 set by Postgres stalls |
+| v2-redis-cache | Redis cache-aside, TTL 60 s, no lock | 0.46 ms | 1.5 ms (1.4–1.5) | 7.3 ms (6.9–8.1) | ≥ ~4,630 (k6 also at its cap) | hit rate 56.7%; Postgres CPU 55% → 22%; best on every percentile |
+| v3-stampede-protection | v2 + per-key reload lock | 0.53 ms | 3.0 ms (2.3–3.0) | 17 ms (15–17) | ~4,100 | lock contended on ≤ 9 of ~324,000 misses; app CPU +25 points over v2 |
 
-The p95/p99 columns are whole-run values and include a startup burst at the beginning of every measured
-run, which hurts v2 and v3 much more than v0 (see "Startup burst" below). Steady-state comparisons are in
-the per-version sections.
+The earlier numbers for the same versions (old warm-up, whole run including a startup burst) are kept
+in the per-version sections, marked superseded. The saturation ramps are unaffected by the method
+change (their measured part starts from about 1 req/s) and are still used for the RPS column.
+
+---
+
+## Current comparison at 2500 req/s (fixed warm-up, 2026-11-29)
+
+Tooling `bb15442` for every run. v0 built from a worktree at `a137157` (`APP_SRC`), v2/v3 from
+`bb15442` (same app code as `8c475ac`). All 9 runs have `warmup_valid=yes` and 0 failed requests.
+Runs `20261129T170655` (v2) and `20261129T171932` (v0) show `git_dirty=yes`/`tooling_dirty=yes`:
+the only uncommitted change at the time was this file, `REPORT.md`, which neither the build nor the
+scripts read. Each run served about 749,000 redirects.
+
+| | v0-naive | v2-redis-cache | v3-stampede-protection |
+|---|---|---|---|
+| runs | `151309`, `154943`, `171932` | `152511`, `163934`, `170655` | `153746`, `161450`, `165229` |
+| p50 | 0.63 / 0.64 / 0.63 ms | 0.46 / 0.46 / 0.47 ms | 0.53 / 0.51 / 0.53 ms |
+| p95 | 7.74 / 2.47 / 1.62 ms | 1.36 / 1.46 / 1.48 ms | 2.96 / 2.26 / 3.01 ms |
+| p99 | 69.8 / 14.3 / 11.5 ms | 6.94 / 8.05 / 7.33 ms | 17.0 / 15.4 / 16.7 ms |
+| max | 835 / 380 / 427 ms | 262 / 252 / 249 ms | 278 / 298 / 300 ms |
+| dropped iterations | 1,761 / 251 / 241 | 364 / 286 / 138 | 286 / 338 / 277 |
+| create p99 | 181 / 25 / 20 ms | 18 / 19 / 18 ms | 21 / 22 / 17 ms |
+| Postgres redirect queries | 748,501–749,820 | 324,060–324,578 | 324,168–325,442 |
+| CPU avg: app / Postgres / Redis | 116–122 / 54–55 / 3–4 % | 107–110 / 22 / 17 % | 132–135 / 23–24 / 30 % |
+
+(Run ids are `20261129T` + the time shown.)
+
+- **The cache improves latency at every percentile** once the measurement is clean: v2's p50 is 27%
+  lower than v0's and its p99 about half of v0's median, with a much smaller spread (6.9–8.1 ms vs
+  11–70 ms). Under the old method this was hidden by v2's longer startup burst.
+- **The lock costs latency and CPU and buys nothing here.** v3 vs v2: p95 about 2×, p99 about 2.3×,
+  app CPU +25 points, Redis CPU 17% → 30%. The lock was contended on 2–9 misses per run
+  (`waited_hit`; 0 `wait_timeout`), out of about 324,000. That is fewer than under the old method
+  (183–203), because the overload burst, which kept many requests in flight on the same hot keys, is gone.
+- With the lock on, most of the cache's gain is gone: v3's p50 is still below v0's (0.53 vs 0.63 ms),
+  but its p95 (2.3–3.0 ms) and p99 (15–17 ms) sit inside v0's range (1.6–7.7 ms, 11–70 ms). v3 is
+  just steadier than v0.
+- v0 run `151309` (p99 69.8 ms, 1,761 dropped) is the outlier. Its slow 10 s windows (p99 300–605 ms,
+  at 08:20:58–08:21:48 UTC) line up with Postgres stalls logged at 08:21:06, 08:21:22 and 08:21:38
+  (10–12 statements each, up to 800 ms). v0 sends 2.3× more queries to Postgres than v2/v3, so a
+  database stall reaches more of its requests.
+- Hit rate 56.6–56.7% for v2 and v3 (app counters over the measured window).
 
 ---
 
@@ -24,7 +66,7 @@ This baseline was measured on 2026-11-29 and replaces the one from 2026-11-24, w
 reproduces on this machine (see "Superseded baseline" below). Same code (`a137157`), same scenario,
 same container limits.
 
-**Result:**
+**Result (superseded 2026-11-29: old warm-up, which collapsed; see "Current comparison" for the numbers in use):**
 
 Measured at 2500 redirects/s (about 67-70% of the saturation point, see below), 5 minutes after a
 2-minute warm-up at the same rate, 3 runs on the same commit (`a137157`, clean tree).
@@ -43,8 +85,7 @@ Measured at 2500 redirects/s (about 67-70% of the saturation point, see below), 
 - **The median is steady, the tail is not.** p50 is identical in all three runs, but p99 varies by a
   factor of about 2.6 between runs. It is set by short stalls: 10-second windows with a p99 above
   100 ms (run 1: 2 of 31, run 2: 3, run 3: 5). The first 10 seconds of the measurement are slow in
-  every run (p99 66, 187, 87 ms). Cause not identified (JVM GC, CPU contention on a shared laptop
-  and the gap between warm-up and measurement are untested candidates). Compare later versions on
+  every run (p99 66, 187, 87 ms), later explained by the collapsed warm-up (see "Method change"). Compare later versions on
   p50/p95 with confidence; treat a p99 difference as real only if it falls outside this range.
 
 **Saturation point** (one ramp, 1 → 6000 redirects/s over 5 minutes, after a 2-minute warm-up at
@@ -157,9 +198,67 @@ the host; the timings do, so read them only as ratios.
 
 ---
 
-## Startup burst at the start of each measured run (applies to all versions)
+## Method change (2026-11-29): the warm-up collapsed, and that caused the startup burst
 
-Every measured run starts with a short overload: the app jumps to its 2-CPU cap as soon as the measured
+**What was wrong.** The old warm-up sent the full rate (2500 req/s) to a just-started JVM for 2 minutes.
+A cold JVM (interpreted code, small pools) cannot serve that, so latency rose, and because k6 is an open
+model, requests kept arriving and each slow one held a k6 VU. Within seconds k6 hit its 1,000-VU cap
+with about 1,000 requests queued in the app, all 200 Tomcat threads busy and the CPU at its quota. The
+overload kept the app slow (a metastable state), so it never recovered within the 2 minutes. The saved
+`warmup.log` files show this in every earlier run, including the 2026-11-24 baseline:
+
+| warm-up (old method) | target | completed | median latency | dropped | k6 VUs |
+|---|---|---|---|---|---|
+| v0, 2026-11-24 | 3000/s | 1,582/s | 497 ms | 1,448/s | 1,085 (cap) |
+| v0, 2026-11-29 | 2500/s | 1,122/s | 785 ms | 1,395/s | 1,077 (cap) |
+| v2, 2026-11-29 | 2500/s | 1,462/s | 502 ms | 1,061/s | 1,060 (cap) |
+| v3, 2026-11-29 | 2500/s | 1,135/s | 744 ms | 1,380/s | 1,061 (cap) |
+
+The measured run then started in a new k6 process, from 0 to the full rate. A version with CPU
+headroom (v0) settled in about 10 s; one near its limit (v3) was pushed straight back into overload and
+needed about 100 s. That was the "startup burst" described below.
+
+**Diagnosis** (v3, 2500 req/s, one run each, `benchmarks/results/diag-measurement-start/`). Valid
+means the warm-up's last 30 s had p99 < 200 ms and < 0.1% dropped requests:
+
+| run | warm-up | measured in the same k6 process? | warm-up valid | p50 | p95 | p99 | dropped | burst |
+|---|---|---|---|---|---|---|---|---|
+| D1 `20261129T130826` | full rate at once, 2 min (old) | no | no | 1.11 ms | 303 ms | 478 ms | 5,018 | 60 s |
+| D2 `20261129T131911` | ramp 10% → 100% over 60 s, hold 60 s | no | no | 1.16 ms | 442 ms | 643 ms | 16,567 | 90 s |
+| D3 `20261129T132958` | as D2 | yes | no | 1.17 ms | 431 ms | 615 ms | 14,109 | 80 s |
+| D4 `20261129T134317` | ramp 1% → 100% over 120 s, hold 60 s | no | yes | 0.57 ms | 2.76 ms | 23.2 ms | 1,280 | 0 (one 20 s slow start) |
+| D5 `20261129T135441` | as D4 | yes | yes | 0.54 ms | 3.28 ms | 18.5 ms | 377 | 0 |
+
+- Starting at 10% (250 req/s) was still too much for a cold JVM: D2 and D3 collapsed like D1. The
+  collapse, not the pause or the k6 restart, is the main cause.
+- A gentle ramp (D4, D5) stays healthy and removes the burst. Keeping the warm-up and the measurement
+  in one k6 process (D5) also removed D4's 20 s slow start at the jump to a new process.
+- **Adopted (tooling `bb15442`):** ramp from 1% to the rate over 120 s, hold 60 s, measure 5 minutes,
+  all in one k6 process (`WARMUP_SHAPE=ramp`, `CONTINUOUS=1`, the defaults). Requests carry a
+  `phase` tag and only `phase=measure` is reported (`measure-summary.json`, true percentiles from the
+  raw k6 output). The run fails (exit 3, `warmup_valid=no` in `env.txt`) if the warm-up's last 30 s
+  are not healthy, so an invalid run cannot quietly become a result.
+- One run per diagnosis variant: enough to tell a collapse (p99 ~500 ms) from a healthy run (~20 ms),
+  not to rank D4 against D5 finely.
+
+**Remaining tail noise: Postgres-wide stalls.** With the burst gone, p99 still varies between runs
+(v0: 14–70 ms). The bench Postgres now logs checkpoints and statements over 200 ms. In the slow
+seconds, up to 10 unrelated SELECTs and COMMITs (the whole Hikari pool) report 0.3–0.8 s at the same
+instant, while the app's CPU and GC look normal and the Hikari queue jumps to 80–120 waiting requests.
+So the stalls are whole-database pauses. In the runs examined they recur at intervals of about 16 or
+32 s and come during a checkpoint whose write phase is spread over 100–150 s. Whether they come from
+disk writeback (the host's `vm.dirty_expire_centisecs` is 30 s, an untested match for the interval)
+or from the container's CPU quota throttling Postgres is **not identified** (next step: sample cgroup
+`cpu.stat` throttling and disk writeback during a run; see BACKLOG). Two of the first nine re-runs
+failed the warm-up gate narrowly (0.17% and 0.20% dropped; each had a 10-statement stall inside the
+gate's 30 s window). They are kept in `benchmarks/results/` but not used, and were replaced by one
+extra run each.
+
+---
+
+## Startup burst at the start of each measured run (old method, superseded)
+
+Explained by the warm-up collapse above; kept as recorded. Every measured run starts with a short overload: the app jumps to its 2-CPU cap as soon as the measured
 k6 run begins, requests queue, and latency stays high until the backlog drains. How long it lasts depends
 on how much CPU headroom the version has at 2500 req/s:
 
@@ -190,7 +289,7 @@ Change from v0: Redis cache-aside on the redirect lookup, TTL 60 s (capped at th
 `CACHE_LOCK_ENABLED=false` (no stampede protection). Redis 7: 1 CPU, 512 MB, `maxmemory 256mb`,
 `allkeys-lru`, no persistence. Code: `8c475ac` (clean tree), same build as v3.
 
-**Result** (2500 req/s, 3 runs: `20261129T111313`, `20261129T112337`, `20261129T113416`):
+**Result (superseded 2026-11-29: old warm-up, which collapsed; see "Current comparison" for the numbers in use)** (2500 req/s, 3 runs: `20261129T111313`, `20261129T112337`, `20261129T113416`):
 
 | | v0 (median) | v2 runs 1 / 2 / 3 | v2 median |
 |---|---|---|---|
@@ -251,7 +350,7 @@ on every miss (`SET NX` for the lock, a re-check `GET`, a Lua release).
 Change from v2: `CACHE_LOCK_ENABLED=true` (lock TTL 2 s, waiters poll every 10 ms for at most 200 ms).
 Same build (`8c475ac`, clean tree).
 
-**Result** (2500 req/s, 3 runs: `20261129T114442`, `20261129T115509`, `20261129T120551`):
+**Result (superseded 2026-11-29: old warm-up, which collapsed; see "Current comparison" for the numbers in use)** (2500 req/s, 3 runs: `20261129T114442`, `20261129T115509`, `20261129T120551`):
 
 | | v2 median | v3 runs 1 / 2 / 3 | v3 median |
 |---|---|---|---|
