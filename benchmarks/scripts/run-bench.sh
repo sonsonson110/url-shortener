@@ -17,6 +17,8 @@
 #                                 (samplers/burst.sh); analyse with benchmarks/scripts/coldburst.py
 #        APP_REPLICAS=1           app instances; k6 sends requests round robin to them (no load balancer)
 #        APP_CPU_QUOTA=200000     CPU quota per instance (100000 = 1 CPU); e.g. 3 x 66667 = 2 CPUs in total
+#        DB_LATENCY_MS=5          slow-database experiment: route the app's Postgres traffic through Toxiproxy
+#                                 and add this much latency to every response (APP_REPLICAS=1 only)
 #        BUCKET=10 (timeseries.csv bucket, seconds)  KEEP_RAW=1 (keep raw k6 json.gz files)
 #
 # The app image is built from APP_SRC (default: this working tree). Check out the version first, or
@@ -48,6 +50,7 @@ SAMPLE=${SAMPLE:-1}
 GATE=${GATE:-1}
 FLUSH_AT=${FLUSH_AT:-}
 APP_REPLICAS=${APP_REPLICAS:-1}
+DB_LATENCY_MS=${DB_LATENCY_MS:-}
 export APP_CPU_QUOTA=${APP_CPU_QUOTA:-200000}
 export MODE RATE SEED_ROWS DURATION WARMUP_RAMP WARMUP_HOLD WARMUP_START
 
@@ -71,6 +74,11 @@ export BENCH_UID BENCH_GID
 mkdir -p "$BENCH_OUT"
 
 COMPOSE=(docker compose -f "$ROOT/deploy/docker-compose.bench.yml")
+if [[ -n "$DB_LATENCY_MS" ]]; then
+  [[ "$APP_REPLICAS" == "1" ]] || { echo "DB_LATENCY_MS needs APP_REPLICAS=1" >&2; exit 2; }
+  export APP_DB_HOST=toxiproxy APP_DB_PORT=5433
+  COMPOSE+=(--profile slowdb)
+fi
 PSQL=("${COMPOSE[@]}" exec -T postgres psql -U urlshortener -d urlshortener -v ON_ERROR_STOP=1)
 K6_ENV=(-e MODE -e RATE -e SEED_ROWS -e DURATION -e WARMUP_RAMP -e WARMUP_HOLD -e WARMUP_START -e BASE_URLS)
 TIMESERIES="$ROOT/benchmarks/scripts/timeseries.py"
@@ -80,7 +88,7 @@ cleanup() {
   for p in "${BG_PIDS[@]}"; do kill "$p" 2>/dev/null || true; done
   BG_PIDS=()
   # Scoped to the bench compose project only (name: urlshortener-bench); owner-approved.
-  "${COMPOSE[@]}" --profile load down -v --remove-orphans >/dev/null 2>&1 || true
+  "${COMPOSE[@]}" --profile load --profile slowdb down -v --remove-orphans >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 cleanup
@@ -88,7 +96,15 @@ cleanup
 dirty() { [[ -n "$(git -C "$1" status --porcelain -- . ':!benchmarks/results')" ]] && echo yes || echo no; }
 
 echo "== [$VERSION] starting clean stack (app from $APP_SRC)"
+if [[ -n "$DB_LATENCY_MS" ]]; then
+  "${COMPOSE[@]}" up -d --wait postgres toxiproxy
+fi
 "${COMPOSE[@]}" up -d --build --wait --scale app="$APP_REPLICAS" postgres app
+if [[ -n "$DB_LATENCY_MS" ]]; then
+  # After the app is up (Flyway ran at full speed). Applies to every response from Postgres to the app.
+  "${COMPOSE[@]}" exec -T toxiproxy /toxiproxy-cli toxic add -t latency -n db_latency -a latency="$DB_LATENCY_MS" -d postgres
+  "${COMPOSE[@]}" exec -T toxiproxy /toxiproxy-cli inspect postgres > "$BENCH_OUT/toxiproxy.txt"
+fi
 # One URL per app container, by container name (resolvable on the compose network).
 BASE_URLS=$(docker ps --filter label=com.docker.compose.project=urlshortener-bench \
   --filter label=com.docker.compose.service=app --format '{{.Names}}' | sort | sed 's|.*|http://&:8080|' | paste -sd, -)
@@ -106,6 +122,7 @@ SEED_SECONDS=$(( $(date +%s) - SEED_START ))
   echo "mode=$MODE rate=$RATE seed_rows=$SEED_ROWS warmup_rate=$WARMUP_RATE duration=$DURATION"
   echo "warmup_shape=$WARMUP_SHAPE warmup=\"$WARMUP_DESC\" continuous=$CONTINUOUS sample=$SAMPLE"
   echo "flush_at=\"$FLUSH_AT\""
+  echo "db_latency_ms=${DB_LATENCY_MS:-0}"
   echo "app_replicas=$APP_REPLICAS app_cpu_quota=$APP_CPU_QUOTA base_urls=$BASE_URLS"
   echo "seed_seconds=$SEED_SECONDS (setup time, not a benchmark result)"
   # What the app container actually got, not what the shell meant to pass ("unset" on versions without it).
