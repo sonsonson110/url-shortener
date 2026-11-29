@@ -164,6 +164,36 @@ Entry format:
 - Box: 2
 - Re-ask: 2026-12-01
 
+### Q9: Why the old warm-up collapsed
+- Piece: `benchmarks/scripts/run-bench.sh`, `benchmarks/k6/scenarios/redirect-read-heavy.js` (warm-up), `benchmarks/REPORT.md` method change
+- Asked: 2026-11-29
+- Question: The old warm-up sent 2500 req/s to a just-started app and stayed overloaded for its whole 2 minutes, even though the warm app handles 2500 req/s at about 70% CPU. Why does a cold JVM collapse at a rate a warm one handles easily, and why does it not recover on its own under k6's open model? Why does starting at 1% and ramping over 120 s fix it?
+- Answer: unanswered
+- Verdict: pending
+- Feedback:
+- Box: 1
+- Re-ask: after first answer
+
+### Q10: What the cold-cache burst showed about the lock
+- Piece: `benchmarks/scripts/coldburst.py`, `docs/adr/0004-cache-stampede-protection.md` Evidence
+- Asked: 2026-11-29
+- Question: After a Redis flush at 2500 req/s, how many duplicate Postgres loads did the lock prevent, and what did it cost in peak p99 and recovery time? From the load time and the request rate, explain why the number of duplicates is what it is, and under what conditions the lock would start to pay off.
+- Answer: unanswered
+- Verdict: pending
+- Feedback:
+- Box: 1
+- Re-ask: after first answer
+
+### Q11: What the multi-instance collision test proves
+- Piece: `benchmarks/scripts/multi-instance-collision.sh`, `ConcurrentCreateTest`, `docs/adr/0002-id-generation.md`
+- Asked: 2026-11-29
+- Question: `ConcurrentCreateTest` runs 32 threads in one JVM. What does the 3-instance test prove that it cannot? If ADR 0002's option B (counter ranges leased per instance) replaced the sequence, what would break when two instances run at once, and which check in the test would catch it?
+- Answer: unanswered
+- Verdict: pending
+- Feedback:
+- Box: 1
+- Re-ask: after first answer
+
 ## Retired
 
 None yet.
