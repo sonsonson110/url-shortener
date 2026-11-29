@@ -72,6 +72,8 @@ services:
       # DEBUG logging per request would be measured instead of the app.
       LOGGING_LEVEL_COM_URLSHORTENER: INFO
       REDIS_HOST: redis
+      # v2-redis-cache = false (plain cache-aside), v3-stampede-protection = true. Recorded in env.txt.
+      CACHE_LOCK_ENABLED: "${CACHE_LOCK_ENABLED:-true}"
     ports:
       - "18080:8080"   # smoke tests from the host; k6 uses the internal network
     cpu_period: 100000

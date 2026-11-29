@@ -59,6 +59,8 @@ app:
     lock-ttl: ${CACHE_LOCK_TTL:2s}
     lock-wait: ${CACHE_LOCK_WAIT:200ms}
     lock-poll: ${CACHE_LOCK_POLL:10ms}
+    # false = plain cache-aside, no stampede protection (benchmark v2-redis-cache only).
+    lock-enabled: ${CACHE_LOCK_ENABLED:true}
 
 server:
   port: ${SERVER_PORT:8080}

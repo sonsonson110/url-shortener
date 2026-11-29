@@ -11,7 +11,11 @@ import java.time.Duration;
  * @param lockTtl  lifetime of the per-key reload lock; only matters if the lock holder dies
  * @param lockWait longest a request that lost the lock waits for the winner before querying Postgres itself
  * @param lockPoll how often a waiting request re-reads the cache
+ * @param lockEnabled whether a miss takes the per-key lock (stampede protection) or goes straight to
+ *                    Postgres (plain cache-aside). A switch for benchmarking v2 against v3 on one
+ *                    build, not a production tuning knob
  */
 @ConfigurationProperties("app.cache")
-public record CacheProperties(Duration ttl, Duration lockTtl, Duration lockWait, Duration lockPoll) {
+public record CacheProperties(Duration ttl, Duration lockTtl, Duration lockWait, Duration lockPoll,
+                              boolean lockEnabled) {
 }

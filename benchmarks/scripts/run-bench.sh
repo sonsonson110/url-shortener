@@ -52,6 +52,8 @@ SEED_SECONDS=$(( $(date +%s) - SEED_START ))
   echo "version=$VERSION"
   echo "mode=$MODE rate=$RATE seed_rows=$SEED_ROWS warmup=$WARMUP_DURATION warmup_rate=$WARMUP_RATE duration=$DURATION"
   echo "seed_seconds=$SEED_SECONDS (setup time, not a benchmark result)"
+  # What the app container actually got, not what the shell meant to pass ("unset" on versions without it).
+  echo "cache_lock_enabled=$("${COMPOSE[@]}" exec -T app printenv CACHE_LOCK_ENABLED 2>/dev/null || echo unset)"
   echo "git_commit=$(git -C "$ROOT" rev-parse HEAD)"
   echo "git_dirty=$([[ -n "$(git -C "$ROOT" status --porcelain -- . ':!benchmarks/results')" ]] && echo yes || echo no)"
   echo "date=$(date -Is)"

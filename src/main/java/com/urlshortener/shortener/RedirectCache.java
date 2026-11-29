@@ -22,7 +22,8 @@ import java.util.function.Supplier;
  *
  * <p>INVARIANT: for one key, at most one request reloads from Postgres at a time while the lock
  * is held; a request that loses the lock never waits longer than {@code lockWait} (it then queries
- * Postgres itself), so a hot key cannot hold all request threads.
+ * Postgres itself), so a hot key cannot hold all request threads. With {@code lockEnabled=false}
+ * there is no lock: every miss queries Postgres (plain cache-aside, used to benchmark v2 vs v3).
  *
  * <p>Only live links are cached, for at most {@code ttl} and never past the link's own expiry.
  * Missing and expired links are not cached (negative caching is a separate, undecided choice).
@@ -73,6 +74,13 @@ class RedirectCache {
             return decode(raw);
         }
         count("miss");
+
+        if (!props.lockEnabled()) {
+            // Plain cache-aside: every concurrent miss for this key queries Postgres.
+            CachedLink loaded = loader.get();
+            store(key, loaded);
+            return loaded;
+        }
 
         String token = UUID.randomUUID().toString();
         Boolean locked;
