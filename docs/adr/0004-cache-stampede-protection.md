@@ -73,4 +73,24 @@ Draft, to be confirmed or rewritten by the owner:
 
 ## Evidence
 
-None yet. To be filled from the `v2-redis-cache` runs: number of DB loads per key per expiry, p99 with and without the lock, request thread usage on the hot key, and Postgres CPU against the prediction in `benchmarks/predictions/v2-redis-cache.md`.
+Benchmarks of 2026-11-29 (`benchmarks/REPORT.md`, sections v2-redis-cache and v3-stampede-protection; raw
+results in `benchmarks/results/v2-redis-cache/` and `benchmarks/results/v3-stampede-protection/`). Same
+build (`8c475ac`), lock switched with `CACHE_LOCK_ENABLED`; steady Zipf(s=1) traffic at 2500 req/s, TTL 60 s,
+3 runs each.
+
+- **Lock contention:** per run, about 318,000 cache misses; 317,210–318,572 took the lock uncontended,
+  183–203 waited and were served by the winner, 8–19 hit the 200 ms wait cap, 5–11 found the value on
+  the re-check. The lock removed fewer than 0.1% of misses from Postgres.
+- **DB loads without the lock:** Postgres received exactly one query per miss (about 316,000 per run);
+  from the v3 counters, concurrent misses on one key are a few hundred per 5 minutes. Not measured per
+  key per expiry.
+- **Cost of the lock:** steady-state app CPU 111–113% → 140–144%, Redis CPU 16–17% → 28%, steady-state
+  p95 6.9 → 11.5 ms and p99 18.5 → 32.5 ms (medians of 10-second windows), p99 < 200 ms up to about
+  4,100 req/s instead of about 4,630. With little CPU headroom left, the startup burst at the beginning
+  of each measured run lasted about 100 s and dropped about 25,000 requests (v2: 10–40 s).
+- **Postgres CPU:** 21–23% with or without the lock (v0: 54–57%).
+- **Not measured:** request thread usage on the hot key, and behaviour in a cold-cache or hot-key expiry
+  burst, the case the lock is meant for. This scenario does not produce one.
+
+The Consequences draft says to revisit "if Postgres shows no stampede at all without the lock (then the
+lock may not be worth its cost)". Under this workload that condition is met; the decision is the owner's.
