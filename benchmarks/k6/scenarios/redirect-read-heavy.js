@@ -8,22 +8,38 @@
  * MODE (env):
  *   measure    constant rate for DURATION (default)
  *   saturation ramps the rate up to find the knee; pick the measure RATE at ~70% of it
+ *   warmup     ramp from RATE/10 to RATE over WARMUP_RAMP, then hold RATE for WARMUP_HOLD (a warm-up
+ *              that a just-started JVM can follow; the old warm-up started at the full rate)
+ *   phased     warm-up (as `warmup`) and measurement (RATE for DURATION) in ONE k6 process, with no
+ *              pause and the same VUs/connections in between. Requests are tagged phase=warmup or
+ *              phase=measure by elapsed time; analysis uses only phase=measure.
  *
  * Other env: BASE_URL, RATE (redirects/s), DURATION (measure only), SEED_ROWS (must match
- * benchmarks/scripts/seed.sql). run-bench.sh also runs this file as a discarded warm-up: same
- * scenario in measure mode with the warm-up RATE and DURATION.
+ * benchmarks/scripts/seed.sql), WARMUP_RAMP / WARMUP_HOLD (warmup and phased modes).
+ * run-bench.sh runs this file for the warm-up and the measurement (see WARMUP_SHAPE, CONTINUOUS there).
  * Run via: make bench VERSION=v0-naive  (see benchmarks/scripts/run-bench.sh)
  */
 
 import http from "k6/http";
 import { check } from "k6";
+import exec from "k6/execution";
 
 const BASE_URL = __ENV.BASE_URL || "http://localhost:8080";
 const MODE = __ENV.MODE || "measure";
 const RATE = parseInt(__ENV.RATE || "500", 10);
 const SEED_ROWS = parseInt(__ENV.SEED_ROWS || "10000000", 10);
 const DURATION = __ENV.DURATION || "5m";
+const WARMUP_RAMP = __ENV.WARMUP_RAMP || "60s";
+const WARMUP_HOLD = __ENV.WARMUP_HOLD || "60s";
 const WRITE_DIVISOR = 100; // 100:1 read:write
+
+function seconds(d) {
+  const m = /^(\d+)(s|m)$/.exec(d);
+  if (!m) throw new Error(`duration must look like 90s or 2m, got ${d}`);
+  return parseInt(m[1], 10) * (m[2] === "m" ? 60 : 1);
+}
+// phased mode: requests sent after this many ms from the scenario start belong to the measurement.
+const WARMUP_MS = (seconds(WARMUP_RAMP) + seconds(WARMUP_HOLD)) * 1000;
 
 // ─── Key distribution ─────────────────────────────────────────────────────────
 // Zipf with s=1: P(rank=k) ~ 1/k, so CDF ~ ln(k)/ln(N) and rank = floor(N^u) for u~U(0,1).
@@ -93,11 +109,39 @@ function ramp(peak, exec, vus, maxVus) {
   return { executor: "ramping-arrival-rate", startRate: 1, timeUnit: "1s", stages, preAllocatedVUs: vus, maxVUs: maxVus, exec };
 }
 
+// Ramp from a tenth of the rate to the full rate, hold it, and in phased mode keep holding for the
+// measurement. One scenario per endpoint, so the VUs and their connections carry over unchanged.
+function warm(rate, exec, vus, maxVus, measureDuration) {
+  const stages = [
+    { target: rate, duration: WARMUP_RAMP },
+    { target: rate, duration: WARMUP_HOLD },
+  ];
+  if (measureDuration) stages.push({ target: rate, duration: measureDuration });
+  return {
+    executor: "ramping-arrival-rate",
+    startRate: Math.max(1, Math.round(rate / 10)),
+    timeUnit: "1s",
+    stages,
+    preAllocatedVUs: vus,
+    maxVUs: maxVus,
+    exec,
+  };
+}
+
 function scenarios() {
   const createRate = Math.max(1, Math.round(RATE / WRITE_DIVISOR));
   if (MODE === "saturation") {
     // RATE is the peak of the ramp here.
     return { redirects: ramp(RATE, "redirect", 100, 1000), creates: ramp(createRate, "create", 10, 100) };
+  }
+  if (MODE === "warmup") {
+    return { redirects: warm(RATE, "redirect", 100, 1000), creates: warm(createRate, "create", 10, 100) };
+  }
+  if (MODE === "phased") {
+    return {
+      redirects: warm(RATE, "redirect", 100, 1000, DURATION),
+      creates: warm(createRate, "create", 10, 100, DURATION),
+    };
   }
   return {
     redirects: constant(RATE, DURATION, "redirect", 100, 1000),
@@ -116,14 +160,30 @@ export const options = {
     "http_req_failed{name:redirect}": ["rate<1"],
     "http_req_failed{name:create}": ["rate<1"],
     dropped_iterations: ["count>=0"],
+    // phased mode: the same sub-metrics for the measured part only.
+    ...(MODE === "phased"
+      ? {
+          "http_req_duration{name:redirect,phase:measure}": ["p(99)<60000"],
+          "http_req_duration{name:create,phase:measure}": ["p(99)<60000"],
+          "http_req_failed{name:redirect,phase:measure}": ["rate<1"],
+          "http_req_failed{name:create,phase:measure}": ["rate<1"],
+        }
+      : {}),
   },
 };
+
+// Tags for one request: its endpoint name, plus its phase in phased mode.
+function tagsFor(name) {
+  if (MODE !== "phased") return { name };
+  const elapsed = Date.now() - exec.scenario.startTime;
+  return { name, phase: elapsed >= WARMUP_MS ? "measure" : "warmup" };
+}
 
 // ─── Scenarios ────────────────────────────────────────────────────────────────
 export function redirect() {
   const res = http.get(`${BASE_URL}/${zipfCode()}`, {
     redirects: 0, // measure the redirect response, not the destination
-    tags: { name: "redirect" },
+    tags: tagsFor("redirect"),
     responseCallback: http.expectedStatuses(302),
   });
   check(res, { "redirect is 302": (r) => r.status === 302 });
@@ -135,7 +195,7 @@ export function create() {
     JSON.stringify({ longUrl: `https://example.com/article/${__VU}-${__ITER}-${Date.now()}` }),
     {
       headers: { "Content-Type": "application/json" },
-      tags: { name: "create" },
+      tags: tagsFor("create"),
       responseCallback: http.expectedStatuses(201),
     }
   );
