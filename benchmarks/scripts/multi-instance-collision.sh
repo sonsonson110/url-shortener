@@ -47,7 +47,7 @@ BEFORE_MAX_ID=$("${PSQL[@]}" -c "SELECT coalesce(max(id), 0) FROM links")
 
 echo "== k6 create-burst: $CREATE_RATE creates/s for $DURATION across $APP_REPLICAS instances"
 K6_STATUS=0
-"${COMPOSE[@]}" --profile load run --rm -T -e BASE_URLS="$BASE_URLS" -e CREATE_RATE="$CREATE_RATE" -e DURATION="$DURATION" \
+"${COMPOSE[@]}" --profile load run --rm --no-deps -T -e BASE_URLS="$BASE_URLS" -e CREATE_RATE="$CREATE_RATE" -e DURATION="$DURATION" \
   k6 run --summary-export /results/summary.json /scripts/scenarios/create-burst.js \
   2>&1 | tee "$BENCH_OUT/k6-stdout.log" || K6_STATUS=${PIPESTATUS[0]}
 

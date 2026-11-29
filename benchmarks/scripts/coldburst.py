@@ -110,7 +110,8 @@ def analyse(d):
     flushes = [int(l.split()[0]) for l in open(os.path.join(d, "events.txt")) if "flush" in l]
     bs = burst_series(d)
     events = []
-    for f in flushes:
+    for i, f in enumerate(flushes):
+        nxt = flushes[i + 1] if i + 1 < len(flushes) else None
         sec = per_second(raw, f - 30, f + 30)
         pre = [sec[t]["p99"] for t in range(f - 30, f) if sec[t]["p99"] is not None]
         base = statistics.median(pre) if pre else None
@@ -130,7 +131,7 @@ def analyse(d):
         ev["first_sample_after_flush_s"] = (t0 - f) if t0 is not None else None
         for n in (10, 30):
             s1 = at(bs, f + n) if s0 else {}
-            if not s0 or not s1:
+            if not s0 or not s1 or (nxt is not None and nxt <= f + n):  # window must end before the next flush
                 ev[f"loads_{n}s"] = ev[f"keys_{n}s"] = ev[f"dup_{n}s"] = None
                 continue
             ld = loads(s1, lock_on) - loads(s0, lock_on)

@@ -3,7 +3,7 @@
 # Usage: VERSION=v0-naive benchmarks/scripts/run-bench.sh      (normally via: make bench VERSION=...)
 # Env:   MODE=measure|saturation  RATE=500  SEED_ROWS=10000000  DURATION=5m
 #        WARMUP_SHAPE=ramp|step   ramp: RATE*WARMUP_START (0.01) -> RATE over WARMUP_RAMP (120s), then hold WARMUP_HOLD (60s)
-#                                 step: the full rate at once for WARMUP_DURATION (2m); the pre-2026-11-30
+#                                 step: the full rate at once for WARMUP_DURATION (2m); the pre-2026-11-29
 #                                       method, which overloads a just-started JVM (see REPORT.md)
 #        WARMUP_RATE=<RATE, or 1000 in saturation>
 #        CONTINUOUS=1|0           measure mode, default 1: warm-up and measurement in ONE k6 process (no pause,
@@ -125,7 +125,9 @@ SEED_SECONDS=$(( $(date +%s) - SEED_START ))
 } > "$BENCH_OUT/env.txt"
 "${COMPOSE[@]}" --profile load config > "$BENCH_OUT/compose.resolved.yml"
 
-run_k6() { "${COMPOSE[@]}" --profile load run --rm -T "${K6_ENV[@]}" k6 "$@"; }
+# --no-deps: the app is already up. Without it, Compose v2.3.3 reconciles the k6 service's dependency
+# and scales app back to 1 replica, removing the other instances (found by the collision test, 2026-11-29).
+run_k6() { "${COMPOSE[@]}" --profile load run --rm --no-deps -T "${K6_ENV[@]}" k6 "$@"; }
 
 reset_counters() {
   "${PSQL[@]}" -qc "SELECT pg_stat_statements_reset()" > /dev/null
