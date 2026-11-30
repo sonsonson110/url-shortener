@@ -19,6 +19,12 @@
 #        APP_CPU_QUOTA=200000     CPU quota per instance (100000 = 1 CPU); e.g. 3 x 66667 = 2 CPUs in total
 #        DB_LATENCY_MS=5          slow-database experiment: route the app's Postgres traffic through Toxiproxy
 #                                 and add this much latency to every response (APP_REPLICAS=1 only)
+#        REDIS_FAULT=refused|hang Redis failure test: route the app's Redis traffic through Toxiproxy and, at
+#                                 REDIS_FAULT_AT seconds into the measurement (60), make Redis unreachable for
+#                                 REDIS_FAULT_FOR seconds (120). refused = proxy disabled (connections closed and
+#                                 refused); hang = timeout toxic (connections stay open, no reply ever arrives).
+#                                 fault_start/fault_end epochs go to events.txt; analyse with
+#                                 benchmarks/scripts/redisfault.py
 #        BUCKET=10 (timeseries.csv bucket, seconds)  KEEP_RAW=1 (keep raw k6 json.gz files)
 #
 # The app image is built from APP_SRC (default: this working tree). Check out the version first, or
@@ -51,6 +57,10 @@ GATE=${GATE:-1}
 FLUSH_AT=${FLUSH_AT:-}
 APP_REPLICAS=${APP_REPLICAS:-1}
 DB_LATENCY_MS=${DB_LATENCY_MS:-}
+REDIS_FAULT=${REDIS_FAULT:-}
+REDIS_FAULT_AT=${REDIS_FAULT_AT:-60}
+REDIS_FAULT_FOR=${REDIS_FAULT_FOR:-120}
+case "$REDIS_FAULT" in ""|refused|hang) ;; *) echo "REDIS_FAULT must be refused or hang" >&2; exit 2;; esac
 export APP_CPU_QUOTA=${APP_CPU_QUOTA:-200000}
 export MODE RATE SEED_ROWS DURATION WARMUP_RAMP WARMUP_HOLD WARMUP_START
 
@@ -77,8 +87,14 @@ COMPOSE=(docker compose -f "$ROOT/deploy/docker-compose.bench.yml")
 if [[ -n "$DB_LATENCY_MS" ]]; then
   [[ "$APP_REPLICAS" == "1" ]] || { echo "DB_LATENCY_MS needs APP_REPLICAS=1" >&2; exit 2; }
   export APP_DB_HOST=toxiproxy APP_DB_PORT=5433
-  COMPOSE+=(--profile slowdb)
 fi
+if [[ -n "$REDIS_FAULT" ]]; then
+  export APP_REDIS_HOST=toxiproxy APP_REDIS_PORT=6380
+fi
+if [[ -n "$DB_LATENCY_MS" || -n "$REDIS_FAULT" ]]; then
+  COMPOSE+=(--profile toxiproxy)
+fi
+TOXI=("${COMPOSE[@]}" exec -T toxiproxy /go/bin/toxiproxy-cli)
 PSQL=("${COMPOSE[@]}" exec -T postgres psql -U urlshortener -d urlshortener -v ON_ERROR_STOP=1)
 K6_ENV=(-e MODE -e RATE -e SEED_ROWS -e DURATION -e WARMUP_RAMP -e WARMUP_HOLD -e WARMUP_START -e BASE_URLS)
 TIMESERIES="$ROOT/benchmarks/scripts/timeseries.py"
@@ -88,7 +104,7 @@ cleanup() {
   for p in "${BG_PIDS[@]}"; do kill "$p" 2>/dev/null || true; done
   BG_PIDS=()
   # Scoped to the bench compose project only (name: urlshortener-bench); owner-approved.
-  "${COMPOSE[@]}" --profile load --profile slowdb down -v --remove-orphans >/dev/null 2>&1 || true
+  "${COMPOSE[@]}" --profile load --profile toxiproxy down -v --remove-orphans >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 cleanup
@@ -96,14 +112,14 @@ cleanup
 dirty() { [[ -n "$(git -C "$1" status --porcelain -- . ':!benchmarks/results')" ]] && echo yes || echo no; }
 
 echo "== [$VERSION] starting clean stack (app from $APP_SRC)"
-if [[ -n "$DB_LATENCY_MS" ]]; then
-  "${COMPOSE[@]}" up -d --wait postgres toxiproxy
+if [[ -n "$DB_LATENCY_MS" || -n "$REDIS_FAULT" ]]; then
+  "${COMPOSE[@]}" up -d --wait postgres redis toxiproxy
 fi
 "${COMPOSE[@]}" up -d --build --wait --scale app="$APP_REPLICAS" postgres app
 if [[ -n "$DB_LATENCY_MS" ]]; then
   # After the app is up (Flyway ran at full speed). Applies to every response from Postgres to the app.
-  "${COMPOSE[@]}" exec -T toxiproxy /go/bin/toxiproxy-cli toxic add -t latency -n db_latency -a latency="$DB_LATENCY_MS" -d postgres
-  "${COMPOSE[@]}" exec -T toxiproxy /go/bin/toxiproxy-cli inspect postgres > "$BENCH_OUT/toxiproxy.txt"
+  "${TOXI[@]}" toxic add -t latency -n db_latency -a latency="$DB_LATENCY_MS" -d postgres
+  "${TOXI[@]}" inspect postgres > "$BENCH_OUT/toxiproxy.txt"
 fi
 # One URL per app container, by container name (resolvable on the compose network).
 BASE_URLS=$(docker ps --filter label=com.docker.compose.project=urlshortener-bench \
@@ -123,6 +139,7 @@ SEED_SECONDS=$(( $(date +%s) - SEED_START ))
   echo "warmup_shape=$WARMUP_SHAPE warmup=\"$WARMUP_DESC\" continuous=$CONTINUOUS sample=$SAMPLE"
   echo "flush_at=\"$FLUSH_AT\""
   echo "db_latency_ms=${DB_LATENCY_MS:-0}"
+  echo "redis_fault=${REDIS_FAULT:-none} redis_fault_at=$REDIS_FAULT_AT redis_fault_for=$REDIS_FAULT_FOR"
   echo "app_replicas=$APP_REPLICAS app_cpu_quota=$APP_CPU_QUOTA base_urls=$BASE_URLS"
   echo "seed_seconds=$SEED_SECONDS (setup time, not a benchmark result)"
   # What the app container actually got, not what the shell meant to pass ("unset" on versions without it).
@@ -207,6 +224,24 @@ schedule_flushes() {
    done) &
   BG_PIDS+=($!)
 }
+# Redis failure test: start the fault REDIS_FAULT_AT seconds after the measurement starts (same OFFSET
+# meaning as above) and clear it REDIS_FAULT_FOR seconds later. The real epochs are logged.
+schedule_redis_fault() {
+  local offset=$1
+  [[ -z "$REDIS_FAULT" ]] && return 0
+  (start=$(date +%s)
+   wait_s=$(( start + offset + REDIS_FAULT_AT - $(date +%s) )); (( wait_s > 0 )) && sleep "$wait_s"
+   if [[ "$REDIS_FAULT" == "refused" ]]; then "${TOXI[@]}" toggle redis > /dev/null
+   else "${TOXI[@]}" toxic add -t timeout -a timeout=0 -n redis_hang redis > /dev/null; fi
+   echo "$(date +%s) fault_start $REDIS_FAULT" >> "$BENCH_OUT/events.txt"
+   { "${TOXI[@]}" list; "${TOXI[@]}" inspect redis; } > "$BENCH_OUT/toxiproxy-during-fault.txt" 2>&1
+   sleep "$REDIS_FAULT_FOR"
+   if [[ "$REDIS_FAULT" == "refused" ]]; then "${TOXI[@]}" toggle redis > /dev/null
+   else "${TOXI[@]}" toxic remove -n redis_hang redis > /dev/null; fi
+   echo "$(date +%s) fault_end $REDIS_FAULT" >> "$BENCH_OUT/events.txt"
+   { "${TOXI[@]}" list; "${TOXI[@]}" inspect redis; } > "$BENCH_OUT/toxiproxy-after-fault.txt" 2>&1) &
+  BG_PIDS+=($!)
+}
 secs() { local d=$1; if [[ "$d" == *m ]]; then echo $(( ${d%m} * 60 )); else echo "${d%s}"; fi; }
 
 K6_STATUS=0
@@ -215,6 +250,7 @@ if [[ "$CONTINUOUS" == "1" ]]; then
   reset_counters
   start_docker_stats
   schedule_flushes $(( $(secs "$WARMUP_RAMP") + $(secs "$WARMUP_HOLD") ))
+  schedule_redis_fault $(( $(secs "$WARMUP_RAMP") + $(secs "$WARMUP_HOLD") ))
   echo "== k6 phased: warm-up ($WARMUP_DESC) then measure ($RATE/s for $DURATION), one process"
   MODE=phased run_k6 run --summary-export /results/summary.json --out json=/results/raw.json.gz \
     /scripts/scenarios/redirect-read-heavy.js \
@@ -231,6 +267,7 @@ else
   reset_counters
   start_docker_stats
   schedule_flushes 0
+  schedule_redis_fault 0
   echo "== k6 $MODE"
   run_k6 run --summary-export /results/summary.json --out json=/results/raw.json.gz \
     /scripts/scenarios/redirect-read-heavy.js \

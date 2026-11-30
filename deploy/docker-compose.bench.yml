@@ -81,7 +81,9 @@ services:
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=50"
       # DEBUG logging per request would be measured instead of the app.
       LOGGING_LEVEL_COM_URLSHORTENER: INFO
-      REDIS_HOST: redis
+      # run-bench.sh points these at toxiproxy:6380 when REDIS_FAULT is set (Redis failure test).
+      REDIS_HOST: ${APP_REDIS_HOST:-redis}
+      REDIS_PORT: ${APP_REDIS_PORT:-6379}
       # v2-redis-cache = false (plain cache-aside), v3-stampede-protection = true. Recorded in env.txt.
       CACHE_LOCK_ENABLED: "${CACHE_LOCK_ENABLED:-false}"
       # Exposes tomcat_threads_busy/current for the per-second samples. Same for every version.
@@ -100,6 +102,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
       interval: 3s
@@ -107,13 +111,15 @@ services:
       retries: 40
       start_period: 20s
 
-  # Slow-database experiment only (run-bench.sh DB_LATENCY_MS): TCP proxy app -> toxiproxy:5433 -> postgres:5432;
-  # run-bench.sh adds a latency toxic on the responses. Seeding and the samplers talk to postgres directly.
+  # Fault injection (profile "toxiproxy"), started only by run-bench.sh:
+  #   DB_LATENCY_MS: app -> toxiproxy:5433 -> postgres:5432, with a latency toxic on the responses;
+  #   REDIS_FAULT:   app -> toxiproxy:6380 -> redis:6379, cut (proxy disabled) or hung (timeout toxic) mid-run.
+  # Seeding and the samplers talk to postgres and redis directly.
   toxiproxy:
     # ghcr.io/shopify/toxiproxy (2.9+) was not pullable on the bench host (registry denied); this is the
     # last Docker Hub release of the same project. It has the latency toxic used here.
     image: shopify/toxiproxy:2.1.4
-    profiles: ["slowdb"]
+    profiles: ["toxiproxy"]
     command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
     volumes:
       - ../benchmarks/toxiproxy.json:/config/toxiproxy.json:ro
@@ -122,6 +128,8 @@ services:
     mem_limit: 256m
     depends_on:
       postgres:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
   k6:
