@@ -608,3 +608,66 @@ v4 runs passed the gate. These are the v4 numbers at 1900 req/s; note that v3's 
   hop. A real balancer (the Kubernetes Service in week 11) adds a hop and may spread load differently.
 - One saturation ramp per setup; the knees are rough (±10 s window).
 - k6 used about 1 CPU at the highest rates; above ~4,500 req/s it is part of the limit.
+
+## Redis down under load: fail-open is an outage (2026-11-30)
+
+**Question:** `RedirectCache` fails open (a Redis error falls back to Postgres). Under 2500 req/s, what
+happens to redirects while Redis is unreachable, and how fast does the app recover when Redis returns?
+Prediction (owner's, written first): `benchmarks/predictions/redis-down.md`.
+
+**Setup:** v2 setup (lock off, the default), 1 instance, 2 CPUs, 2500 req/s, the app reaches Redis through
+Toxiproxy (`REDIS_FAULT=refused|hang`, fault from 60 s to 180 s of the measurement, `KEEP_RAW=1`). `refused`
+disables the proxy (connections closed and refused); `hang` adds a timeout toxic with timeout 0 (data
+stops, nothing answers). Lettuce timeout 2000 ms (`spring.data.redis.timeout`), Tomcat 200 threads,
+k6 `maxVUs` 1000 for redirects. Analysis: `benchmarks/scripts/redisfault.py` (true percentiles from the raw
+k6 output per window). Commit `07623e2`, all runs `git_dirty=no`.
+
+Runs: refused `20261130T230354`, `20261130T233654`; hang `20261130T232546`, `20261130T234837`,
+`20261201T001132`. The third refused run (`20261201T000002`) failed the warm-up gate (`warmup_valid=no`,
+130 dropped in the last 30 s) and is **not used**. The third hang run's before-window is disturbed (p99
+11 ms, a moment with 200 busy threads); its fault and recovery numbers match the other two.
+
+**Results (redirects):**
+
+| window | mode | served req/s | dropped | p50 | p99 | cache errors |
+|---|---|---|---|---|---|---|
+| before (60 s) | both | 2,492–2,500 | 0–494 | 0.39–0.43 ms | 2.9–3.6 ms (11.1 in hang-3) | 0 |
+| during (120 s) | refused | 102–118 | ~287,000 (≈ 96% of arrivals) | 10.0 s | 10.2–10.3 s | 12,181 |
+| during (120 s) | hang | 104–113 | ~287,000 (≈ 96%) | 10.0 s | 10.2–11.7 s | 11,783–11,921 |
+| after, first 30 s | refused | 2,198–2,219 | 9,425–10,067 | 0.59 ms | 7.5 s | 0 |
+| after, first 30 s | hang | 2,458–2,529 | 137–2,254 | 0.59–0.61 ms | 3.8–4.3 s | 0–60 |
+| after, rest (~120 s) | both | 2,477–2,487 | 0 | 0.54–0.55 ms | 21.8–27.6 ms | 0 |
+
+| recovery after Redis is back | refused | hang |
+|---|---|---|
+| first cache hit (±1 s, app samples) | 5 s, 5 s | 1 s, 1 s, 1 s |
+| full rate at baseline p50 for 5 s | 5 s, 6 s | 3 s, 3 s, 3 s |
+
+**What happened** (per-second series, `redisfault.py --series`):
+
+- Within 1 s of the fault, all 200 Tomcat threads are busy, and requests complete in bursts of about 200
+  every 2 s: each request holds its thread for the full 2 s Lettuce timeout, then falls back to Postgres
+  (Postgres is not the limit: up to 23–128 requests wait for a Hikari connection when about 200 fallbacks
+  arrive at once, and that clears within the burst). 200 threads / 2 s = **100 req/s**, the measured
+  102–118 req/s.
+- **Refused behaves like hang.** Lettuce does not fail fast on a refused connection: while it reconnects
+  it queues commands (its default disconnected behaviour), and each one ends at the 2 s timeout. The
+  error count per second is the same in both modes.
+- The **10 s** latency is the measuring tool's ceiling, not the app's: k6 has 1,000 VUs for redirects, and
+  1,000 in flight at 100 req/s is 10 s each (Little's law). The rest of the arrivals (about 96%) are
+  dropped by k6. Without that cap the queue (and latency) would keep growing for the whole fault.
+  `failed=0` because the requests that got through still returned 302.
+- Recovery: hang is back within about 3 s (the TCP connection survives; the first command after the
+  toxic is removed succeeds). Refused takes 5–6 s: Lettuce reconnects with backoff, so the cache comes back
+  later and the queued backlog drains first.
+- **After recovery the p99 stays about 8× higher** (22–28 ms vs about 3 ms) for the rest of the run, as
+  regular spikes of 20–90 ms in roughly every second or third second; p50, hit ratio and Postgres load are
+  back to normal. Not explained yet (candidates: 200 Tomcat threads and 1,000 k6 VUs now alive instead of
+  about 20, GC of the larger heap). Parked in the backlog.
+
+**Conclusion:** fail-open keeps correctness (every served redirect returned 302, no errors) but not
+availability: with a 2 s client timeout and no circuit breaker, losing Redis cuts redirect throughput to
+about 4% of the load, and the app is effectively down. It is far worse than v0, which never calls Redis.
+Postgres alone would carry the load (v0: p99 14 ms at 2500 req/s); the time is spent waiting on Redis,
+not on the database. The design question (shorter timeout, fail fast when disconnected, circuit breaker,
+or fail closed) is drafted as `docs/adr/0005-redis-failure-behaviour.md`, decision pending.

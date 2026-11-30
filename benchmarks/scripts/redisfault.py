@@ -17,6 +17,8 @@ Recovery (after fault_end):
                 Redis again); the app samples once per second, so +-1 s
   p99_back_s    seconds until the per-second redirect p99 is at or under 2x the before-window median and
                 stays there for 5 consecutive seconds (None = not within the rest of the run)
+  served_back_s seconds until the app again serves at least 95% of the before-window rate with the
+                per-second p50 at or under 2x the before-window median, for 5 consecutive seconds
 """
 import os
 import statistics
@@ -124,6 +126,17 @@ def analyse(d):
             if all(x for _, x in ok[i:i + 5]):
                 out["p99_back_s"] = ok[i][0] - fe
                 break
+    out["served_back_s"] = None
+    p50s = [k6raw.pct(sorted(dur[t]), 0.5) for t in range(fs - 60, fs) if dur.get(t)]
+    if p50s:
+        rate = len([v for t in range(fs - 60, fs) for v in dur.get(t, [])]) / 60
+        lim50 = 2 * statistics.median(p50s)
+        ok = [len(dur.get(t, [])) >= 0.95 * rate and k6raw.pct(sorted(dur[t]), 0.5) <= lim50
+              for t in range(fe, end + 1)]
+        for i in range(len(ok) - 4):
+            if all(ok[i:i + 5]):
+                out["served_back_s"] = i
+                break
     return out
 
 
@@ -168,7 +181,8 @@ def main(argv):
     print()
     for r in rec:
         print(f"{r['run']} {r['fault']}: fault lasted {r['fault_s']} s; after it ended: first cache hit "
-              f"after {r['first_hit_s']} s, p99 back within 2x baseline after {r['p99_back_s']} s")
+              f"after {r['first_hit_s']} s, full rate at baseline p50 after {r['served_back_s']} s, "
+              f"p99 back within 2x baseline after {r['p99_back_s']} s")
 
 
 if __name__ == "__main__":
