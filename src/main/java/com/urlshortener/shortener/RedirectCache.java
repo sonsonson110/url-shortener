@@ -14,6 +14,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 
 /**
@@ -29,7 +30,9 @@ import java.util.function.Supplier;
  * Missing and expired links are not cached (negative caching is a separate, undecided choice).
  *
  * <p>Redis failures never fail a redirect: any Redis error is counted and the request goes to
- * Postgres (fail open). Provisional until the Redis-down ADR is written.
+ * Postgres (fail open). The Redis client fails fast (ADR 0005: short command timeout, commands
+ * rejected while disconnected), so an outage costs each request little; the warning is logged at
+ * most once per {@link #ERROR_LOG_INTERVAL} so that an outage at full load doesn't log every request.
  */
 @Component
 class RedirectCache {
@@ -37,6 +40,7 @@ class RedirectCache {
     private static final Logger log = LoggerFactory.getLogger(RedirectCache.class);
     private static final String KEY_PREFIX = "link:";
     private static final String LOCK_PREFIX = "lock:link:";
+    static final Duration ERROR_LOG_INTERVAL = Duration.ofSeconds(10);
 
     /** Deletes the lock only if we still own it, so a slow holder cannot delete a newer holder's lock. */
     private static final DefaultRedisScript<Long> RELEASE_LOCK = new DefaultRedisScript<>(
@@ -46,6 +50,8 @@ class RedirectCache {
     private final StringRedisTemplate redis;
     private final CacheProperties props;
     private final MeterRegistry meters;
+    private final AtomicLong lastErrorLog = new AtomicLong(System.nanoTime() - ERROR_LOG_INTERVAL.toNanos());
+    private final AtomicLong suppressedErrors = new AtomicLong();
 
     RedirectCache(StringRedisTemplate redis, CacheProperties props, MeterRegistry meters) {
         this.redis = redis;
@@ -197,7 +203,15 @@ class RedirectCache {
 
     private void logError(RuntimeException e) {
         count("error");
-        log.warn("Redis unavailable, falling back to Postgres: {}", e.toString());
+        long now = System.nanoTime();
+        long last = lastErrorLog.get();
+        if (now - last >= ERROR_LOG_INTERVAL.toNanos() && lastErrorLog.compareAndSet(last, now)) {
+            long suppressed = suppressedErrors.getAndSet(0);
+            log.warn("Redis unavailable, falling back to Postgres ({} more since the last warning): {}",
+                    suppressed, e.toString());
+        } else {
+            suppressedErrors.incrementAndGet();
+        }
     }
 
     private void count(String result) {

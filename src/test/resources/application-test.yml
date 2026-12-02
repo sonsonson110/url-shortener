@@ -1,6 +1,12 @@
 spring:
   flyway:
     enabled: true
+  data:
+    redis:
+      # Production uses 50 ms (ADR 0005). Tests that count Postgres queries (RedirectCacheTest) would turn
+      # a GC pause on a busy CI machine into a Redis error and an extra query, so the shared test
+      # profile is lenient; RedisFailureTest sets 50 ms itself.
+      timeout: 1s
 
 logging:
   level:

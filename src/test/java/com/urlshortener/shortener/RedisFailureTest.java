@@ -35,7 +35,7 @@ import org.testcontainers.containers.ToxiproxyContainer;
  * Uses the real Redis client timeout from application.yml (2 s). Own Redis container and Spring context;
  * Postgres is the shared one from {@link AbstractIntegrationTest}.
  */
-@SpringBootTest(properties = "spring.jpa.hibernate.ddl-auto=none")
+@SpringBootTest(properties = {"spring.jpa.hibernate.ddl-auto=none", "spring.data.redis.timeout=50ms"})
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class RedisFailureTest {
@@ -120,9 +120,21 @@ class RedisFailureTest {
         double errorsBefore = cacheCount("error");
         REDIS_PROXY.disable();
 
+        long start = System.nanoTime();
         expectRedirect(code, url);
         String coldCode = createLink("https://example.com/redis-refused-cold");
         expectRedirect(coldCode, "https://example.com/redis-refused-cold");
+        assertThat(Duration.ofNanos(System.nanoTime() - start))
+                .as("a refused Redis fails fast (ADR 0005): no wait for a reconnect or a 2 s timeout")
+                .isLessThan(Duration.ofMillis(500));
+        // Rejected, not timed out: 10 redirects take far less than 10 x the 50 ms timeout.
+        long tenStart = System.nanoTime();
+        for (int i = 0; i < 10; i++) {
+            expectRedirect(code, url);
+        }
+        assertThat(Duration.ofNanos(System.nanoTime() - tenStart))
+                .as("while disconnected, commands are rejected at once instead of waiting for the timeout")
+                .isLessThan(Duration.ofMillis(300));
         assertThat(cacheCount("error") - errorsBefore)
                 .as("each Redis failure is counted, and the request fails open to Postgres")
                 .isGreaterThanOrEqualTo(2);
@@ -145,8 +157,8 @@ class RedisFailureTest {
         expectRedirect(code, url);
         Duration took = Duration.ofNanos(System.nanoTime() - start);
         assertThat(took)
-                .as("a hung Redis costs about the client timeout (2 s), then the request goes to Postgres")
-                .isBetween(Duration.ofMillis(1500), Duration.ofSeconds(10));
+                .as("a hung Redis costs about the 50 ms client timeout (ADR 0005), then the request goes to Postgres")
+                .isBetween(Duration.ofMillis(40), Duration.ofMillis(1000));
         assertThat(cacheCount("error") - errorsBefore).isGreaterThanOrEqualTo(1);
 
         REDIS_PROXY.toxics().get("hang").remove();

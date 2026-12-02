@@ -28,7 +28,10 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
-      timeout: 2000ms
+      # ADR 0005: fail fast. A hung Redis holds a request thread for at most this long (200 threads /
+      # 50 ms = 4,000 req/s at most); healthy GETs average ~0.2 ms. Commands are rejected at once while
+      # disconnected (ShortenerConfig).
+      timeout: ${REDIS_TIMEOUT:50ms}
       lettuce:
         pool:
           max-active: 8
@@ -48,6 +51,9 @@ management:
     distribution:
       percentiles-histogram:
         http.server.requests: true
+      # Redis command latency buckets around the 50 ms timeout (ADR 0005): how close healthy commands get.
+      slo:
+        lettuce.command.completion: 1ms,5ms,10ms,25ms,50ms,100ms
 
 app:
   shortener:

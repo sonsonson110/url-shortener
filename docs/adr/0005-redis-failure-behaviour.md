@@ -1,7 +1,7 @@
 # 0005. Redirect behaviour when Redis is down or slow
 
-**Status:** Proposed (Context and Options drafted by the agent on 2026-12-01; **Decision and Consequences
-are the owner's to write**)
+**Status:** Accepted 2026-12-02, Option B, by the owner's decision below (Context and Options drafted by
+the agent on 2026-12-01; Consequences to be written by the owner after the re-run)
 
 **Date:** 2026-12-01
 
@@ -65,7 +65,25 @@ contradicts "correctness does not depend on Redis".
 
 ## Decision
 
-_To be written by the owner._
+Owner, 2026-12-02 (verbatim): "i changed my mind when you tell me about the use case and feature of a
+circuit breaker in this case. this might put more pressure on the app, without a clear benefit. my
+decision is: a short timeout plus failing fast while disconnected". Timeout value: 50 ms (agent's
+suggestion, accepted by the owner: "ok").
+
+Implemented as:
+
+- `spring.data.redis.timeout: ${REDIS_TIMEOUT:50ms}` (was 2000 ms).
+- Lettuce `disconnectedBehavior = REJECT_COMMANDS` (`ShortenerConfig.redisFailFast`): while the
+  connection is down, commands fail at once instead of queuing until the timeout.
+- Fail-open as before: a Redis error is counted and the redirect is served from Postgres. The warning is
+  logged at most once per 10 s (with the number of suppressed errors), so that an outage at full load
+  doesn't log every request.
+- Lettuce's reconnect backoff is left at its default (exponential, capped at 30 s).
+- Option C (circuit breaker) was considered and not chosen. Note from the discussion: an open breaker
+  lowers the app's load (Redis is skipped entirely); its costs are code, settings to tune, recovery
+  delayed by the open-state wait, and a separate decision per instance. Revisit if B's re-run shows that
+  a hung Redis still overloads the app (with a 50 ms timeout each request still waits it out:
+  200 threads / 50 ms = 4,000 req/s at most).
 
 ## Consequences
 
@@ -76,4 +94,9 @@ _To be written by the owner, after the decision._
 - `RedisFailureTest` (refused and hung Redis, redirects fall back to Postgres, the cache comes back).
 - Redis-down bench: `benchmarks/results/redis-fault/` (5 valid runs, commit `07623e2`), REPORT.md "Redis
   down under load", the owner's graded prediction in `benchmarks/predictions/redis-down.md`.
-- After the chosen change: re-run `REDIS_FAULT=refused` and `REDIS_FAULT=hang` and compare.
+- `RedisFailureTest` checks fail-fast: with Redis refused, 10 redirects take under 300 ms (they fail
+  without the `REJECT_COMMANDS` setting, verified 2026-12-02); with Redis hung, a redirect takes 40 ms–1 s.
+- Lettuce command latency buckets (`lettuce.command.completion`, SLOs 1–100 ms) show how close healthy
+  commands get to the 50 ms timeout.
+- Re-run of `REDIS_FAULT=refused` and `REDIS_FAULT=hang` with this change: pending; prediction in
+  `benchmarks/predictions/redis-fail-fast.md`.
