@@ -194,6 +194,36 @@ Entry format:
 - Box: 1
 - Re-ask: after first answer
 
+### Q12: Why a refused Redis cost as much as a hung one
+- Piece: `RedirectCache` fail-open, `RedisFailureTest`, REPORT.md "Redis down under load"
+- Asked: 2026-12-01
+- Question: You predicted that a refused Redis connection would cost only a little (about 15 ms p99) and a hung one more than 2 s. Both measured the same: about 100 req/s served of 2500 and p99 around 10 s. Why did refused cost as much as hang? What client setting would make a refused connection fail fast?
+- Answer: unanswered
+- Verdict: pending
+- Feedback:
+- Box: 1
+- Re-ask: after first answer
+
+### Q13: From a 2 s timeout to 100 req/s
+- Piece: REPORT.md "Redis down under load"
+- Asked: 2026-12-01
+- Question: Every request waited 2 s for Redis, yet the measured p99 was about 10 s, not 2 s, and 96% of requests were dropped. Derive the 100 req/s served from the app's settings, and explain where the 10 s comes from (hint: k6's VU limit and Little's law). If the timeout were 100 ms instead of 2 s, could the app serve 2500 req/s during a hang?
+- Answer: unanswered
+- Verdict: pending
+- Feedback:
+- Box: 1
+- Re-ask: after first answer
+
+### Q14: Redis down with three instances
+- Piece: ADR 0005 (proposed), v4 setup
+- Asked: 2026-12-01
+- Question: Three app instances share one Redis and each has its own circuit breaker (ADR 0005 option C). Redis goes down. What load does Postgres see compared with a single instance, and what happens when Redis comes back while the three breakers probe it at different moments? What would change if Postgres had a 10-connection pool per instance?
+- Answer: unanswered
+- Verdict: pending
+- Feedback:
+- Box: 1
+- Re-ask: after first answer
+
 ## Retired
 
 None yet.
