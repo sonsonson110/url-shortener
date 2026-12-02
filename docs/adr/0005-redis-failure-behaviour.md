@@ -98,5 +98,25 @@ _To be written by the owner, after the decision._
   without the `REJECT_COMMANDS` setting, verified 2026-12-02); with Redis hung, a redirect takes 40 ms–1 s.
 - Lettuce command latency buckets (`lettuce.command.completion`, SLOs 1–100 ms) show how close healthy
   commands get to the 50 ms timeout.
-- Re-run of `REDIS_FAULT=refused` and `REDIS_FAULT=hang` with this change: pending; prediction in
-  `benchmarks/predictions/redis-fail-fast.md`.
+- Re-run of `REDIS_FAULT=refused` and `REDIS_FAULT=hang` with this change (2026-12-02,
+  `benchmarks/results/redis-fault-failfast/`, REPORT.md "Redis down under load, with fail-fast"); the
+  owner's prediction graded in `benchmarks/predictions/redis-fail-fast.md`.
+
+## Re-run result (2026-12-03, agent; for the owner's Consequences)
+
+- **Refused: fixed.** Full 2,500 req/s from Postgres during the outage, p99 5.5–6.7 ms, cache used again
+  about 4 s after Redis came back.
+- **Hang: not fixed.** The first seconds work as designed (2,500 req/s at about 51 ms each), but
+  unanswered commands pile up on the open shared connection, and the app degrades to about 130 req/s
+  after 2 minutes; recovery takes 25–30 s while the pile is answered. This is the case named above as the
+  reason to revisit ("if B's re-run shows that a hung Redis still overloads the app").
+- Healthy Redis: no GET or SET over 50 ms in about 2 million commands; the timeout causes no false errors
+  at this load.
+- Options for the owner to decide between (not decided):
+  1. Bound the pile: Lettuce `requestQueueSize` (default unbounded) rejects new commands once that many
+     are waiting, so a hung connection fails fast after the first N commands, as a refused one does.
+  2. Option C after all (circuit breaker): once timeouts pass a threshold, stop sending commands at all,
+     so no pile builds, and probe Redis now and then.
+  3. Detect the dead connection and reconnect (TCP keepalive or user timeout, or closing the connection
+     after repeated timeouts), so a hang turns into a refused case.
+  4. Accept it, and document a hung Redis as a known limitation.

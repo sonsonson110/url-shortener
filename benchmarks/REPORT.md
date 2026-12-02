@@ -671,3 +671,66 @@ about 4% of the load, and the app is effectively down. It is far worse than v0, 
 Postgres alone would carry the load (v0: p99 14 ms at 2500 req/s); the time is spent waiting on Redis,
 not on the database. The design question (shorter timeout, fail fast when disconnected, circuit breaker,
 or fail closed) is drafted as `docs/adr/0005-redis-failure-behaviour.md`, decision pending.
+
+## Redis down under load, with fail-fast (ADR 0005, 2026-12-02)
+
+**Change:** Redis command timeout 50 ms (was 2 s) and Lettuce rejects commands while disconnected
+(`ShortenerConfig`), commit `ff88325`. Same experiment as above (2500 req/s, Redis cut from 60 s to 180 s
+of the measurement). Owner's prediction: `benchmarks/predictions/redis-fail-fast.md`.
+
+Runs (`benchmarks/results/redis-fault-failfast/`, all `git_dirty=no`): refused `20261202T224356`,
+`20261202T231008`; hang `20261202T225734`, `20261202T232241`, `20261202T234736`. The third refused run
+(`20261202T233500`) failed the warm-up gate and is **not used**. A kind cluster of the owner's (`ckad`,
+3 nodes, about 10% of one CPU) was running on the host during these runs.
+
+| window | mode | served req/s | dropped | p50 | p99 | cache errors |
+|---|---|---|---|---|---|---|
+| before (60 s) | both | 2,498–2,499 | 59–94 | 0.43–0.60 ms | 3.7–9.1 ms | 0–1 |
+| during (120 s) | refused | **2,499** | 100–148 | 0.44 ms | **5.5–6.7 ms** | 297,700–297,800 |
+| during (120 s) | hang | 1,530–1,536 | 115,000–115,700 (≈ 39%) | 51–90 ms | **3.5–3.7 s** | 182,000–184,000 |
+| after, first 30 s | refused | 2,500 | 0 | 0.55–0.58 ms | 5.3–20.5 ms | 11,900–12,000 |
+| after, first 30 s | hang | 827–1,129 | 42,000–51,000 | 1.1–2.4 ms | 14.9–18.1 s | 2,200–3,000 |
+| after, rest (~120 s) | refused | 2,490–2,496 | 0–3 | 0.45 ms | 4.1–4.2 ms | 0 |
+| after, rest (~120 s) | hang | 2,476–2,498 | 0 | 0.58–0.65 ms | 20.7–29.7 ms | 0 |
+
+| recovery after Redis is back | refused | hang |
+|---|---|---|
+| first cache hit (±1 s) | 4 s, 4 s | 13 s, 21 s, 21 s |
+| full rate at baseline p50 for 5 s | 0 s, 6 s | 25 s, 26 s, 30 s |
+
+**Refused: fixed.** The app served the full 2,500 req/s from Postgres for the whole outage, p99 5.5–6.7 ms
+(v0, which never calls Redis: 14 ms on 2026-11-29). Busy Tomcat threads stayed at 9 or fewer. After Redis
+came back, errors continued for about 4 s (Lettuce reconnecting), then the cache was used again; no
+backlog, no drop.
+
+**Hang: better at first, then a slow collapse** (per-second series, `redisfault.py --series`, run
+`20261202T232241`):
+
+- First seconds of the hang: the full 2,500 req/s, each request at about 51 ms (the 50 ms timeout, then
+  Postgres), about 130 busy threads (2,500/s × 0.05 s = 125, Little's law). This part works as designed.
+- It does not last. 60 s into the hang: about 1,600 req/s at p50 600 ms, 200 busy threads. 118 s in:
+  about 130 req/s at p50 5 s.
+- After the toxic is removed it gets **worse for about 20 s** (down to about 20–60 req/s, p50 up to 19 s),
+  then recovers within 2–3 s.
+- Reading (not verified in the client's code): every request still sends its GET down the one shared
+  Redis connection, which stays open during a hang, so unanswered commands pile up on it (about 2,500 a
+  second, roughly 180,000 by the end). Handling a growing pile slows the client, and when the connection
+  starts moving again the whole pile has to be answered before new commands are. A refused connection has
+  no pile: commands are rejected before they are sent.
+- The 2 s timeout run had the same pile, but about 20 times smaller (100 requests a second got through),
+  which is why its recovery after a hang took 1 s.
+
+**Healthy Redis vs the 50 ms timeout:** over the two refused runs (about 1.07 million GET and SET each,
+from `lettuce_command_completion` buckets), no command took more than 50 ms; 0–19 took more than 25 ms.
+In the before and after windows of all five runs there was 1 cache error in total (about 2.2 million
+requests). The timeout is not producing false errors at this load.
+
+**The p99 after the outage:** in the refused runs p99 went back to about 4 ms; in the hang runs it stayed
+at 21–30 ms, as in all runs of the first round. The runs where p99 stays high are exactly the ones where
+all 200 Tomcat threads were busy. This supports, but doesn't prove, the backlog hypothesis that a pool
+grown to 200 threads causes it.
+
+**Conclusion:** fail-fast fixes a Redis that is gone (refused). It does not fix a Redis that stops
+answering while the connection stays open (hang): each request is bounded to 50 ms, but the commands
+keep going into the connection and the backlog brings the app down within a minute or two. Bounding
+that backlog is a follow-up decision for the owner (see ADR 0005, "Re-run result").
