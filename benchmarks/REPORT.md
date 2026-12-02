@@ -727,7 +727,7 @@ requests). The timeout is not producing false errors at this load.
 
 **The p99 after the outage:** in the refused runs p99 went back to about 4 ms; in the hang runs it stayed
 at 21–30 ms, as in all runs of the first round. The runs where p99 stays high are exactly the ones where
-all 200 Tomcat threads were busy. This supports, but doesn't prove, the backlog hypothesis that a pool
+all 200 Tomcat threads were busy. This supports, but doesn't prove, the hypothesis in the backlog that a pool
 grown to 200 threads causes it.
 
 **Conclusion:** fail-fast fixes a Redis that is gone (refused). It does not fix a Redis that stops
